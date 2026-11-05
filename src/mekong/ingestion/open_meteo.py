@@ -109,9 +109,11 @@ def fetch_station(cfg, st, session):
 
 
 def _read_blocks(files):
+    # ngày trùng giữa các khối (vd _2026_2026 cũ và _2026_2027 mới khi sang năm): lấy khối
+    # đứng sau theo tên = khối tải sau, tránh giữ số liệu ERA5T sơ bộ đã cũ
     df = pd.concat([pd.read_csv(f) for f in files])
     df["date"] = pd.to_datetime(df["date"])
-    return df.drop_duplicates("date").set_index("date").sort_index()
+    return df.drop_duplicates("date", keep="last").set_index("date").sort_index()
 
 
 def merge_station(cfg, st):

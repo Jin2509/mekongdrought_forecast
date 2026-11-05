@@ -1,0 +1,9 @@
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 14px;
+  border-radius: var(--radius-s); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer;
+}
+.primary { background: var(--brand); color: #fff; border: 0; font-weight: 600; }
+.primary:hover { background: var(--brand-strong); }
+.secondary { background: var(--card); color: var(--ink); border: 1px solid var(--line-strong); }
+.secondary:hover { background: var(--paper); }
+.grow { flex: 1 1 auto; }

@@ -9,7 +9,10 @@ __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
 .DS_Store
+.vscode/
 
 # Dữ liệu thô, trung gian và kết quả xử lý cục bộ (Cực kỳ quan trọng vì dung lượng lớn)
 data/raw/
@@ -26,6 +29,7 @@ models/*.h5
 models/*.pt
 models/*.onnx
 models/*.bin
+models/**/*.joblib
 
 # Báo cáo kết quả kiểm định cục bộ (nếu không cần commit kết quả chạy thử)
 reports/figures/*
@@ -35,6 +39,11 @@ reports/spei_sanity.csv
 # Các file cấu hình môi trường nhạy cảm
 .env
 
-nodeedon_modules/
-*.md
-*.pdf
+# Node / giao diện web
+node_modules/
+website_ui/.next/
+website_ui/out/
+website_ui/scripts/.cache/
+
+# PDF dựng tự động từ báo cáo (giữ lại tài liệu .md và PDF trong docs/)
+reports/**/*.pdf

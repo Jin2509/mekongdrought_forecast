@@ -34,11 +34,19 @@ def get_path(cfg, key, mkdir=False) -> Path:
     return p
 
 
-def effective_end(cfg) -> date:
+def end_year(cfg, today=None) -> int:
+    """Năm cuối của dữ liệu. `period.end: auto` -> năm hiện tại (cho job cập nhật hàng tháng)."""
+    end = cfg["period"]["end"]
+    if end == "auto":
+        return (today or date.today()).year
+    return int(end)
+
+
+def effective_end(cfg, today=None) -> date:
     """Ngày cuối có dữ liệu: min(31/12 năm `end`, hôm nay - end_lag_days)."""
-    p = cfg["period"]
-    cap = date.today() - timedelta(days=p["end_lag_days"])
-    return min(date(p["end"], 12, 31), cap)
+    today = today or date.today()
+    cap = today - timedelta(days=cfg["period"]["end_lag_days"])
+    return min(date(end_year(cfg, today), 12, 31), cap)
 
 
 def setup_logging(name, cfg=None):

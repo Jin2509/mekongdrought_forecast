@@ -1,0 +1,32 @@
+.picker { position: relative; }
+.row { display: flex; align-items: stretch; gap: 2px; height: 40px; padding: 3px; background: var(--paper-2); border-radius: var(--radius-s); }
+.row button { border: 0; border-radius: 7px; cursor: pointer; }
+.step { width: 30px; display: grid; place-items: center; background: transparent; color: var(--ink-2); }
+.step:hover:not(:disabled) { background: var(--card); }
+.step:disabled { opacity: 0.35; cursor: default; }
+.current {
+  display: inline-flex; align-items: center; gap: 7px; padding: 0 12px; background: var(--card);
+  font-weight: 600; font-size: 14px; color: var(--brand-strong); box-shadow: 0 1px 2px rgb(16 39 46 / 0.14);
+}
+.pop {
+  position: absolute; z-index: 60; top: calc(100% + 8px); left: 0; width: min(368px, calc(100vw - 32px));
+  padding: 12px; background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius-m); box-shadow: var(--shadow-pop);
+}
+.quick { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+.quick button {
+  height: 32px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--card); font-size: 12.5px; font-weight: 500; cursor: pointer; white-space: nowrap;
+}
+.quick button:hover { background: var(--paper); }
+.quick button[data-on] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.grid { display: grid; grid-template-columns: 78px 1fr; gap: 12px; }
+.years { display: flex; flex-direction: column; gap: 2px; height: 190px; overflow-y: auto; padding-right: 4px; }
+.years button, .months button { border: 0; border-radius: 7px; background: transparent; cursor: pointer; font-size: 13.5px; }
+.years button { flex: none; height: 32px; }
+.years button:hover, .months button:hover:not(:disabled) { background: var(--brand-tint); }
+.years button[aria-pressed="true"] { background: var(--paper-2); font-weight: 600; }
+.months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; align-content: start; }
+.months button { height: 42px; }
+.months button:disabled { color: var(--line-strong); cursor: default; }
+.months button[aria-pressed="true"] { background: var(--brand); color: #fff; font-weight: 600; }

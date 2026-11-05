@@ -1,0 +1,28 @@
+:root {
+  --font: var(--font-be-vietnam), "Be Vietnam Pro", sans-serif;
+  --ink: #10272e;
+  --ink-2: #3f5660;
+  --ink-3: #647a83;
+  --paper: #f5f6f2;
+  --paper-2: #eceee8;
+  --card: #ffffff;
+  --line: #e2e5df;
+  --line-strong: #cdd2cb;
+  --brand: #0b5d6b;
+  --brand-strong: #083f4a;
+  --brand-tint: #e4f1f1;
+  --accent: #e0662a;
+  --sea: #dbe9ee;
+  --sea-ink: #5f8a9b;
+  --land: #e6e7e0;
+  --land-2: #dcdfd6;
+  --river: #4a93bd;
+  --notice-bg: #fdf4e0;
+  --notice-ink: #6b4a08;
+  --notice-line: #f1e0b6;
+  --radius-s: 9px;
+  --radius-m: 13px;
+  --shadow-pop: 0 8px 28px rgb(16 39 46 / 0.16), 0 1px 3px rgb(16 39 46 / 0.1);
+  --header-h: 64px;
+  --tabs-h: 58px;
+}

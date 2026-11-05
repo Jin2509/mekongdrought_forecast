@@ -1,0 +1,2 @@
+.page { width: 100%; max-width: 1240px; margin: 0 auto; padding: 24px 20px 40px; }
+@media (max-width: 720px) { .page { padding: 18px 16px 24px; } }

@@ -1,0 +1,11 @@
+.tooltip {
+  position: absolute; z-index: 20; transform: translate(14px, 14px); width: 216px; padding: 10px 12px; pointer-events: none;
+  background: var(--card); border-radius: var(--radius-s); box-shadow: var(--shadow-pop); font-size: 13px;
+}
+.tooltip[data-flip] { transform: translate(calc(-100% - 14px), 14px); }
+.tooltip strong { display: block; font-size: 14px; font-weight: 600; }
+.lead { display: block; color: var(--ink-2); font-size: 12.5px; }
+.tooltip dl { margin: 6px 0 0; }
+.tooltip dl > div { display: flex; justify-content: space-between; gap: 8px; padding-top: 2px; }
+.tooltip dt { color: var(--ink-3); }
+.tooltip dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }

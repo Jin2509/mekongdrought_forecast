@@ -18,7 +18,8 @@ def longest_dry_spell(p):
 
 
 def monthly_station(df):
-    """Gộp dữ liệu ngày sang tháng; bỏ tháng chưa đủ ngày."""
+    """Gộp dữ liệu ngày sang tháng; tháng chưa đủ ngày ở đầu/cuối chuỗi bị bỏ, ở giữa chuỗi
+    thành dòng NaN để chuỗi tháng liên tục (SPEI rolling và shift lag/nhãn tính theo số dòng)."""
     df = df.set_index("date")
     # gió thổi TỪ hướng Đông (sin > 0) -> đẩy nước biển vào các cửa sông Biển Đông (gió chướng)
     rad = np.deg2rad(df["wind_direction_10m_dominant"])
@@ -47,6 +48,8 @@ def monthly_station(df):
     if (~full).any():
         log.info("bỏ %d tháng chưa đủ ngày: %s", (~full).sum(), list(m.index[~full].date))
     m = m[full].drop(columns="n_days")
+    if len(m):
+        m = m.reindex(pd.date_range(m.index.min(), m.index.max(), freq="MS", name=m.index.name))
     m["D"] = m["precip_sum"] - m["et0_sum"]   # cân bằng nước khí hậu
     return m
 

@@ -1,0 +1,4 @@
+@media (max-width: 480px) {
+  .compact span { display: none; }
+  .compact { padding: 0 10px; }
+}

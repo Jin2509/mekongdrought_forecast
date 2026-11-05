@@ -1,0 +1,11 @@
+.toolbar {
+  position: relative; z-index: 30; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px;
+  padding: 10px 14px 12px; background: var(--card); border-bottom: 1px solid var(--line);
+}
+@media (max-width: 720px) {
+  .toolbar { display: grid; grid-template-columns: auto minmax(0, 1fr); padding: 8px 16px 10px; gap: 6px 10px; }
+  .wide { grid-column: 1 / -1; }
+  .level { grid-column: 2; grid-row: 1; }
+  .wide > :last-child, .level > :last-child { display: flex; width: 100%; }
+  .level button { padding-inline: 4px; font-size: 12.5px; }
+}

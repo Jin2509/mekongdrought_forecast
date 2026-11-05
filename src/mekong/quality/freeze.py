@@ -1,13 +1,16 @@
-"""Khóa dữ liệu thô trước khi thực hiện."""
+"""Khóa dữ liệu thô bằng SHA-256 để phát hiện file bị sửa/mất trước khi dựng dataset.
 
+Chạy:  python -m mekong.quality.freeze           ghi data/MANIFEST.sha256
+       python -m mekong.quality.freeze --check   so với manifest, thoát 1 nếu có file đổi/mất
+"""
 import argparse
 import hashlib
 import sys
 
-
 from mekong.config import ROOT, get_path, load_config, rpath
+
 MANIFEST = "data/MANIFEST.sha256"
-EXTERNAL_FILES = ["oni.ascii.txt", "dmi.had.long.data","discharge_daily.csv"]
+EXTERNAL_FILES = ["oni.ascii.txt", "dmi.had.long.data", "discharge_daily.csv"]
 
 # TÍNH SHA256 của 1 file và trả về hexa
 def file_sha256(path,chunk=1 << 20):
@@ -73,5 +76,3 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
-
-        

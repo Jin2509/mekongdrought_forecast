@@ -1,0 +1,14 @@
+.nav { display: flex; gap: 4px; height: 100%; }
+.link {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px;
+  color: var(--ink-2); font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap;
+}
+.link:hover { color: var(--ink); }
+.link::after {
+  content: ""; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 3px;
+  border-radius: 3px 3px 0 0; background: transparent;
+}
+.link:hover::after { background: var(--line-strong); }
+.link[aria-current="page"] { color: var(--brand-strong); font-weight: 600; }
+.link[aria-current="page"]::after { background: var(--brand); }
+@media (max-width: 860px) { .nav { display: none; } }

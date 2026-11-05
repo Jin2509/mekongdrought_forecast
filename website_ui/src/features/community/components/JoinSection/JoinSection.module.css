@@ -1,0 +1,7 @@
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+.way { display: flex; flex-direction: column; padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-m); }
+.icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 11px; background: var(--brand-tint); color: var(--brand); margin-bottom: 12px; }
+.way h3 { font-size: 16px; font-weight: 600; line-height: 1.35; }
+.way p { margin: 6px 0 12px; font-size: 14px; color: var(--ink-2); flex: 1; }
+.way a { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; text-decoration: none; }
+.way a:hover { text-decoration: underline; }

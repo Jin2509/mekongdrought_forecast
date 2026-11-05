@@ -1,0 +1,10 @@
+.legend {
+  position: absolute; left: 12px; bottom: 30px; padding: 10px 12px; background: rgb(255 255 255 / 0.95);
+  border-radius: var(--radius-s); box-shadow: 0 1px 6px rgb(16 39 46 / 0.14); font-size: 12.5px;
+}
+.legend strong { display: block; font-weight: 600; margin-bottom: 4px; }
+@media (max-width: 720px) {
+  .legend { position: static; background: var(--card); border-radius: 0; box-shadow: none; padding: 10px 16px; }
+  .legend ul { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .legend small { display: none; }
+}

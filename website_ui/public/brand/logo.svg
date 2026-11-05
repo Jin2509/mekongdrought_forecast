@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MekoDrought">
+  <path d="M53.5 32.0L57.4 32.0M46.6 48.6L49.4 51.4M30.0 55.5L30.0 59.4M13.4 48.6L10.6 51.4M6.5 32.0L2.6 32.0M13.4 15.4L10.6 12.6M30.0 8.5L30.0 4.6M46.6 15.4L49.4 12.6" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="30" cy="32" r="18.5" fill="#FFC233"/>
+  <circle cx="19.2" cy="37" r="3.1" fill="#F4845F" opacity=".75"/>
+  <circle cx="40.8" cy="37" r="3.1" fill="#F4845F" opacity=".75"/>
+  <ellipse cx="24" cy="30" rx="2.6" ry="3.2" fill="#10272E"/>
+  <ellipse cx="36" cy="30" rx="2.6" ry="3.2" fill="#10272E"/>
+  <path d="M24.3 36.9c1.6 3.4 3.4 4.7 5.7 4.7s4.1-1.3 5.7-4.7" fill="none" stroke="#10272E" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M50 35.5s-8.5 8.8-8.5 14.6a8.5 8.5 0 0 0 17 0C58.5 44.3 50 35.5 50 35.5Z" fill="#0B8FA6" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M46.6 50.4c.2 2 1.4 3.4 3.2 3.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

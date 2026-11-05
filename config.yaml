@@ -7,7 +7,8 @@ period:
   calib_start: 1991   # năm đầu tải dữ liệu ngày (hiệu chuẩn SPEI)
   calib_end: 2020     # năm cuối giai đoạn chuẩn fit SPEI (30 năm, chuẩn WMO)
   ml_start: 1997      # năm đầu dùng cho ML: GloFAS (lưu lượng Mekong) có từ 1997
-  end: 2025
+  end: 2025          # năm cuối; "auto" = năm hiện tại (dùng cho job hàng tháng).
+                      # CHỈ đổi sau khi đã chặn tập test bằng forecasting.test_end (ROADMAP_WEEK3 11.4)
   end_lag_days: 7     # ERA5 trễ vài ngày so với hiện tại
 
 
