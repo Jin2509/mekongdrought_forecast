@@ -76,6 +76,8 @@ def assign_split(dates, cfg):
     for end in (s["train_end"], s["val_end"]):
         lo = pd.Timestamp(end, 12, 1) - pd.DateOffset(months=gap - 1)
         split[(dates >= lo) & (dates <= pd.Timestamp(end, 12, 1))] = "gap"
+    # sau test_end là các tháng phát hành thật: không thuộc tập test đã đăng ký
+    split[dates > pd.Timestamp(cfg["forecasting"]["test_end"])] = "forward"
     return split
 
 

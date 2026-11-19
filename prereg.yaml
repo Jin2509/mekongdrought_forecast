@@ -1,0 +1,11 @@
+# Đăng ký trước khi xem tập test. Commit file này và gắn tag prereg-v1 trước khi chạy finalize. Không sửa sau đó.
+test_period: ["2022-01", "2025-09"]
+target: "SPEI-3 tại t+h, lớp Hạn <= -1 < Bình thường < 1 <= Ẩm"
+model_rule: "Cấu hình có BA OOF 10 fold cao nhất trong các cấu hình có train - CV <= 0,15"
+report: ["KTC 95% bootstrap theo tháng", "hiệu số BA theo cặp với Persistence và Climatology", "POD, FAR, HSS, RPSS, BSS"]
+criteria:
+  h1: {ba: 0.60, pod: 0.60}
+  h2: {ba: 0.60}
+  h3: {beat_baselines: true}
+  rpss_min: 0.0
+  coverage: [0.70, 0.90]

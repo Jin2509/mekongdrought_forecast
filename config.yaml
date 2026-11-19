@@ -85,6 +85,7 @@ paths:   # tính theo thư mục gốc dự án
   reports: reports
   figures: reports/figures
   models: models
+  serving: data/serving   # kết quả đã công bố theo tháng, API chỉ đọc ở đây
   logs: logs
 
 
@@ -103,4 +104,23 @@ forecasting:
                 sm_7_28, easterly_days, tmax_max, q_TC_mean]   # tự lấy thêm các cột _lag
   cv_test_years: [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018]
   cv_gap_months: 3
+  test_end: "2025-09-01"      # tháng cuối của tập test đã đăng ký (prereg.yaml); sau đó là forward
   random_state: 42
+
+
+# --- RAG (mekong.rag) ---
+rag:
+  chunk_words: 350            # gom đoạn khoảng 350 từ
+  chunk_max_words: 500        # khối dài hơn thì cắt cửa sổ trượt
+  overlap_words: 60
+  top_k: 5                    # Hit@5
+  min_province_chunks: 3      # ít hơn số đoạn này cho tỉnh đang hỏi thì nới ra toàn kho
+  min_score: 0.10             # tạm; thay bằng giá trị do `rag.evaluate --tune` đề xuất
+  llm_model: claude-opus-5-5
+  llm_effort: medium
+  monthly_budget_usd: 20
+
+# --- API cho website (mekong.api) ---
+web_api:
+  allowed_origins: [http://localhost:5173]   # ghi đè bằng biến môi trường ALLOWED_ORIGINS khi triển khai
+  chat_per_hour: 20                          # số câu hỏi /chat mỗi giờ cho một địa chỉ IP
