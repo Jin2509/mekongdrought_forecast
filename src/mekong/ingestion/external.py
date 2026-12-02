@@ -3,7 +3,7 @@
 - Lưu lượng sông Mekong theo ngày (GloFAS qua Open-Meteo Flood API)
 
 Chạy:  python -m mekong.ingestion.external
-Đầu ra: data/external/oni.ascii.txt, dmi.had.long.data, discharge_daily.csv
+Đầu ra: data/external/oni.ascii.txt, dmi.had.long.data, discharge_daily.csv, nino34.sstoi.txt (khi bật nino34)
 """
 import argparse
 import logging
@@ -11,6 +11,7 @@ import logging
 import pandas as pd
 
 from mekong.config import effective_end, get_path, load_config, setup_logging
+from mekong.features.external import NINO34_FILE
 from mekong.ingestion.http import make_session
 
 log = logging.getLogger("ingestion.external")
@@ -56,6 +57,8 @@ def main(argv=None):
     session = make_session(cfg["project"]["contact"])
     download_text(session, cfg["external"]["oni_url"], ext_dir / "oni.ascii.txt")
     download_text(session, cfg["external"]["dmi_url"], ext_dir / "dmi.had.long.data")
+    if "nino34" in cfg["features"].get("climate_indices", []):
+        download_text(session, cfg["external"]["nino34_url"], ext_dir / NINO34_FILE)
     fetch_discharge(cfg, session, ext_dir / "discharge_daily.csv")
 
 

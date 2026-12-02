@@ -1,0 +1,8 @@
+{
+ "n_in": 20,
+ "n_out": 5,
+ "hit5": 0.95,
+ "mrr": 0.885,
+ "refuse_out": 4,
+ "false_refuse_in": 0.1
+}

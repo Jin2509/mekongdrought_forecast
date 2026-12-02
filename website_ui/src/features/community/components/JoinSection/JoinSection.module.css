@@ -1,7 +1,9 @@
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
-.way { display: flex; flex-direction: column; padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-m); }
-.icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 11px; background: var(--brand-tint); color: var(--brand); margin-bottom: 12px; }
-.way h3 { font-size: 16px; font-weight: 600; line-height: 1.35; }
-.way p { margin: 6px 0 12px; font-size: 14px; color: var(--ink-2); flex: 1; }
-.way a { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; text-decoration: none; }
+.way { display: flex; flex-direction: column; padding: 18px; background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-card);
+  transition: box-shadow var(--duration) var(--ease-standard), transform var(--duration) var(--ease-standard); }
+.way:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-2px); }
+.icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: var(--radius-control); background: var(--brand-tint); color: var(--brand); margin-bottom: 12px; }
+.way h3 { font-size: var(--text-17); font-weight: var(--weight-bold); line-height: 1.35; }
+.way p { margin: 6px 0 12px; font-size: var(--text-14); color: var(--ink-2); flex: 1; }
+.way a { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-14); font-weight: var(--weight-bold); text-decoration: none; }
 .way a:hover { text-decoration: underline; }

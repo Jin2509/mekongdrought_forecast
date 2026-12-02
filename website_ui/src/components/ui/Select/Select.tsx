@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Field } from "@/components/ui/Field";
 import { Icon } from "@/components/ui/Icon";
 import { usePopover } from "@/lib/hooks/usePopover";
@@ -11,14 +11,19 @@ export interface SelectOption<T extends string> {
   label: string;
 }
 
-/** Danh sách chọn tự vẽ thay cho thẻ select của trình duyệt: đồng nhất mọi hệ điều hành, đủ bàn phím và ARIA. */
-export function Select<T extends string>({ label, value, options, onChange }: {
+export interface SelectProps<T extends string> {
   label: string;
   value: T;
   options: SelectOption<T>[];
-  onChange: (v: T) => void;
-}) {
-  const { open, setOpen, root } = usePopover();
+  onChange: (value: T) => void;
+}
+
+/**
+ * Custom listbox instead of the native select, so it looks the same on every OS while keeping full
+ * keyboard support and combobox ARIA semantics.
+ */
+export function Select<T extends string>({ label, value, options, onChange }: SelectProps<T>) {
+  const { isOpen, setIsOpen, root } = usePopover();
   const [active, setActive] = useState(0);
   const list = useRef<HTMLUListElement>(null);
   const id = useId();
@@ -26,15 +31,15 @@ export function Select<T extends string>({ label, value, options, onChange }: {
 
   const show = () => {
     setActive(Math.max(0, options.findIndex((o) => o.value === value)));
-    setOpen(true);
+    setIsOpen(true);
   };
 
   useEffect(() => {
-    if (open) list.current?.children[active]?.scrollIntoView({ block: "nearest" });
-  }, [open, active]);
+    if (isOpen) list.current?.children[active]?.scrollIntoView({ block: "nearest" });
+  }, [isOpen, active]);
 
-  function onKeyDown(e: React.KeyboardEvent) {
-    if (!open) {
+  function handleKeyDown(e: KeyboardEvent) {
+    if (!isOpen) {
       if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
         e.preventDefault();
         show();
@@ -48,9 +53,9 @@ export function Select<T extends string>({ label, value, options, onChange }: {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       onChange(options[active].value);
-      setOpen(false);
+      setIsOpen(false);
     }
-    if (e.key === "Tab") setOpen(false);
+    if (e.key === "Tab") setIsOpen(false);
   }
 
   return (
@@ -61,17 +66,17 @@ export function Select<T extends string>({ label, value, options, onChange }: {
           className={styles.button}
           role="combobox"
           aria-haspopup="listbox"
-          aria-expanded={open}
+          aria-expanded={isOpen}
           aria-controls={`${id}-list`}
           aria-labelledby={`${id}-l`}
-          aria-activedescendant={open ? `${id}-${active}` : undefined}
-          onClick={() => (open ? setOpen(false) : show())}
-          onKeyDown={onKeyDown}
+          aria-activedescendant={isOpen ? `${id}-${active}` : undefined}
+          onClick={() => (isOpen ? setIsOpen(false) : show())}
+          onKeyDown={handleKeyDown}
         >
           <span>{current?.label}</span>
           <Icon name="chevronDown" size={16} />
         </button>
-        {open && (
+        {isOpen && (
           <ul className={styles.listbox} role="listbox" id={`${id}-list`} ref={list} aria-label={label}>
             {options.map((o, i) => (
               <li
@@ -83,7 +88,7 @@ export function Select<T extends string>({ label, value, options, onChange }: {
                 onPointerEnter={() => setActive(i)}
                 onClick={() => {
                   onChange(o.value);
-                  setOpen(false);
+                  setIsOpen(false);
                 }}
               >
                 <span>{o.label}</span>

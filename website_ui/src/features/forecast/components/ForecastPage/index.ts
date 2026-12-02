@@ -1,1 +1,1 @@
-export * from "./ForecastPage";
+export { ForecastPage } from "./ForecastPage";

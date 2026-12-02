@@ -1,46 +1,52 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { STATION_BY_ID } from "@/lib/domain/stations";
-import { fmtMonth } from "@/lib/utils/format";
+import { formatMonth } from "@/lib/utils/format";
 import { useChat } from "../../hooks/useChat";
+import { ChatRole } from "../../types";
 import { ChatMessage } from "../ChatMessage";
 import styles from "./ChatBox.module.css";
 
-export function ChatBox({ station, month }: { station: string; month: string }) {
-  const { messages, busy, ask } = useChat(station, month);
+export interface ChatBoxProps {
+  station: string;
+  month: string;
+}
+
+export function ChatBox({ station, month }: ChatBoxProps) {
+  const { messages, isBusy, ask } = useChat(station, month);
   const [text, setText] = useState("");
   const scroller = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const node = scroller.current;
     if (node) node.scrollTo({ top: node.scrollHeight, behavior: "smooth" });
-  }, [messages, busy]);
+  }, [messages, isBusy]);
 
-  function send(e: React.FormEvent) {
-    e.preventDefault();
-    const q = text.trim();
-    if (!q || busy) return;
+  function handleSubmit(event: FormEvent) {
+    event.preventDefault();
+    const question = text.trim();
+    if (!question || isBusy) return;
     setText("");
-    ask(q);
+    void ask(question);
   }
 
   return (
     <section className={styles.chat} aria-label="Hỏi đáp">
       <header>
         <h2>Hỏi đáp</h2>
-        <p>{STATION_BY_ID[station].name}, {fmtMonth(month)}</p>
+        <p>{STATION_BY_ID[station]?.name ?? station}, {formatMonth(month)}</p>
       </header>
       <div className={styles.messages} ref={scroller} aria-live="polite">
-        {messages.map((m, i) => <ChatMessage key={i} message={m} />)}
-        {busy && <ChatMessage message={{ role: "bot", text: "Đang trả lời…" }} />}
+        {messages.map((message, i) => <ChatMessage key={i} message={message} />)}
+        {isBusy && <ChatMessage message={{ role: ChatRole.Bot, text: "Đang trả lời…" }} />}
       </div>
-      <form onSubmit={send}>
+      <form onSubmit={handleSubmit}>
         <label htmlFor="chat-input" className={styles.srOnly}>Câu hỏi của bạn</label>
-        <input id="chat-input" value={text} onChange={(e) => setText(e.target.value)} autoComplete="off"
+        <input id="chat-input" value={text} onChange={(event) => setText(event.target.value)} autoComplete="off"
                placeholder="Có nên xuống giống Đông Xuân sớm không?" />
-        <button type="submit" disabled={busy || !text.trim()} aria-label="Gửi câu hỏi"><Icon name="send" size={18} /></button>
+        <button type="submit" disabled={isBusy || !text.trim()} aria-label="Gửi câu hỏi"><Icon name="send" size={18} /></button>
       </form>
     </section>
   );

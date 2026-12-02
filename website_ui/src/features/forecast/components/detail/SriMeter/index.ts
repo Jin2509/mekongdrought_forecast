@@ -1,1 +1,2 @@
-export * from "./SriMeter";
+export { SriMeter } from "./SriMeter";
+export type { SriMeterProps } from "./SriMeter";

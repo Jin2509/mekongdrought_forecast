@@ -1,0 +1,3 @@
+2026-11-24 01:06:08,813 INFO finalize: h1 test BA 0.755 {'ba': True, 'pod': True, 'rpss': True, 'coverage': True}
+2026-11-24 01:06:11,858 INFO finalize: h2 test BA 0.690 {'ba': True, 'rpss': True, 'coverage': True}
+2026-11-24 01:06:14,614 INFO finalize: h3 test BA 0.558 {'beat_baselines': True, 'rpss': True, 'coverage': True}

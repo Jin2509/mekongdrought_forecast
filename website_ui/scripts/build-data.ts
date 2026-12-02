@@ -1,11 +1,11 @@
-// Xuất dữ liệu THẬT của project sang JSON cho UI (chỉ đọc, không sửa file nào ngoài website_ui).
+// Exports the project's real data to JSON for the web app. Read-only: writes nothing outside website_ui.
 //
-// Chạy: npm run data
-// Đọc:  ../data/processed/dataset_monthly_full.csv, ../data/external/agri_profile.yaml
-// Ghi:  src/data/history.json  chuỗi tháng theo trạm + chuỗi chung (lưu lượng, ONI, DMI)
-//       src/data/stats.json    mean/std theo (trạm, tháng) trên train, ngưỡng SRI p60/p85
-//       src/data/agri.json     ngưỡng chịu mặn, lịch thời vụ, cây/con theo tỉnh
-//       src/data/meta.json     tháng đầu có thể phát hành, tháng mới nhất
+// Run:    pnpm data
+// Reads:  ../data/processed/dataset_monthly_full.csv, ../data/external/agri_profile.yaml
+// Writes: src/data/history.json  monthly series per station plus shared series (discharge, ONI, DMI)
+//         src/data/stats.json    mean/std per (station, calendar month) on the training split; SRI p60/p85 thresholds
+//         src/data/agri.json     salinity tolerance, crop calendar, crops per province
+//         src/data/meta.json     issue months shown before the API answers: the pre-registered test period
 import { readFileSync, writeFileSync } from "node:fs";
 import YAML from "yaml";
 import { sriComponents } from "../src/lib/domain/sri";
@@ -13,7 +13,6 @@ import { sriComponents } from "../src/lib/domain/sri";
 const ROOT = new URL("../../", import.meta.url);
 const OUT = new URL("../src/data/", import.meta.url);
 const TRAIN_END = "2018-09";
-const FIRST_ISSUE = "1997-04"; // các biến trễ và SPEI-12 đủ dữ liệu từ tháng này
 
 const STATION_VARS = ["spei1", "spei3", "spei6", "spei12", "precip_sum", "et0_sum", "D",
                       "sm_0_7", "tmax_mean", "easterly_wind", "tide_amp_max"];
@@ -21,7 +20,7 @@ const REGIONAL_VARS = ["q_TC_anom", "q_KR_anom", "oni_lag2", "dmi_lag1"];
 const Z_VARS = ["spei1", "spei3", "spei6", "precip_sum", "et0_sum", "D", "sm_0_7",
                 "tmax_mean", "easterly_wind", "tide_amp_max"];
 
-// ------------------------------------------------------------------ đọc CSV
+// ------------------------------------------------------------------ read CSV
 const text = readFileSync(new URL("data/processed/dataset_monthly_full.csv", ROOT), "utf-8");
 const [header, ...lines] = text.trim().split("\n");
 const cols = header.split(",");
@@ -47,7 +46,7 @@ for (const r of rows) {
   for (const v of REGIONAL_VARS) if (regional[v][i] === null) regional[v][i] = r3(num(r[v]));
 }
 
-// ------------------------------------------------------------------ thống kê (trạm, tháng) trên train
+// ------------------------------------------------------------------ per (station, month) statistics on the training split
 const mean = (a: number[]) => a.reduce((s, x) => s + x, 0) / a.length;
 const std = (a: number[]) => {
   const m = mean(a);
@@ -77,7 +76,7 @@ const z = (id: string, v: string, i: number) => {
   return (x - (stats[id][v].mean[m] as number)) / (stats[id][v].std[m] as number);
 };
 
-// ------------------------------------------------------------------ ngưỡng SRI (mùa khô, train)
+// ------------------------------------------------------------------ SRI thresholds (dry season, training split)
 const coastal = Object.fromEntries(rows.map((r) => [r.station, Number(r.coastal)]));
 const sriTrain: number[] = [];
 months.forEach((mo, i) => {
@@ -97,7 +96,7 @@ sriTrain.sort((a, b) => a - b);
 const q = (p: number) => r3(sriTrain[Math.floor(p * (sriTrain.length - 1))]);
 const sriThresholds = { p60: q(0.6), p85: q(0.85), n: sriTrain.length };
 
-// ------------------------------------------------------------------ hồ sơ nông nghiệp
+// ------------------------------------------------------------------ agricultural profile
 const agri = YAML.parse(readFileSync(new URL("data/external/agri_profile.yaml", ROOT), "utf-8"));
 
 writeFileSync(new URL("history.json", OUT), JSON.stringify({ months, stations, regional }));
@@ -107,6 +106,9 @@ writeFileSync(new URL("agri.json", OUT), JSON.stringify({
   rice_seasons: agri.rice_seasons,
   provinces: agri.provinces,
 }));
-writeFileSync(new URL("meta.json", OUT), JSON.stringify({ firstIssue: FIRST_ISSUE, latest: months[months.length - 1] }));
+// The site shows only the test split (config.yaml web_api.issue_window), so every month has observed SPEI-3.
+const prereg = YAML.parse(readFileSync(new URL("prereg.yaml", ROOT), "utf-8")) as { test_period: [string, string] };
+const [firstIssue, latestIssue] = prereg.test_period;
+writeFileSync(new URL("meta.json", OUT), JSON.stringify({ firstIssue, latest: latestIssue }));
 console.log(`đã ghi history.json (${months.length} tháng × ${stationIds.length} trạm), stats.json `
   + `(SRI p60=${sriThresholds.p60}, p85=${sriThresholds.p85}, n=${sriThresholds.n}), agri.json`);

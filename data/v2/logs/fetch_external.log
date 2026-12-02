@@ -1,0 +1,6 @@
+2026-11-24 01:00:16,773 INFO ingestion.external: đã lưu /Users/maiphutan/mekong_drought_forecast_RAG/data/v2/external/oni.ascii.txt
+2026-11-24 01:00:17,846 INFO ingestion.external: đã lưu /Users/maiphutan/mekong_drought_forecast_RAG/data/v2/external/dmi.had.long.data
+2026-11-24 01:00:18,474 INFO ingestion.external: đã lưu /Users/maiphutan/mekong_drought_forecast_RAG/data/v2/external/nino34.sstoi.txt
+2026-11-24 01:00:20,097 INFO ingestion.external: KR: ô lưới lat=12.425003 lon=105.975006
+2026-11-24 01:00:20,663 INFO ingestion.external: TC: ô lưới lat=10.825005 lon=105.275024
+2026-11-24 01:00:20,691 INFO ingestion.external: đã lưu /Users/maiphutan/mekong_drought_forecast_RAG/data/v2/external/discharge_daily.csv (13105 dòng, có số liệu từ 1997-01-01)

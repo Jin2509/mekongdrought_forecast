@@ -1,1 +1,2 @@
-export * from "./MapTooltip";
+export { MapTooltip } from "./MapTooltip";
+export type { MapTooltipProps } from "./MapTooltip.types";

@@ -138,7 +138,11 @@ class ChatRequest(BaseModel):
     month: str | None = None
 
 
+ChatStatus = Literal["ok", "no_document", "refused", "no_citation", "truncated", "error", "no_index", "budget"]
+
+
 class ChatReply(BaseModel):
+    status: ChatStatus
     answer: str
     sources: list[Source]
 
@@ -146,3 +150,192 @@ class ChatReply(BaseModel):
 class Meta(BaseModel):
     firstIssue: str
     latest: str
+    testEnd: str
+
+
+# ---------------------------------------------------------------- trang Số liệu (services.report)
+class SearchConfig(BaseModel):
+    h: int
+    c: float
+    w: float
+    oofBa: float
+    trainBa: float
+    gap: float
+    isSelected: bool
+
+
+class OofScores(BaseModel):
+    ba: float
+    ci95: list[float]
+    accuracy: float
+
+
+class TestScores(BaseModel):
+    n: int
+    accuracy: float
+    ba: float
+    ci95: list[float]
+    pod: float
+    far: float
+    csi: float
+    hss: float
+    persistenceBa: float
+    climatologyBa: float
+    baGainCi95: list[float]
+    confusion: list[list[int]]
+    recall: list[float]
+
+
+class LogLoss(BaseModel):
+    oof: float
+    test: float
+    climatology: float
+    uniform: float
+
+
+class TrainingSummary(BaseModel):
+    ffnnWeight: float
+    lossCurve: list[float]
+    logitIterations: list[int]
+    logLoss: LogLoss
+
+
+class RocCurve(BaseModel):
+    points: list[list[float]]
+    auc: float
+    positives: int
+    negatives: int
+
+
+class SpeiStationScores(BaseModel):
+    station: str
+    r: float | None
+    rmse: float | None
+    bias: float | None
+    coverage: float | None
+    hitRate: float | None
+    persistenceR: float | None
+    persistenceRmse: float | None
+
+
+class SpeiScores(BaseModel):
+    r: float | None
+    rmse: float | None
+    bias: float | None
+    coverage: float | None
+    hitRate: float | None
+    persistenceR: float | None
+    persistenceRmse: float | None
+    stations: list[SpeiStationScores]
+
+
+class HorizonReport(BaseModel):
+    h: int
+    oof: OofScores
+    test: TestScores
+    training: TrainingSummary
+    roc: RocCurve
+    spei: SpeiScores
+
+
+class SpeiPoint(BaseModel):
+    station: str
+    h: int
+    target: str
+    split: Literal["test", "forward"]
+    observed: float | None
+    q10: float | None
+    q50: float | None
+    q90: float | None
+
+
+class ForwardGate(BaseModel):
+    name: str
+    label: str
+    ok: bool
+    detail: str
+
+
+class ForwardHorizon(BaseModel):
+    h: int
+    n: int
+    droughts: int
+    observedMonths: int
+    accuracy: float | None
+    ba: float | None
+    pod: float | None
+    far: float | None
+    r: float | None
+    rmse: float | None
+    coverage: float | None
+    persistenceR: float | None
+    persistenceRmse: float | None
+    persistenceBa: float | None
+
+
+class ForwardReport(BaseModel):
+    created: str
+    issueMonths: list[str]
+    issueWindow: list[str]
+    observedUntil: str
+    gates: list[ForwardGate]
+    horizons: list[ForwardHorizon]
+
+
+class SriYear(BaseModel):
+    year: int
+    n: int
+    highShare: float | None
+    isEvent: bool
+
+
+class SalinityReport(BaseModel):
+    p60: float | None
+    p85: float | None
+    n: int
+    years: list[SriYear]
+    events: list[SriYear]
+
+
+class RagReport(BaseModel):
+    mode: str
+    minScore: float | None
+    topK: int
+    documents: int
+    chunks: int
+    facts: int
+    questionsIn: int
+    questionsOut: int
+    hit5: float | None
+    mrr: float | None
+    refusedOut: int
+    falseRefusalIn: float | None
+    citedRate: float | None
+
+
+class AcceptanceGate(BaseModel):
+    name: str
+    ok: bool
+    detail: str
+
+
+class AcceptanceWeek(BaseModel):
+    week: str
+    gates: list[AcceptanceGate]
+
+
+class Report(BaseModel):
+    salinity: SalinityReport | None = None
+    rag: RagReport | None = None
+    acceptance: list[AcceptanceWeek] = []
+    updated: str
+    testEnd: str
+    forward: ForwardReport | None
+    testPeriod: list[str]
+    target: float
+    maxGap: float
+    stations: int
+    features: int
+    search: list[SearchConfig]
+    horizons: list[HorizonReport]
+    speiSeries: list[SpeiPoint]

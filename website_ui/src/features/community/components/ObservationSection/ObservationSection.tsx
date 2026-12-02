@@ -4,9 +4,9 @@ import styles from "./ObservationSection.module.css";
 
 export function ObservationSection() {
   return (
-    <section id="bao-quan-sat" aria-labelledby="bao-quan-sat-h" className={styles.section}>
+    <section id="report-observation" aria-labelledby="report-observation-title" className={styles.section}>
       <div className={styles.intro}>
-        <SectionTitle id="bao-quan-sat-h">Báo quan sát và góp ý</SectionTitle>
+        <SectionTitle id="report-observation-title">Báo quan sát và góp ý</SectionTitle>
         <p>Điền những gì bạn biết, không cần đầy đủ. Một số đo độ mặn kèm thời gian và địa điểm đã rất có giá trị để đối chiếu với dự báo.</p>
       </div>
       <ObservationForm />

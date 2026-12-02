@@ -2,3 +2,4 @@
   .compact span { display: none; }
   .compact { padding: 0 10px; }
 }
+.iconOnly { width: 34px; padding: 0; }

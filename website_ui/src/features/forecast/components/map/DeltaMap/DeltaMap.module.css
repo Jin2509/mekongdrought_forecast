@@ -1,10 +1,54 @@
-.frame { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--sea); }
-.canvas { position: relative; flex: 1; min-height: 340px; overflow: hidden; --u: 1; }
-.svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; cursor: grab; user-select: none; }
-.svg:active { cursor: grabbing; }
-.credit { position: absolute; left: 12px; right: 12px; bottom: 6px; font-size: 10.5px; color: var(--sea-ink); pointer-events: none; text-align: right; }
+.frame {
+  position: relative; flex: 1; min-height: 0; overflow: hidden;
+  background: radial-gradient(ellipse 70% 75% at 45% 50%, var(--map-backdrop-centre) 0%, var(--map-backdrop-edge) 100%);
+}
+/* Higher specificity than MapLibre's own .maplibregl-map { position: relative }, which would collapse the container. */
+.frame .canvas { position: absolute; inset: 0; }
+.canvas :global(.maplibregl-canvas) { outline: none; }
+.loading {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, var(--white-muted) 50%, transparent 70%);
+  background-size: 200% 100%; animation: shimmer 1.4s var(--ease-standard) infinite;
+}
+@keyframes shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+
+/* Marker hosts are positioned by MapLibre; only the label inside receives pointer events. Labels that collide
+   with a higher-priority label are faded out by the layout pass in DeltaMap. */
+.markerHost { pointer-events: none; transition: opacity var(--duration) var(--ease-standard); }
+.markerHost[data-hidden] { opacity: 0; }
+
+/* Labels are plain text with a light halo, so they mark a province without covering it. */
+.label {
+  pointer-events: auto; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 0 2px;
+  border: 0; border-radius: 4px; background: transparent; cursor: pointer; line-height: 1.15; white-space: nowrap;
+  color: var(--ink); font-size: var(--text-11); font-weight: var(--weight-bold); letter-spacing: 0.01em;
+  text-shadow: 0 0 1px var(--map-halo), 0 0 2px var(--map-halo), 0 0 4px var(--map-halo), 0 0 6px var(--map-halo);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+.markerHost[data-hidden] .label { pointer-events: none; }
+.label small { font-size: var(--text-11); font-weight: var(--weight-regular); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.label:hover { transform: scale(1.06); }
+.label:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; background: var(--map-halo); }
+
+/* The selected province gets the only solid label on the map. */
+.label[data-selected] {
+  padding: 3px 8px; background: var(--ink); color: var(--white); font-size: var(--text-12);
+  text-shadow: none; box-shadow: var(--shadow-float);
+}
+.label[data-selected] small { color: var(--white-muted); font-weight: var(--weight-bold); }
+
+.place { display: block; white-space: nowrap; font-size: var(--text-13); font-style: italic; letter-spacing: 0.06em; color: var(--sea-ink); }
+
+/* Attribution sits on a soft white pill so it stays legible over map labels. */
+.credit {
+  position: absolute; z-index: 5; bottom: 4px; right: calc(var(--inset-right) + 10px); max-width: calc(100% - 28px); margin: 0;
+  padding: 1px 6px; border-radius: 4px; background: var(--map-halo); pointer-events: none;
+  font-size: var(--text-10); line-height: 1.4; color: var(--ink-3); text-align: right;
+  transition: right var(--duration-slow) var(--ease-emphasized);
+}
+.credit a { color: inherit; pointer-events: auto; }
 
 @media (max-width: 720px) {
-  .canvas { min-height: 62vw; height: 86vw; flex: none; }
-  .credit { position: static; padding: 4px 16px 8px; background: var(--card); text-align: left; color: var(--ink-3); }
+  .reliefNote { display: none; }
+  .label, .label small { font-size: var(--text-10); }
 }

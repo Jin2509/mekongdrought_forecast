@@ -1,4 +1,3 @@
-import { Mascot } from "@/components/brand/Mascot";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { ShareButton } from "@/components/ui/ShareButton";
@@ -19,7 +18,6 @@ export function CommunityHero() {
           <ShareButton label="Chia sẻ trang này" />
         </div>
       </div>
-      <div className={styles.mascot}><Mascot size={190} /></div>
     </header>
   );
 }

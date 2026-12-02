@@ -6,6 +6,8 @@ Chạy:  python -m mekong.services.monthly                 job đầy đủ
 """
 import argparse
 import json
+import logging
+import os
 import subprocess
 import sys
 
@@ -14,22 +16,41 @@ import pandas as pd
 from mekong.config import get_path, load_config, setup_logging
 from mekong.forecasting.common import HORIZONS, load_full
 from mekong.forecasting.predict import FC_COLS, baseline_rows, explain_rows, forecast_rows, load_bundle, ym
+from mekong.rag import generate as rag_generate
+from mekong.rag.extract import load_facts
+from mekong.rag.retrieve import Retriever
 from mekong.salinity import sri as sri_mod
 from mekong.services.publish import publish, write_shared
-from mekong.services.recommend import apply_rules, context, load_agri, load_rules
+from mekong.services.recommend import apply_rules, attach_evidence, context, fact_index, load_agri, load_rules
 
+log = logging.getLogger("mekong.monthly")
 STEPS = ["mekong.ingestion.open_meteo", "mekong.ingestion.external", "mekong.quality.validate", "mekong.features.build"]
 
 
 class Producer:
-    def __init__(self, cfg, full, bundle):
+    def __init__(self, cfg, full, bundle, explain=False):
         self.cfg, self.full, self.bundle = cfg, full, bundle
         self.ctx, self.rules, self.agri = sri_mod.SriContext(full), load_rules(), load_agri(cfg)
+        self.facts = fact_index(load_facts(cfg))
         self.serving = get_path(cfg, "serving", mkdir=True)
         self.stations = [s["id"] for s in cfg["stations"]]
         self.coastal = {s["id"]: int(s["zone"] == "coastal") for s in cfg["stations"]}
         self.bss_h2 = bundle["meta"]["oof_bss"]["2"] if bundle else -1.0
         self.thresholds = self._thresholds()
+        self.retriever, self.cache = self._rag(explain)
+
+    def _rag(self, explain):
+        """Chế độ llm: sinh giải thích bằng Claude, cần chỉ mục và khóa API; thiếu thì vẫn công bố với căn cứ từ fact.
+        Chế độ extractive (mặc định) không cần gì ngoài facts.csv nên không dựng retriever."""
+        if not explain or self.cfg["rag"].get("mode", "extractive") != "llm":
+            return None, {}
+        if not (get_path(self.cfg, "knowledge") / "index" / "chunks.jsonl").exists():
+            log.warning("chưa có chỉ mục RAG, bỏ qua giải thích")
+            return None, {}
+        if not os.environ.get("ANTHROPIC_API_KEY"):
+            log.warning("thiếu ANTHROPIC_API_KEY, bỏ qua giải thích RAG")
+            return None, {}
+        return Retriever(self.cfg), rag_generate.load_cache(self.cfg)
 
     def _thresholds(self):
         if self.bundle:
@@ -39,7 +60,7 @@ class Producer:
         frames = {h: tr.assign(spei_pred=tr["spei3"]) for h in HORIZONS}
         return sri_mod.fit_thresholds(frames, self.ctx)
 
-    def produce(self, month, fc, explain, move_latest=True):
+    def produce(self, month, fc, explain, move_latest=True, with_text=True):
         tmp = self.serving / f".tmp-{month}"
         tmp.mkdir(parents=True, exist_ok=True)
         risk = sri_mod.compute(fc, self.ctx, self.thresholds)
@@ -47,9 +68,17 @@ class Producer:
         risk.to_csv(tmp / "salinity_risk.csv", index=False)
         explain.to_csv(tmp / "explain.csv", index=False)
         cal_month, provinces, rec = int(month[5:]), self.agri["provinces"], {}
+        use_rag = with_text and self.retriever is not None
         for st in self.stations:
-            ctx = context(fc[fc["station"] == st], risk[risk["station"] == st], cal_month, self.coastal[st], self.bss_h2)
-            rec[st] = dict(crops=provinces.get(st, []), actions=apply_rules(self.rules, ctx, provinces.get(st, []), self.agri))
+            ctx = context(fc[fc["station"] == st], cal_month, self.coastal[st], self.bss_h2)
+            actions = apply_rules(self.rules, ctx, provinces.get(st, []), self.agri, self.facts)
+            if with_text:
+                attach_evidence(actions, self.rules, st, self.facts)
+            if use_rag:
+                rag_generate.attach_explanations(actions, st, self.retriever, self.cfg, cache=self.cache)
+            rec[st] = dict(crops=provinces.get(st, []), actions=actions)
+        if use_rag:
+            rag_generate.save_cache(self.cfg, self.cache)
         (tmp / "recommendations.json").write_text(json.dumps(rec, ensure_ascii=False))
         publish(tmp, month, self.serving, self.stations, move_latest)
 
@@ -76,7 +105,7 @@ def backfill(p, cfg):
     for month, fc in allfc.groupby("issued"):
         if len(fc) == 3 * len(p.stations):
             rows = p.full[p.full["date"] == pd.Timestamp(f"{month}-01")]
-            p.produce(month, fc.reset_index(drop=True), explain_rows(rows, p.bundle), move_latest=False)
+            p.produce(month, fc.reset_index(drop=True), explain_rows(rows, p.bundle), move_latest=False, with_text=False)
             n += 1
     return n
 
@@ -95,7 +124,7 @@ def main(argv=None):
             subprocess.run([sys.executable, "-m", mod], check=True)
     full = load_full(cfg)
     bundle = None if args.baseline else load_bundle(cfg)
-    p = Producer(cfg, full, bundle)
+    p = Producer(cfg, full, bundle, explain=True)
     write_shared(cfg, full)
     if args.backfill:
         log.info("đã phủ %d tháng", backfill(p, cfg))

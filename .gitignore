@@ -15,9 +15,7 @@ __pycache__/
 .vscode/
 
 # Dữ liệu thô, trung gian và kết quả xử lý cục bộ (Cực kỳ quan trọng vì dung lượng lớn)
-data/raw/
-data/interim/
-data/processed/
+
 
 # Nhật ký log chạy hệ thống
 logs/*.log
@@ -32,9 +30,7 @@ models/*.bin
 models/**/*.joblib
 
 # Báo cáo kết quả kiểm định cục bộ (nếu không cần commit kết quả chạy thử)
-reports/figures/*
-reports/validation_report.csv
-reports/spei_sanity.csv
+
 
 # Các file cấu hình môi trường nhạy cảm
 .env
@@ -47,3 +43,9 @@ website_ui/scripts/.cache/
 
 # PDF dựng tự động từ báo cáo (giữ lại tài liệu .md và PDF trong docs/)
 reports/**/*.pdf
+
+# Báo cáo tiến độ dựng cục bộ
+/reportw4.pdf
+
+# Tài liệu dự án (giữ cục bộ, không đưa lên git)
+docs/

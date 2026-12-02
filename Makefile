@@ -1,7 +1,7 @@
 PY ?= .venv/bin/python
 RUN = PYTHONPATH=src $(PY) -m
 
-.PHONY: install fetch external validate build data test freeze-raw check-raw preprocess baseline
+.PHONY: install fetch external validate build data test freeze-raw check-raw preprocess baseline facts facts-coverage
 
 
 install:
@@ -20,6 +20,12 @@ build:      ## dataset tháng: SPEI, đặc trưng, nhãn
 	$(RUN) mekong.features.build
 
 data: fetch external validate build
+
+facts:      ## trích fact có trích dẫn từ kho tài liệu (gọi Claude, có cache)
+	$(RUN) mekong.rag.extract
+
+facts-coverage: ## bảng độ phủ fact theo cây/con x chủ đề, không gọi Claude
+	$(RUN) mekong.rag.extract --coverage
 
 test:
 	$(PY) -m pytest -q

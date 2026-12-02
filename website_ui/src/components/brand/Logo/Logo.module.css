@@ -1,5 +1,5 @@
 .logo { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
 .text { display: flex; flex-direction: column; line-height: 1.15; }
-.word { font-size: 18px; font-weight: 500; letter-spacing: -0.02em; }
-.word b { font-weight: 700; color: var(--brand); }
-.tag { font-size: 11.5px; color: var(--ink-3); }
+.word { font-size: var(--text-17); font-weight: var(--weight-bold); letter-spacing: -0.03em; }
+.word b { font-weight: var(--weight-bold); color: var(--brand); }
+.tag { font-size: var(--text-11); color: var(--ink-3); letter-spacing: 0.01em; }

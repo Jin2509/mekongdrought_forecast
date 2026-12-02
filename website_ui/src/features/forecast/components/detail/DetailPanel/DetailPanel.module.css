@@ -1,2 +1,5 @@
-.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-.cards { display: flex; flex-direction: column; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.section {
+  margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-strong);
+  font-size: var(--text-11); font-weight: var(--weight-bold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3);
+}

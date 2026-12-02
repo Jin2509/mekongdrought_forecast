@@ -1,0 +1,4 @@
+.list { list-style: none; display: grid; gap: 3px; font-size: var(--text-13); }
+.list li { display: flex; align-items: center; gap: 8px; }
+.list i { width: 16px; height: 10px; border-radius: 2px; outline: 1px solid var(--swatch-edge); outline-offset: -1px; flex: none; }
+.list small { margin-left: auto; padding-left: 12px; color: var(--ink-3); font-size: var(--text-12); font-variant-numeric: tabular-nums; }

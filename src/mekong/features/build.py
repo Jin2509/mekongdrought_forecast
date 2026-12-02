@@ -16,7 +16,7 @@ import pandas as pd
 
 from mekong.config import get_path, load_config, setup_logging
 from mekong.features.aggregate import hargreaves_et0, monthly_station
-from mekong.features.external import load_dmi, load_discharge, load_oni, tide_proxy
+from mekong.features.external import NINO34_FILE, load_dmi, load_discharge, load_nino34, load_oni, tide_proxy
 from mekong.features.spei import spei
 
 log = logging.getLogger("features.build")
@@ -58,6 +58,9 @@ def add_features(df, fcfg):
     df["oni_lag2"] = g["oni"].shift(2)
     df["oni_lag3"] = g["oni"].shift(3)
     df["dmi_lag1"] = g["dmi"].shift(1)
+    # Niño 3.4 tháng t công bố vài ngày sau tháng t (cùng độ trễ với ERA5) nên dùng được ngay ở tháng phát hành
+    if "nino34" in df.columns:
+        df["nino34_lag1"] = g["nino34"].shift(1)
     src, thr = f"spei{fcfg['target_scale']}", fcfg["drought_threshold"]
     for h in fcfg["horizons"]:
         y = g[src].shift(-h)
@@ -118,6 +121,8 @@ def main(argv=None):
 
     shared = [load_oni(ext / "oni.ascii.txt"), load_dmi(ext / "dmi.had.long.data"),
               load_discharge(ext / "discharge_daily.csv", calib_years), tide_proxy(df.index)]
+    if "nino34" in fcfg.get("climate_indices", []):
+        shared.append(load_nino34(ext / NINO34_FILE))
     shared = pd.concat(shared, axis=1, sort=True)
     df = df.join(shared, how="left").reset_index()
     df = add_features(df, fcfg)

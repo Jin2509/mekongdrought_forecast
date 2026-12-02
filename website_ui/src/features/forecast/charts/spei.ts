@@ -1,52 +1,80 @@
-import { AXIS, axisDecimal, BRAND, GRID, INK2, INK3, LEGEND, num2, SPLIT, TOOLTIP } from "@/components/charts/theme";
-import { CLASS_COLORS } from "@/lib/domain/scales";
-import { fmtMonth } from "@/lib/utils/format";
+import {
+  AXIS, decimalAxisLabel, BRAND, endLabel, GRID, INK2, INK3, LINE_POINTER, formatValue, SPLIT, TOOLTIP, VALUE_AXIS, WHITE, ZERO_LINE,
+} from "@/components/charts/theme";
+import { ForecastClass } from "@/lib/domain/enums";
+import { FORECAST_CLASS_COLORS } from "@/lib/domain/scales";
+import { formatMonth, formatNumber } from "@/lib/utils/format";
 import type { UnitForecast } from "../types";
 
-/** SPEI-3 lịch sử nối với dự báo và dải q0,1–q0,9. */
-export function speiOption({ months, spei3, fc }: { months: string[]; spei3: (number | null)[]; fc: UnitForecast }) {
-  const hz = fc.horizons;
-  const x = [...months, ...hz.map((h) => h.target)];
+const DRY = FORECAST_CLASS_COLORS[ForecastClass.Drought];
+
+/**
+ * SPEI-3 history joined to the 1–3 month forecast median and its 10–90 % quantile band.
+ * Shaded areas mark the drought zone (SPEI ≤ −1) and the wet zone (SPEI ≥ 1); a dashed vertical line marks
+ * the issue month; the last forecast median is labelled on the line itself.
+ */
+export function speiOption({ months, spei3, forecast }: {
+  months: string[];
+  spei3: (number | null)[];
+  forecast: UnitForecast;
+}): object {
+  const horizons = forecast.horizons;
+  const x = [...months, ...horizons.map((h) => h.target)];
   const n = months.length;
   const pad = (arr: (number | null)[], at: number) => x.map((_, i) => (i >= at && i - at < arr.length ? arr[i - at] : null));
   const last = spei3[n - 1] ?? 0;
-  const fcLine = pad([last, ...hz.map((h) => h.q50)], n - 1);
-  const lower = pad([last, ...hz.map((h) => h.q10)], n - 1);
-  const width = pad([0, ...hz.map((h) => h.q90 - h.q10)], n - 1);
-  const observed = pad(hz.map((h) => h.observed), n);
-  const hasObs = hz.some((h) => h.observed !== null);
+  const forecastLine = pad([last, ...horizons.map((h) => h.q50)], n - 1);
+  const lower = pad([last, ...horizons.map((h) => h.q10)], n - 1);
+  const width = pad([0, ...horizons.map((h) => h.q90 - h.q10)], n - 1);
+  const observed = pad(horizons.map((h) => h.observed), n);
+  const hasObserved = horizons.some((h) => h.observed !== null);
+  const lastQ50 = horizons[horizons.length - 1].q50;
 
   return {
-    tooltip: { ...TOOLTIP, trigger: "axis", valueFormatter: num2 },
-    legend: { ...LEGEND, data: ["Lịch sử", "Dự báo", "Khoảng 10–90%", ...(hasObs ? ["Đo thực"] : [])] },
-    grid: GRID,
-    xAxis: { type: "category", data: x.map(fmtMonth), boundaryGap: false, ...AXIS },
-    yAxis: { type: "value", min: -3, max: 3, ...AXIS, ...SPLIT, axisLine: { show: false }, axisLabel: axisDecimal(0) },
+    tooltip: { ...TOOLTIP, trigger: "axis", axisPointer: LINE_POINTER, valueFormatter: formatValue },
+    legend: { show: false },
+    grid: { ...GRID, top: 24, right: 46 },
+    xAxis: { type: "category", data: x.map(formatMonth), boundaryGap: false, ...AXIS },
+    yAxis: { type: "value", min: -3, max: 3, interval: 1, ...VALUE_AXIS, ...SPLIT, axisLabel: decimalAxisLabel(0) },
     dataZoom: [{ type: "inside", startValue: Math.max(0, n - 24) }],
     series: [
       {
         name: "Lịch sử", type: "line", data: [...spei3, null, null, null], showSymbol: false,
-        lineStyle: { width: 2, color: INK2 }, itemStyle: { color: INK2 },
+        lineStyle: { width: 1.75, color: INK2 }, itemStyle: { color: INK2 },
+        markArea: {
+          silent: true,
+          data: [
+            [{ yAxis: -3, itemStyle: { color: "rgba(247,165,65,0.12)" }, label: { show: true, position: "insideBottomLeft", formatter: "Vùng hạn  ≤ −1", color: "#a4561a", fontSize: 11, fontWeight: "normal" } }, { yAxis: -1 }],
+            [{ yAxis: 1, itemStyle: { color: "rgba(58,134,200,0.07)" }, label: { show: true, position: "insideTopLeft", formatter: "Vùng ẩm  ≥ 1", color: "#2d6a9f", fontSize: 11, fontWeight: "normal" } }, { yAxis: 3 }],
+          ],
+        },
         markLine: {
           symbol: "none", silent: true,
-          label: { formatter: "{b}", position: "insideStartTop", color: INK3, fontSize: 11 },
           data: [
-            { yAxis: -1, name: "Hạn", lineStyle: { color: CLASS_COLORS[0], type: "dashed", width: 1 } },
-            { yAxis: 1, name: "Ẩm", lineStyle: { color: CLASS_COLORS[2], type: "dashed", width: 1 } },
+            { yAxis: 0, lineStyle: { color: ZERO_LINE, type: "solid", width: 1 }, label: { show: false } },
+            {
+              xAxis: formatMonth(months[n - 1]),
+              lineStyle: { color: INK3, type: [3, 3], width: 1 },
+              label: { formatter: "Phát hành", position: "end", color: INK3, fontSize: 11, distance: 4 },
+            },
           ],
         },
       },
-      // Dải = cận dưới (ẩn) + độ rộng xếp chồng; stackStrategy "all" để cộng cả khi cận dưới âm.
+      // The band is an invisible lower bound plus a stacked width; stackStrategy "all" also stacks negative lower bounds.
       { name: "band-lo", type: "line", data: lower, stack: "band", stackStrategy: "all", symbol: "none", lineStyle: { opacity: 0 }, tooltip: { show: false } },
       {
         name: "Khoảng 10–90%", type: "line", data: width, stack: "band", stackStrategy: "all", symbol: "none",
-        lineStyle: { opacity: 0 }, areaStyle: { color: "rgba(200,69,27,0.16)" }, itemStyle: { color: "rgba(200,69,27,0.4)" }, tooltip: { show: false },
+        lineStyle: { opacity: 0 }, areaStyle: { color: "rgba(217,72,28,0.18)" }, itemStyle: { color: "rgba(217,72,28,0.4)" }, tooltip: { show: false },
       },
       {
-        name: "Dự báo", type: "line", data: fcLine, symbolSize: 8,
-        lineStyle: { type: "dashed", width: 2, color: CLASS_COLORS[0] }, itemStyle: { color: CLASS_COLORS[0], borderColor: "#fff", borderWidth: 2 },
+        name: "Dự báo", type: "line", data: forecastLine, symbolSize: 7, symbol: "circle",
+        lineStyle: { type: [5, 3], width: 2, color: DRY }, itemStyle: { color: DRY, borderColor: WHITE, borderWidth: 1.5 },
+        endLabel: endLabel(formatNumber(lastQ50), DRY),
       },
-      ...(hasObs ? [{ name: "Đo thực", type: "scatter", data: observed, symbol: "diamond", symbolSize: 11, itemStyle: { color: BRAND, borderColor: "#fff", borderWidth: 2 } }] : []),
+      ...(hasObserved ? [{
+        name: "SPEI-3 thật", type: "scatter", data: observed, symbol: "diamond", symbolSize: 10,
+        itemStyle: { color: BRAND, borderColor: WHITE, borderWidth: 1.5 },
+      }] : []),
     ],
   };
 }

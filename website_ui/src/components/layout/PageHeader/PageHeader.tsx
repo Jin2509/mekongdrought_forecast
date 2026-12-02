@@ -1,7 +1,12 @@
 import type { ReactNode } from "react";
 import styles from "./PageHeader.module.css";
 
-export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
+export interface PageHeaderProps {
+  title: string;
+  children?: ReactNode;
+}
+
+export function PageHeader({ title, children }: PageHeaderProps) {
   return (
     <header className={styles.head}>
       <h1>{title}</h1>

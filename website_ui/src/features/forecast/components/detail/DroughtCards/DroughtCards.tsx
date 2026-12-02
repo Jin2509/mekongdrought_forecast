@@ -1,29 +1,52 @@
 import { Chart } from "@/components/charts/Chart";
+import { ChartKey } from "../ChartKey";
+import { BRAND, INK2 } from "@/components/charts/theme";
 import { Card } from "@/components/ui/Card";
 import { Skeleton } from "@/components/ui/Skeleton";
-import type { Explanation } from "@/lib/api/types";
-import { fmtMonth } from "@/lib/utils/format";
+import { ForecastClass } from "@/lib/domain/enums";
+import { FORECAST_CLASS_COLORS, FORECAST_CLASSES } from "@/lib/domain/scales";
+import { formatMonth } from "@/lib/utils/format";
+import { FORECAST_CLASS_LABELS } from "@/locales/vi";
 import { probabilityOption } from "../../../charts/probability";
 import { shapOption } from "../../../charts/shap";
 import { speiOption } from "../../../charts/spei";
+import type { SpeiHistory, UnitExplanation } from "../../../hooks/useUnitDetail";
 import type { UnitForecast } from "../../../types";
 
-export function DroughtCards({ fc, spei, shap, target }: {
-  fc: UnitForecast;
-  spei: { months: string[]; spei3: (number | null)[] } | null;
-  shap: Pick<Explanation, "base" | "prediction" | "values"> | null;
+const DROUGHT_COLOR = FORECAST_CLASS_COLORS[ForecastClass.Drought];
+
+export interface DroughtCardsProps {
+  forecast: UnitForecast;
+  spei?: SpeiHistory;
+  shap?: UnitExplanation;
   target: string;
-}) {
+  month: string;
+}
+
+export function DroughtCards({ forecast, spei, shap, target, month }: DroughtCardsProps) {
+  const hasObserved = forecast.horizons.some((h) => h.observed !== null);
   return (
     <>
-      <Card title="SPEI-3: lịch sử và dự báo" sub="Đường nét đứt là trung vị dự báo, vùng cam là khoảng tin cậy 10–90%. Điểm hình thoi là giá trị đo thực nếu đã có.">
-        {spei ? <Chart option={speiOption({ ...spei, fc })} height={280} label="Biểu đồ SPEI-3 lịch sử và dự báo" /> : <Skeleton height={280} />}
+      <Card title="SPEI-3: hai năm qua và ba tháng tới"
+            sub={`Giá trị dưới −1 là hạn. Kéo hoặc cuộn trên biểu đồ để xem xa hơn; phát hành ${formatMonth(month)}.`}
+            source="Nguồn: ERA5 (Open-Meteo), mô hình MekoDrought">
+        <ChartKey items={[
+          { label: "Lịch sử", color: INK2, shape: "line" },
+          { label: "Dự báo trung vị", color: DROUGHT_COLOR, shape: "dashed" },
+          { label: "Khoảng 10–90%", color: DROUGHT_COLOR, shape: "band" },
+          ...(hasObserved ? [{ label: "SPEI-3 thật", color: BRAND, shape: "diamond" as const }] : []),
+        ]} />
+        {spei
+          ? <Chart option={speiOption({ ...spei, forecast })} height={260} label="Biểu đồ SPEI-3 lịch sử và dự báo" />
+          : <Skeleton height={260} />}
       </Card>
-      <Card title="Xác suất ba lớp hạn" sub="Theo từng tháng dự báo.">
-        <Chart option={probabilityOption(fc)} height={220} label="Xác suất hạn, bình thường, ẩm theo tháng dự báo" />
+      <Card title="Xác suất ba lớp theo tháng" sub="Tổng mỗi hàng là 100%.">
+        <ChartKey items={FORECAST_CLASSES.map((forecastClass) => ({ label: FORECAST_CLASS_LABELS[forecastClass], color: FORECAST_CLASS_COLORS[forecastClass], shape: "box" as const }))} />
+        <Chart option={probabilityOption(forecast)} height={118} label="Xác suất hạn, bình thường, ẩm theo tháng dự báo" />
       </Card>
-      <Card title={`Vì sao có dự báo tháng ${fmtMonth(target)}`} sub="Đóng góp của từng yếu tố (SHAP). Cam: kéo về phía hạn. Xanh: kéo về phía ẩm.">
-        {shap ? <Chart option={shapOption(shap)} height={300} label="Đóng góp của các yếu tố vào dự báo" /> : <Skeleton height={300} />}
+      <Card title={`Vì sao mô hình dự báo như vậy cho ${formatMonth(target)}`}
+            sub="Mười yếu tố đóng góp nhiều nhất (SHAP). Thanh cam kéo dự báo về phía hạn, thanh xanh kéo về phía ẩm.">
+        {shap ? <Chart option={shapOption(shap)} height={268} label="Đóng góp của các yếu tố vào dự báo" /> : <Skeleton height={268} />}
       </Card>
     </>
   );

@@ -1,1 +1,2 @@
-export * from "./ProvinceRow";
+export { ProvinceRow } from "./ProvinceRow";
+export type { ProvinceRowProps } from "./ProvinceRow";

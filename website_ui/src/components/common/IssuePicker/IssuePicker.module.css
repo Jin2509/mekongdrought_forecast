@@ -1,32 +1,43 @@
 .picker { position: relative; }
-.row { display: flex; align-items: stretch; gap: 2px; height: 40px; padding: 3px; background: var(--paper-2); border-radius: var(--radius-s); }
-.row button { border: 0; border-radius: 7px; cursor: pointer; }
-.step { width: 30px; display: grid; place-items: center; background: transparent; color: var(--ink-2); }
-.step:hover:not(:disabled) { background: var(--card); }
-.step:disabled { opacity: 0.35; cursor: default; }
-.current {
-  display: inline-flex; align-items: center; gap: 7px; padding: 0 12px; background: var(--card);
-  font-weight: 600; font-size: 14px; color: var(--brand-strong); box-shadow: 0 1px 2px rgb(16 39 46 / 0.14);
+.row {
+  display: flex; align-items: stretch; height: var(--control-h); background: var(--card);
+  border: 1px solid var(--line-strong); border-radius: var(--radius-control); overflow: hidden;
 }
+.row button { border: 0; cursor: pointer; background: transparent; }
+.step { width: 32px; display: grid; place-items: center; color: var(--ink-2); }
+.step:hover:not(:disabled) { background: var(--paper); color: var(--ink); }
+.step:disabled { opacity: 0.3; cursor: default; }
+.current {
+  display: inline-flex; align-items: center; gap: 7px; padding: 0 10px;
+  border-inline: 1px solid var(--line) !important;
+  font-weight: var(--weight-bold); font-size: var(--text-14); color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.current svg { color: var(--ink-3); }
+.current:hover { background: var(--paper); }
+
 .pop {
   position: absolute; z-index: 60; top: calc(100% + 8px); left: 0; width: min(368px, calc(100vw - 32px));
   padding: 12px; background: var(--card); border: 1px solid var(--line);
-  border-radius: var(--radius-m); box-shadow: var(--shadow-pop);
+  border-radius: var(--radius-card); box-shadow: var(--shadow-pop);
 }
+.picker[data-placement="up"] .pop { top: auto; bottom: calc(100% + 10px); }
 .quick { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
 .quick button {
-  height: 32px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: 999px;
-  background: var(--card); font-size: 12.5px; font-weight: 500; cursor: pointer; white-space: nowrap;
+  height: 30px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill);
+  background: var(--card); font-size: var(--text-13); font-weight: var(--weight-regular); cursor: pointer; white-space: nowrap;
 }
 .quick button:hover { background: var(--paper); }
-.quick button[data-on] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.quick button[data-on] { background: var(--ink); border-color: var(--ink); color: var(--white); }
 .grid { display: grid; grid-template-columns: 78px 1fr; gap: 12px; }
 .years { display: flex; flex-direction: column; gap: 2px; height: 190px; overflow-y: auto; padding-right: 4px; }
-.years button, .months button { border: 0; border-radius: 7px; background: transparent; cursor: pointer; font-size: 13.5px; }
+.years button, .months button {
+  border: 0; border-radius: var(--radius-control); background: transparent; cursor: pointer;
+  font-size: var(--text-13-5); font-variant-numeric: tabular-nums;
+}
 .years button { flex: none; height: 32px; }
-.years button:hover, .months button:hover:not(:disabled) { background: var(--brand-tint); }
-.years button[aria-pressed="true"] { background: var(--paper-2); font-weight: 600; }
+.years button:hover, .months button:hover:not(:disabled) { background: var(--paper-2); }
+.years button[aria-pressed="true"] { background: var(--paper-2); font-weight: var(--weight-bold); }
 .months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; align-content: start; }
-.months button { height: 42px; }
+.months button { height: 40px; }
 .months button:disabled { color: var(--line-strong); cursor: default; }
-.months button[aria-pressed="true"] { background: var(--brand); color: #fff; font-weight: 600; }
+.months button[aria-pressed="true"] { background: var(--ink); color: var(--white); font-weight: var(--weight-bold); }

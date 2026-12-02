@@ -6,12 +6,12 @@ import { Suspense } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { NAV_ITEMS } from "@/config/navigation";
 
-interface Props {
+export interface NavLinksProps {
   linkClassName: string;
   iconSize: number;
 }
 
-function Links({ linkClassName, iconSize, month }: Props & { month?: string | null }) {
+function Links({ linkClassName, iconSize, month }: NavLinksProps & { month?: string | null }) {
   const pathname = usePathname();
   const current = pathname.endsWith("/") ? pathname : `${pathname}/`;
   return NAV_ITEMS.map((item) => (
@@ -27,13 +27,13 @@ function Links({ linkClassName, iconSize, month }: Props & { month?: string | nu
   ));
 }
 
-function LinksWithMonth(props: Props) {
+function LinksWithMonth(props: NavLinksProps) {
   const month = useSearchParams().get("month");
   return <Links {...props} month={month} />;
 }
 
-/** Các liên kết menu, giữ tháng phát hành khi đi giữa Bản đồ và Khuyến nghị. */
-export function NavLinks(props: Props) {
+/** Main navigation links; the selected issue month is carried between the map and the advice page. */
+export function NavLinks(props: NavLinksProps) {
   return (
     <Suspense fallback={<Links {...props} />}>
       <LinksWithMonth {...props} />

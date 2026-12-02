@@ -1,1 +1,1 @@
-export * from "./MobileTabs";
+export { MobileTabs } from "./MobileTabs";

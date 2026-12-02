@@ -2,15 +2,24 @@ import Link from "next/link";
 import type { ButtonHTMLAttributes, ComponentProps } from "react";
 import styles from "./Button.module.css";
 
-type Variant = "primary" | "secondary";
+export type ButtonVariant = "primary" | "secondary";
 
-const cls = (variant: Variant, grow?: boolean, className?: string) =>
-  [styles.button, styles[variant], grow ? styles.grow : "", className ?? ""].filter(Boolean).join(" ");
-
-export function Button({ variant = "secondary", grow, className, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; grow?: boolean }) {
-  return <button type="button" className={cls(variant, grow, className)} {...rest} />;
+interface ButtonStyleProps {
+  variant?: ButtonVariant;
+  /** Stretch to fill the available width of a flex row. */
+  isFullWidth?: boolean;
 }
 
-export function ButtonLink({ variant = "primary", grow, className, ...rest }: ComponentProps<typeof Link> & { variant?: Variant; grow?: boolean }) {
-  return <Link className={cls(variant, grow, className)} {...rest} />;
+export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & ButtonStyleProps;
+export type ButtonLinkProps = ComponentProps<typeof Link> & ButtonStyleProps;
+
+const classNameFor = (variant: ButtonVariant, isFullWidth?: boolean, className?: string): string =>
+  [styles.button, styles[variant], isFullWidth ? styles.fullWidth : "", className ?? ""].filter(Boolean).join(" ");
+
+export function Button({ variant = "secondary", isFullWidth, className, ...rest }: ButtonProps) {
+  return <button type="button" className={classNameFor(variant, isFullWidth, className)} {...rest} />;
+}
+
+export function ButtonLink({ variant = "primary", isFullWidth, className, ...rest }: ButtonLinkProps) {
+  return <Link className={classNameFor(variant, isFullWidth, className)} {...rest} />;
 }

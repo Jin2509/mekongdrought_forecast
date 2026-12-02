@@ -1,12 +1,23 @@
-.page { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(360px, 30vw, 440px); }
-.page[data-has-detail] { grid-template-columns: minmax(420px, 1fr) minmax(460px, 40%); }
-.mapColumn { position: relative; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+/* Desktop: the map fills the page and the side panel is docked over its right edge. */
+.page { position: relative; flex: 1; min-height: 0; display: flex; overflow: hidden; }
+.page[data-resizing] { cursor: col-resize; }
+.page[data-resizing] * { transition: none !important; }
+
+.mapColumn { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.map { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+/* Overview and detail content fade and rise in when they swap. */
+.enter { animation: panel-enter var(--duration) var(--ease-emphasized); }
+@keyframes panel-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
 
 @media (max-width: 1023px) {
-  .page, .page[data-has-detail] { display: flex; flex-direction: column; }
+  .page { flex-direction: column; overflow: visible; }
   .mapColumn { flex: none; }
-  .mapColumn > :last-child { min-height: 460px; }
+  .map { min-height: 520px; }
 }
 @media (max-width: 720px) {
-  .mapColumn > :last-child { min-height: 0; }
+  .map { min-height: 100vw; }
 }

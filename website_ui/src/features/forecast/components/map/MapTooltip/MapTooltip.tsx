@@ -1,48 +1,51 @@
-import { LEVEL_NAMES, speiBin } from "@/lib/domain/scales";
-import { fmtMonth, fmtNum, fmtPct } from "@/lib/utils/format";
-import type { Mode, UnitValue } from "../../../types";
+import { MapLayer } from "@/lib/domain/enums";
+import { droughtLevelOf, OFF_SEASON_COLOR, SALINITY_LEVEL_COLORS, speiColor } from "@/lib/domain/scales";
+import { formatMonth, formatNumber, formatPercent } from "@/lib/utils/format";
+import { DROUGHT_LEVEL_LABELS, LOADING_LABEL, OFF_SEASON_LABEL, SALINITY_LEVEL_LABELS } from "@/locales/vi";
+import type { UnitValue } from "../../../types";
+import type { MapTooltipProps } from "./MapTooltip.types";
 import styles from "./MapTooltip.module.css";
 
-function Body({ mode, value }: { mode: Mode; value?: UnitValue }) {
-  if (mode === "drought" && value?.d) {
-    const { d } = value;
+function TooltipBody({ layer, value }: { layer: MapLayer; value?: UnitValue }) {
+  if (layer === MapLayer.Drought && value?.drought) {
+    const { q50, q10, q90, probs, target } = value.drought;
     return (
       <>
-        <span className={styles.lead}>{speiBin(d.q50).label} · {fmtMonth(d.target)}</span>
+        <p className={styles.lead}>
+          <i style={{ background: speiColor(q50) }} />
+          <span className={styles.big}>{formatNumber(q50)}</span>
+          <span>{DROUGHT_LEVEL_LABELS[droughtLevelOf(q50)]}</span>
+        </p>
         <dl>
-          <div><dt>SPEI-3</dt><dd>{fmtNum(d.q50)}</dd></div>
-          <div><dt>Xác suất hạn</dt><dd>{fmtPct(d.probs.drought)}</dd></div>
-          <div><dt>Xác suất ẩm</dt><dd>{fmtPct(d.probs.wet)}</dd></div>
+          <div><dt>Xác suất hạn</dt><dd>{formatPercent(probs.drought)}</dd></div>
+          <div><dt>Xác suất ẩm</dt><dd>{formatPercent(probs.wet)}</dd></div>
+          <div><dt>Khoảng 10–90%</dt><dd>{formatNumber(q10, 1)} … {formatNumber(q90, 1)}</dd></div>
         </dl>
+        <p className={styles.foot}>SPEI-3 dự báo cho {formatMonth(target)}</p>
       </>
     );
   }
-  if (mode === "salinity" && value?.s) {
-    const { s } = value;
+  if (layer === MapLayer.Salinity && value?.salinity) {
+    const { isDrySeason, level, sri, target } = value.salinity;
     return (
       <>
-        <span className={styles.lead}>
-          {s.dry ? `Nguy cơ ${LEVEL_NAMES[s.level].toLowerCase()}` : "Ngoài mùa khô"} · {fmtMonth(s.target)}
-        </span>
-        {s.dry && <dl><div><dt>SRI</dt><dd>{fmtNum(s.sri)}</dd></div></dl>}
+        <p className={styles.lead}>
+          <i style={{ background: isDrySeason ? SALINITY_LEVEL_COLORS[level] : OFF_SEASON_COLOR }} />
+          {isDrySeason && <span className={styles.big}>{formatNumber(sri)}</span>}
+          <span>{isDrySeason ? `Nguy cơ ${SALINITY_LEVEL_LABELS[level].toLowerCase()}` : OFF_SEASON_LABEL}</span>
+        </p>
+        <p className={styles.foot}>Chỉ số rủi ro mặn cho {formatMonth(target)}</p>
       </>
     );
   }
-  return <span className={styles.lead}>Đang tải…</span>;
+  return <p className={styles.foot}>{LOADING_LABEL}</p>;
 }
 
-export function MapTooltip({ name, mode, value, x, y, flip }: {
-  name: string;
-  mode: Mode;
-  value?: UnitValue;
-  x: number;
-  y: number;
-  flip: boolean;
-}) {
+export function MapTooltip({ name, layer, value, x, y, isFlipped }: MapTooltipProps) {
   return (
-    <div className={styles.tooltip} style={{ left: x, top: y }} data-flip={flip || undefined}>
-      <strong>{name}</strong>
-      <Body mode={mode} value={value} />
+    <div className={styles.tooltip} style={{ left: x, top: y }} data-flip={isFlipped || undefined}>
+      <strong className={styles.name}>{name}</strong>
+      <TooltipBody layer={layer} value={value} />
     </div>
   );
 }

@@ -1,1 +1,1 @@
-export * from "./CommunityHero";
+export { CommunityHero } from "./CommunityHero";

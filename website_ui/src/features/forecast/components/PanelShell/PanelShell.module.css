@@ -1,3 +1,0 @@
-.panel { overflow-y: auto; min-height: 0; padding: 18px; background: var(--paper); border-left: 1px solid var(--line); container-type: inline-size; }
-@media (max-width: 1023px) { .panel { border-left: 0; border-top: 1px solid var(--line); overflow: visible; } }
-@media (max-width: 720px) { .panel { padding: 16px; } }

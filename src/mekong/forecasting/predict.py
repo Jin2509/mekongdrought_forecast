@@ -18,7 +18,11 @@ FC_COLS = ["issued", "station", "h", "target", "q10", "q50", "q90", "p_drought",
 LABELS = {"spei3": "SPEI-3 hiện tại", "spei1": "SPEI-1 hiện tại", "spei6": "SPEI-6 hiện tại", "D": "Cân bằng nước",
           "et0_sum": "Bốc thoát hơi", "sm_0_7": "Ẩm đất mặt", "sm_28_100": "Ẩm đất sâu", "q_TC_anom": "Lưu lượng Tân Châu",
           "oni_lag2": "ENSO (ONI trễ 2 tháng)", "oni_lag3": "ENSO (ONI trễ 3 tháng)", "dmi_lag1": "IOD (DMI trễ 1 tháng)",
-          "month_sin": "Mùa (sin)", "month_cos": "Mùa (cos)", "easterly_wind": "Gió chướng", "rh_mean": "Độ ẩm không khí"}
+          "month_sin": "Mùa (sin)", "month_cos": "Mùa (cos)", "easterly_wind": "Gió chướng", "rh_mean": "Độ ẩm không khí",
+          "spei12": "SPEI-12 hiện tại", "dry_spell_max": "Đợt khô dài nhất", "tmax_mean": "Nhiệt độ cao nhất",
+          "tmin_mean": "Nhiệt độ thấp nhất", "hot_days": "Số ngày nắng nóng", "wind_mean": "Tốc độ gió",
+          "coastal": "Trạm ven biển", "q_TC_min": "Lưu lượng Tân Châu thấp nhất", "tide_amp_max": "Đỉnh triều cường",
+          "tide_amp_mean": "Biên độ triều trung bình", "dry_season": "Mùa khô"}
 
 
 def label(feature):

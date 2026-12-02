@@ -1,0 +1,8 @@
+.key { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 6px; font-size: var(--text-12); color: var(--ink-2); }
+.key li { display: inline-flex; align-items: center; gap: 6px; }
+.key i { display: inline-block; flex: none; }
+.key i[data-shape="line"] { width: 16px; height: 2px; background: currentColor; border-radius: 1px; }
+.key i[data-shape="dashed"] { width: 16px; height: 0; border-top: 2px dashed currentColor; }
+.key i[data-shape="band"] { width: 14px; height: 10px; background: currentColor; opacity: 0.22; border-radius: 2px; }
+.key i[data-shape="box"] { width: 10px; height: 10px; background: currentColor; border-radius: 2px; }
+.key i[data-shape="diamond"] { width: 8px; height: 8px; background: currentColor; transform: rotate(45deg); margin: 0 2px; }

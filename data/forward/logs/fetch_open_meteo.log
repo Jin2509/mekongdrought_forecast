@@ -1,0 +1,145 @@
+2026-11-24 00:40:38,932 INFO ingestion.open_meteo: endpoint: https://archive-api.open-meteo.com/v1/archive (miễn phí), model: era5
+2026-11-24 00:40:38,932 INFO ingestion.open_meteo: === LA (Tan An) ===
+2026-11-24 00:40:38,934 INFO ingestion.open_meteo: bỏ qua (đã đủ) LA_daily_era5_1991_1995.csv
+2026-11-24 00:40:38,936 INFO ingestion.open_meteo: bỏ qua (đã đủ) LA_daily_era5_1996_2000.csv
+2026-11-24 00:40:38,937 INFO ingestion.open_meteo: bỏ qua (đã đủ) LA_daily_era5_2001_2005.csv
+2026-11-24 00:40:38,939 INFO ingestion.open_meteo: bỏ qua (đã đủ) LA_daily_era5_2006_2010.csv
+2026-11-24 00:40:38,941 INFO ingestion.open_meteo: bỏ qua (đã đủ) LA_daily_era5_2011_2015.csv
+2026-11-24 00:40:38,944 INFO ingestion.open_meteo: bỏ qua (đã đủ) LA_daily_era5_2016_2020.csv
+2026-11-24 00:40:38,945 INFO ingestion.open_meteo: bỏ qua (đã đủ) LA_daily_era5_2021_2025.csv
+2026-11-24 00:40:40,822 INFO ingestion.open_meteo: tọa độ trả về: lat=10.5 lon=106.5
+2026-11-24 00:40:40,830 INFO ingestion.open_meteo: đã lưu LA_daily_era5_2026_2026.csv (321 dòng)
+2026-11-24 00:40:42,787 INFO ingestion.open_meteo: gộp dữ liệu -> /Users/maiphutan/mekong_drought_forecast_RAG/data/forward/interim/LA_daily.csv
+2026-11-24 00:40:42,789 INFO ingestion.open_meteo: === TG (My Tho) ===
+2026-11-24 00:40:42,796 INFO ingestion.open_meteo: bỏ qua (đã đủ) TG_daily_era5_1991_1995.csv
+2026-11-24 00:40:42,801 INFO ingestion.open_meteo: bỏ qua (đã đủ) TG_daily_era5_1996_2000.csv
+2026-11-24 00:40:42,806 INFO ingestion.open_meteo: bỏ qua (đã đủ) TG_daily_era5_2001_2005.csv
+2026-11-24 00:40:42,810 INFO ingestion.open_meteo: bỏ qua (đã đủ) TG_daily_era5_2006_2010.csv
+2026-11-24 00:40:42,814 INFO ingestion.open_meteo: bỏ qua (đã đủ) TG_daily_era5_2011_2015.csv
+2026-11-24 00:40:42,819 INFO ingestion.open_meteo: bỏ qua (đã đủ) TG_daily_era5_2016_2020.csv
+2026-11-24 00:40:42,825 INFO ingestion.open_meteo: bỏ qua (đã đủ) TG_daily_era5_2021_2025.csv
+2026-11-24 00:40:43,101 INFO ingestion.open_meteo: tọa độ trả về: lat=10.25 lon=106.25
+2026-11-24 00:40:43,104 INFO ingestion.open_meteo: đã lưu TG_daily_era5_2026_2026.csv (321 dòng)
+2026-11-24 00:40:44,683 INFO ingestion.open_meteo: gộp dữ liệu -> /Users/maiphutan/mekong_drought_forecast_RAG/data/forward/interim/TG_daily.csv
+2026-11-24 00:40:44,683 INFO ingestion.open_meteo: === BT (Ben Tre) ===
+2026-11-24 00:40:44,685 INFO ingestion.open_meteo: bỏ qua (đã đủ) BT_daily_era5_1991_1995.csv
+2026-11-24 00:40:44,687 INFO ingestion.open_meteo: bỏ qua (đã đủ) BT_daily_era5_1996_2000.csv
+2026-11-24 00:40:44,688 INFO ingestion.open_meteo: bỏ qua (đã đủ) BT_daily_era5_2001_2005.csv
+2026-11-24 00:40:44,690 INFO ingestion.open_meteo: bỏ qua (đã đủ) BT_daily_era5_2006_2010.csv
+2026-11-24 00:40:44,691 INFO ingestion.open_meteo: bỏ qua (đã đủ) BT_daily_era5_2011_2015.csv
+2026-11-24 00:40:44,693 INFO ingestion.open_meteo: bỏ qua (đã đủ) BT_daily_era5_2016_2020.csv
+2026-11-24 00:40:44,695 INFO ingestion.open_meteo: bỏ qua (đã đủ) BT_daily_era5_2021_2025.csv
+2026-11-24 00:40:44,894 INFO ingestion.open_meteo: tọa độ trả về: lat=10.25 lon=106.5
+2026-11-24 00:40:44,897 INFO ingestion.open_meteo: đã lưu BT_daily_era5_2026_2026.csv (321 dòng)
+2026-11-24 00:40:47,981 INFO ingestion.open_meteo: gộp dữ liệu -> /Users/maiphutan/mekong_drought_forecast_RAG/data/forward/interim/BT_daily.csv
+2026-11-24 00:40:47,982 INFO ingestion.open_meteo: === TV (Tra Vinh) ===
+2026-11-24 00:40:47,987 INFO ingestion.open_meteo: bỏ qua (đã đủ) TV_daily_era5_1991_1995.csv
+2026-11-24 00:40:47,989 INFO ingestion.open_meteo: bỏ qua (đã đủ) TV_daily_era5_1996_2000.csv
+2026-11-24 00:40:47,992 INFO ingestion.open_meteo: bỏ qua (đã đủ) TV_daily_era5_2001_2005.csv
+2026-11-24 00:40:47,996 INFO ingestion.open_meteo: bỏ qua (đã đủ) TV_daily_era5_2006_2010.csv
+2026-11-24 00:40:47,999 INFO ingestion.open_meteo: bỏ qua (đã đủ) TV_daily_era5_2011_2015.csv
+2026-11-24 00:40:48,001 INFO ingestion.open_meteo: bỏ qua (đã đủ) TV_daily_era5_2016_2020.csv
+2026-11-24 00:40:48,003 INFO ingestion.open_meteo: bỏ qua (đã đủ) TV_daily_era5_2021_2025.csv
+2026-11-24 00:40:48,236 INFO ingestion.open_meteo: tọa độ trả về: lat=10.0 lon=106.25
+2026-11-24 00:40:48,238 INFO ingestion.open_meteo: đã lưu TV_daily_era5_2026_2026.csv (321 dòng)
+2026-11-24 00:40:49,807 INFO ingestion.open_meteo: gộp dữ liệu -> /Users/maiphutan/mekong_drought_forecast_RAG/data/forward/interim/TV_daily.csv
+2026-11-24 00:40:49,807 INFO ingestion.open_meteo: === VL (Vinh Long) ===
+2026-11-24 00:40:49,811 INFO ingestion.open_meteo: bỏ qua (đã đủ) VL_daily_era5_1991_1995.csv
+2026-11-24 00:40:49,813 INFO ingestion.open_meteo: bỏ qua (đã đủ) VL_daily_era5_1996_2000.csv
+2026-11-24 00:40:49,815 INFO ingestion.open_meteo: bỏ qua (đã đủ) VL_daily_era5_2001_2005.csv
+2026-11-24 00:40:49,817 INFO ingestion.open_meteo: bỏ qua (đã đủ) VL_daily_era5_2006_2010.csv
+2026-11-24 00:40:49,818 INFO ingestion.open_meteo: bỏ qua (đã đủ) VL_daily_era5_2011_2015.csv
+2026-11-24 00:40:49,820 INFO ingestion.open_meteo: bỏ qua (đã đủ) VL_daily_era5_2016_2020.csv
+2026-11-24 00:40:49,821 INFO ingestion.open_meteo: bỏ qua (đã đủ) VL_daily_era5_2021_2025.csv
+2026-11-24 00:40:50,142 INFO ingestion.open_meteo: tọa độ trả về: lat=10.25 lon=106.0
+2026-11-24 00:40:50,148 INFO ingestion.open_meteo: đã lưu VL_daily_era5_2026_2026.csv (321 dòng)
+2026-11-24 00:40:51,728 INFO ingestion.open_meteo: gộp dữ liệu -> /Users/maiphutan/mekong_drought_forecast_RAG/data/forward/interim/VL_daily.csv
+2026-11-24 00:40:51,728 INFO ingestion.open_meteo: === DT (Cao Lanh) ===
+2026-11-24 00:40:51,731 INFO ingestion.open_meteo: bỏ qua (đã đủ) DT_daily_era5_1991_1995.csv
+2026-11-24 00:40:51,732 INFO ingestion.open_meteo: bỏ qua (đã đủ) DT_daily_era5_1996_2000.csv
+2026-11-24 00:40:51,734 INFO ingestion.open_meteo: bỏ qua (đã đủ) DT_daily_era5_2001_2005.csv
+2026-11-24 00:40:51,735 INFO ingestion.open_meteo: bỏ qua (đã đủ) DT_daily_era5_2006_2010.csv
+2026-11-24 00:40:51,737 INFO ingestion.open_meteo: bỏ qua (đã đủ) DT_daily_era5_2011_2015.csv
+2026-11-24 00:40:51,738 INFO ingestion.open_meteo: bỏ qua (đã đủ) DT_daily_era5_2016_2020.csv
+2026-11-24 00:40:51,741 INFO ingestion.open_meteo: bỏ qua (đã đủ) DT_daily_era5_2021_2025.csv
+2026-11-24 00:40:52,265 INFO ingestion.open_meteo: tọa độ trả về: lat=10.5 lon=105.75
+2026-11-24 00:40:52,273 INFO ingestion.open_meteo: đã lưu DT_daily_era5_2026_2026.csv (321 dòng)
+2026-11-24 00:40:53,832 INFO ingestion.open_meteo: gộp dữ liệu -> /Users/maiphutan/mekong_drought_forecast_RAG/data/forward/interim/DT_daily.csv
+2026-11-24 00:40:53,832 INFO ingestion.open_meteo: === AG (Long Xuyen) ===
+2026-11-24 00:40:53,834 INFO ingestion.open_meteo: bỏ qua (đã đủ) AG_daily_era5_1991_1995.csv
+2026-11-24 00:40:53,835 INFO ingestion.open_meteo: bỏ qua (đã đủ) AG_daily_era5_1996_2000.csv
+2026-11-24 00:40:53,837 INFO ingestion.open_meteo: bỏ qua (đã đủ) AG_daily_era5_2001_2005.csv
+2026-11-24 00:40:53,838 INFO ingestion.open_meteo: bỏ qua (đã đủ) AG_daily_era5_2006_2010.csv
+2026-11-24 00:40:53,840 INFO ingestion.open_meteo: bỏ qua (đã đủ) AG_daily_era5_2011_2015.csv
+2026-11-24 00:40:53,841 INFO ingestion.open_meteo: bỏ qua (đã đủ) AG_daily_era5_2016_2020.csv
+2026-11-24 00:40:53,843 INFO ingestion.open_meteo: bỏ qua (đã đủ) AG_daily_era5_2021_2025.csv
+2026-11-24 00:40:54,056 INFO ingestion.open_meteo: tọa độ trả về: lat=10.25 lon=105.5
+2026-11-24 00:40:54,058 INFO ingestion.open_meteo: đã lưu AG_daily_era5_2026_2026.csv (321 dòng)
+2026-11-24 00:40:55,623 INFO ingestion.open_meteo: gộp dữ liệu -> /Users/maiphutan/mekong_drought_forecast_RAG/data/forward/interim/AG_daily.csv
+2026-11-24 00:40:55,623 INFO ingestion.open_meteo: === KG (Rach Gia) ===
+2026-11-24 00:40:55,625 INFO ingestion.open_meteo: bỏ qua (đã đủ) KG_daily_era5_1991_1995.csv
+2026-11-24 00:40:55,630 INFO ingestion.open_meteo: bỏ qua (đã đủ) KG_daily_era5_1996_2000.csv
+2026-11-24 00:40:55,633 INFO ingestion.open_meteo: bỏ qua (đã đủ) KG_daily_era5_2001_2005.csv
+2026-11-24 00:40:55,637 INFO ingestion.open_meteo: bỏ qua (đã đủ) KG_daily_era5_2006_2010.csv
+2026-11-24 00:40:55,641 INFO ingestion.open_meteo: bỏ qua (đã đủ) KG_daily_era5_2011_2015.csv
+2026-11-24 00:40:55,645 INFO ingestion.open_meteo: bỏ qua (đã đủ) KG_daily_era5_2016_2020.csv
+2026-11-24 00:40:55,649 INFO ingestion.open_meteo: bỏ qua (đã đủ) KG_daily_era5_2021_2025.csv
+2026-11-24 00:40:56,130 INFO ingestion.open_meteo: tọa độ trả về: lat=10.0 lon=105.25
+2026-11-24 00:40:56,136 INFO ingestion.open_meteo: đã lưu KG_daily_era5_2026_2026.csv (321 dòng)
+2026-11-24 00:40:57,725 INFO ingestion.open_meteo: gộp dữ liệu -> /Users/maiphutan/mekong_drought_forecast_RAG/data/forward/interim/KG_daily.csv
+2026-11-24 00:40:57,725 INFO ingestion.open_meteo: === CT (Can Tho) ===
+2026-11-24 00:40:57,736 INFO ingestion.open_meteo: bỏ qua (đã đủ) CT_daily_era5_1991_1995.csv
+2026-11-24 00:40:57,742 INFO ingestion.open_meteo: bỏ qua (đã đủ) CT_daily_era5_1996_2000.csv
+2026-11-24 00:40:57,753 INFO ingestion.open_meteo: bỏ qua (đã đủ) CT_daily_era5_2001_2005.csv
+2026-11-24 00:40:57,760 INFO ingestion.open_meteo: bỏ qua (đã đủ) CT_daily_era5_2006_2010.csv
+2026-11-24 00:40:57,765 INFO ingestion.open_meteo: bỏ qua (đã đủ) CT_daily_era5_2011_2015.csv
+2026-11-24 00:40:57,773 INFO ingestion.open_meteo: bỏ qua (đã đủ) CT_daily_era5_2016_2020.csv
+2026-11-24 00:40:57,777 INFO ingestion.open_meteo: bỏ qua (đã đủ) CT_daily_era5_2021_2025.csv
+2026-11-24 00:40:58,281 INFO ingestion.open_meteo: tọa độ trả về: lat=10.0 lon=105.75
+2026-11-24 00:40:58,284 INFO ingestion.open_meteo: đã lưu CT_daily_era5_2026_2026.csv (321 dòng)
+2026-11-24 00:40:59,945 INFO ingestion.open_meteo: gộp dữ liệu -> /Users/maiphutan/mekong_drought_forecast_RAG/data/forward/interim/CT_daily.csv
+2026-11-24 00:40:59,945 INFO ingestion.open_meteo: === HG (Vi Thanh) ===
+2026-11-24 00:40:59,950 INFO ingestion.open_meteo: bỏ qua (đã đủ) HG_daily_era5_1991_1995.csv
+2026-11-24 00:40:59,952 INFO ingestion.open_meteo: bỏ qua (đã đủ) HG_daily_era5_1996_2000.csv
+2026-11-24 00:40:59,954 INFO ingestion.open_meteo: bỏ qua (đã đủ) HG_daily_era5_2001_2005.csv
+2026-11-24 00:40:59,957 INFO ingestion.open_meteo: bỏ qua (đã đủ) HG_daily_era5_2006_2010.csv
+2026-11-24 00:40:59,960 INFO ingestion.open_meteo: bỏ qua (đã đủ) HG_daily_era5_2011_2015.csv
+2026-11-24 00:40:59,968 INFO ingestion.open_meteo: bỏ qua (đã đủ) HG_daily_era5_2016_2020.csv
+2026-11-24 00:40:59,972 INFO ingestion.open_meteo: bỏ qua (đã đủ) HG_daily_era5_2021_2025.csv
+2026-11-24 00:41:00,199 INFO ingestion.open_meteo: tọa độ trả về: lat=9.75 lon=105.5
+2026-11-24 00:41:00,205 INFO ingestion.open_meteo: đã lưu HG_daily_era5_2026_2026.csv (321 dòng)
+2026-11-24 00:41:01,762 INFO ingestion.open_meteo: gộp dữ liệu -> /Users/maiphutan/mekong_drought_forecast_RAG/data/forward/interim/HG_daily.csv
+2026-11-24 00:41:01,762 INFO ingestion.open_meteo: === ST (Soc Trang) ===
+2026-11-24 00:41:01,764 INFO ingestion.open_meteo: bỏ qua (đã đủ) ST_daily_era5_1991_1995.csv
+2026-11-24 00:41:01,766 INFO ingestion.open_meteo: bỏ qua (đã đủ) ST_daily_era5_1996_2000.csv
+2026-11-24 00:41:01,768 INFO ingestion.open_meteo: bỏ qua (đã đủ) ST_daily_era5_2001_2005.csv
+2026-11-24 00:41:01,769 INFO ingestion.open_meteo: bỏ qua (đã đủ) ST_daily_era5_2006_2010.csv
+2026-11-24 00:41:01,770 INFO ingestion.open_meteo: bỏ qua (đã đủ) ST_daily_era5_2011_2015.csv
+2026-11-24 00:41:01,772 INFO ingestion.open_meteo: bỏ qua (đã đủ) ST_daily_era5_2016_2020.csv
+2026-11-24 00:41:01,773 INFO ingestion.open_meteo: bỏ qua (đã đủ) ST_daily_era5_2021_2025.csv
+2026-11-24 00:41:01,978 INFO ingestion.open_meteo: tọa độ trả về: lat=9.5 lon=106.0
+2026-11-24 00:41:01,981 INFO ingestion.open_meteo: đã lưu ST_daily_era5_2026_2026.csv (321 dòng)
+2026-11-24 00:41:03,548 INFO ingestion.open_meteo: gộp dữ liệu -> /Users/maiphutan/mekong_drought_forecast_RAG/data/forward/interim/ST_daily.csv
+2026-11-24 00:41:03,548 INFO ingestion.open_meteo: === BL (Bac Lieu) ===
+2026-11-24 00:41:03,550 INFO ingestion.open_meteo: bỏ qua (đã đủ) BL_daily_era5_1991_1995.csv
+2026-11-24 00:41:03,551 INFO ingestion.open_meteo: bỏ qua (đã đủ) BL_daily_era5_1996_2000.csv
+2026-11-24 00:41:03,553 INFO ingestion.open_meteo: bỏ qua (đã đủ) BL_daily_era5_2001_2005.csv
+2026-11-24 00:41:03,555 INFO ingestion.open_meteo: bỏ qua (đã đủ) BL_daily_era5_2006_2010.csv
+2026-11-24 00:41:03,556 INFO ingestion.open_meteo: bỏ qua (đã đủ) BL_daily_era5_2011_2015.csv
+2026-11-24 00:41:03,558 INFO ingestion.open_meteo: bỏ qua (đã đủ) BL_daily_era5_2016_2020.csv
+2026-11-24 00:41:03,559 INFO ingestion.open_meteo: bỏ qua (đã đủ) BL_daily_era5_2021_2025.csv
+2026-11-24 00:41:04,222 INFO ingestion.open_meteo: tọa độ trả về: lat=9.25 lon=105.75
+2026-11-24 00:41:04,231 INFO ingestion.open_meteo: đã lưu BL_daily_era5_2026_2026.csv (321 dòng)
+2026-11-24 00:41:05,796 INFO ingestion.open_meteo: gộp dữ liệu -> /Users/maiphutan/mekong_drought_forecast_RAG/data/forward/interim/BL_daily.csv
+2026-11-24 00:41:05,796 INFO ingestion.open_meteo: === CM (Ca Mau) ===
+2026-11-24 00:41:05,798 INFO ingestion.open_meteo: bỏ qua (đã đủ) CM_daily_era5_1991_1995.csv
+2026-11-24 00:41:05,799 INFO ingestion.open_meteo: bỏ qua (đã đủ) CM_daily_era5_1996_2000.csv
+2026-11-24 00:41:05,800 INFO ingestion.open_meteo: bỏ qua (đã đủ) CM_daily_era5_2001_2005.csv
+2026-11-24 00:41:05,801 INFO ingestion.open_meteo: bỏ qua (đã đủ) CM_daily_era5_2006_2010.csv
+2026-11-24 00:41:05,803 INFO ingestion.open_meteo: bỏ qua (đã đủ) CM_daily_era5_2011_2015.csv
+2026-11-24 00:41:05,804 INFO ingestion.open_meteo: bỏ qua (đã đủ) CM_daily_era5_2016_2020.csv
+2026-11-24 00:41:05,805 INFO ingestion.open_meteo: bỏ qua (đã đủ) CM_daily_era5_2021_2025.csv
+2026-11-24 00:41:06,261 INFO ingestion.open_meteo: tọa độ trả về: lat=9.25 lon=105.25
+2026-11-24 00:41:06,267 INFO ingestion.open_meteo: đã lưu CM_daily_era5_2026_2026.csv (321 dòng)
+2026-11-24 00:41:07,826 INFO ingestion.open_meteo: gộp dữ liệu -> /Users/maiphutan/mekong_drought_forecast_RAG/data/forward/interim/CM_daily.csv
+2026-11-24 00:41:07,830 INFO ingestion.open_meteo: đã lưu /Users/maiphutan/mekong_drought_forecast_RAG/data/forward/reports/grid_points.csv

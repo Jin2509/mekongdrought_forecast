@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 
-/** Các trang nội dung có cuộn và chân trang; trang bản đồ thì chiếm trọn màn hình nên nằm ngoài nhóm này. */
+/** Scrolling content pages get a footer; the full-screen map page sits outside this route group. */
 export default function ContentLayout({ children }: { children: ReactNode }) {
   return (
     <>

@@ -1,10 +1,10 @@
 .footer {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px;
   margin-top: 40px; padding: 28px 20px; border-top: 1px solid var(--line); background: var(--card);
-  font-size: 13.5px; color: var(--ink-2);
+  font-size: var(--text-13-5); color: var(--ink-2);
 }
 .about { max-width: 520px; }
-.brand { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: var(--weight-bold); color: var(--ink); margin-bottom: 6px; }
 .footer nav { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px 18px; }
 .footer a { color: var(--ink-2); }
 @media (max-width: 860px) { .footer { padding: 24px 16px; margin-top: 24px; } }

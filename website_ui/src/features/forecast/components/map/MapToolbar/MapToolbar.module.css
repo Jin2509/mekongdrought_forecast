@@ -1,0 +1,18 @@
+.toolbar {
+  position: absolute; z-index: 20; top: 12px; right: calc(var(--inset-right) + 12px); display: flex; flex-direction: column;
+  padding: 3px; gap: 2px; background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-float);
+  transition: right var(--duration-slow) var(--ease-emphasized);
+}
+.toolbar button {
+  width: var(--control-h-sm); height: var(--control-h-sm); display: grid; place-items: center; border: 0; padding: 0;
+  border-radius: var(--radius-control); background: transparent; color: var(--ink-2); cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+}
+.toolbar button:hover:not(:disabled) { background: var(--paper-2); color: var(--ink); }
+.toolbar button:active:not(:disabled) { transform: scale(0.94); }
+.toolbar button:disabled { opacity: 0.4; cursor: default; }
+.divider { height: 1px; margin: 1px 4px; background: var(--line); }
+@media (max-width: 720px) { .toolbar { top: 8px; right: 8px; } }
+.toolbar .view { font-size: var(--text-12); font-weight: var(--weight-bold); letter-spacing: 0.02em; color: var(--ink); }
+.toolbar .view[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+.toolbar .view[aria-pressed="true"]:hover:not(:disabled) { background: var(--ink-2); color: var(--white); }

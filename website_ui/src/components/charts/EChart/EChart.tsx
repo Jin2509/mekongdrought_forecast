@@ -1,8 +1,8 @@
 "use client";
 
-import { BarChart, HeatmapChart, LineChart, ScatterChart } from "echarts/charts";
+import { BarChart, CustomChart, HeatmapChart, LineChart, ScatterChart } from "echarts/charts";
 import {
-  DataZoomInsideComponent, GridComponent, LegendComponent, MarkLineComponent, TitleComponent,
+  DataZoomInsideComponent, GridComponent, LegendComponent, MarkAreaComponent, MarkLineComponent, TitleComponent,
   TooltipComponent, VisualMapComponent,
 } from "echarts/components";
 import * as echarts from "echarts/core";
@@ -10,49 +10,52 @@ import { CanvasRenderer } from "echarts/renderers";
 import { useEffect, useRef } from "react";
 
 echarts.use([
-  BarChart, HeatmapChart, LineChart, ScatterChart, DataZoomInsideComponent, GridComponent, LegendComponent,
-  MarkLineComponent, TitleComponent, TooltipComponent, VisualMapComponent, CanvasRenderer,
+  BarChart, CustomChart, HeatmapChart, LineChart, ScatterChart, DataZoomInsideComponent, GridComponent, LegendComponent,
+  MarkAreaComponent, MarkLineComponent, TitleComponent, TooltipComponent, VisualMapComponent, CanvasRenderer,
 ]);
 
 export interface EChartProps {
+  /** An ECharts option object, usually built by a pure function in a feature's `charts/` folder. */
   option: object;
   height?: number;
+  /** Accessible description of the chart. */
   label: string;
 }
 
-/** Bọc Apache ECharts: tạo một lần, cập nhật option khi đổi, tự co giãn, dùng đúng font của trang. */
+/** Apache ECharts wrapper: created once, updated when `option` changes, resized with its container, using the page font. */
 export function EChart({ option, height = 260, label }: EChartProps) {
-  const el = useRef<HTMLDivElement>(null);
+  const container = useRef<HTMLDivElement>(null);
   const chart = useRef<echarts.ECharts | null>(null);
-  const latest = useRef(option);
+  const latestOption = useRef(option);
 
   useEffect(() => {
-    const node = el.current!;
+    const node = container.current;
+    if (!node) return;
     const instance = echarts.init(node, null, { renderer: "canvas" });
     chart.current = instance;
     const fontFamily = getComputedStyle(node).fontFamily;
     instance.setOption({ textStyle: { fontFamily } });
-    const ro = new ResizeObserver(() => instance.resize());
-    ro.observe(node);
-    // Canvas vẽ trước khi font tải xong sẽ dùng font dự phòng: vẽ lại khi font đã sẵn sàng.
+    const observer = new ResizeObserver(() => instance.resize());
+    observer.observe(node);
+    // A canvas drawn before the web font loads uses the fallback font, so redraw once fonts are ready.
     document.fonts?.ready.then(() => {
       if (chart.current === instance) {
-        instance.setOption({ textStyle: { fontFamily }, ...latest.current }, true);
+        instance.setOption({ textStyle: { fontFamily }, ...latestOption.current }, true);
       }
     });
     return () => {
-      ro.disconnect();
+      observer.disconnect();
       instance.dispose();
       chart.current = null;
     };
   }, []);
 
   useEffect(() => {
-    latest.current = option;
-    if (chart.current && el.current) {
-      chart.current.setOption({ textStyle: { fontFamily: getComputedStyle(el.current).fontFamily }, ...option }, true);
+    latestOption.current = option;
+    if (chart.current && container.current) {
+      chart.current.setOption({ textStyle: { fontFamily: getComputedStyle(container.current).fontFamily }, ...option }, true);
     }
   }, [option]);
 
-  return <div ref={el} role="img" aria-label={label} style={{ width: "100%", height }} />;
+  return <div ref={container} role="img" aria-label={label} style={{ width: "100%", height }} />;
 }

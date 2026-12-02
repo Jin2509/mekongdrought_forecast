@@ -44,10 +44,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--i-have-registered", action="store_true", required=True)
     ap.add_argument("--version", default="v1")
+    ap.add_argument("--config", default=None, help="config khác config.yaml (đường dẫn reports, processed riêng)")
+    ap.add_argument("--prereg", default="prereg.yaml", help="file đăng ký trước của phiên bản này")
     args = ap.parse_args(argv)
-    cfg = load_config()
+    cfg = load_config(args.config)
     log = setup_logging("finalize", cfg)
-    reports, prereg = get_path(cfg, "reports"), ROOT / "prereg.yaml"
+    reports, prereg = get_path(cfg, "reports"), ROOT / args.prereg
     lock, model_dir = reports / "TEST_RUN.lock", get_path(cfg, "models") / args.version
     if not prereg.exists():
         raise SystemExit("Chưa có prereg.yaml")

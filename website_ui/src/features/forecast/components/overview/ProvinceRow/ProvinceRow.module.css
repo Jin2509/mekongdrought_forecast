@@ -1,10 +1,34 @@
 .row {
-  width: 100%; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 7px 10px 7px 12px;
-  background: transparent; border: 0; cursor: pointer; text-align: left;
+  width: 100%; display: grid; grid-template-columns: var(--cols); gap: 10px; align-items: center;
+  min-height: 42px; padding: 6px 4px; background: transparent; border: 0; border-bottom: 1px solid var(--line);
+  cursor: pointer; text-align: left;
 }
-.row:hover { background: var(--brand-tint); }
-.row > i { width: 12px; height: 28px; border-radius: 4px; flex: none; box-shadow: inset 0 0 0 1px rgb(16 39 46 / 0.14); }
-.row > svg { color: var(--ink-3); }
-.name { font-weight: 500; flex: 1; min-width: 0; }
-.value { text-align: right; font-size: 13.5px; font-weight: 500; line-height: 1.3; }
-.value small { display: block; font-size: 11.5px; font-weight: 400; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.row:hover { background: var(--card); }
+.row:hover .name { color: var(--brand); }
+.row > svg { color: var(--ink-4); }
+.name { font-weight: var(--weight-bold); font-size: var(--text-14); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.num { text-align: right; font-size: var(--text-13-5); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.num[data-hot] { color: var(--danger-ink); font-weight: var(--weight-bold); }
+
+.strip { position: relative; height: 20px; }
+.strip::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line-strong);
+}
+.zoneDry, .zoneWet { position: absolute; top: 3px; bottom: 3px; }
+.zoneDry { background: var(--zone-dry); }
+.zoneWet { background: var(--zone-wet); }
+.tick, .zero { position: absolute; top: 3px; bottom: 3px; width: 1px; }
+.tick { background: var(--strip-tick); }
+.zero { background: var(--strip-zero); }
+.range { position: absolute; top: calc(50% - 2px); height: 4px; border-radius: 2px; background: var(--strip-range); }
+.dot {
+  position: absolute; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--ink), 0 0 0 3px var(--white);
+}
+
+.level {
+  justify-self: end; padding: 2px 6px; border-radius: 4px; font-size: var(--text-11); font-weight: var(--weight-bold); color: var(--ink);
+  white-space: nowrap;
+}
+.level[data-dark] { color: var(--white); }
+.off { grid-column: 2 / 5; font-size: var(--text-12); color: var(--ink-4); }

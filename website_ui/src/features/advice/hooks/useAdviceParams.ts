@@ -2,30 +2,42 @@
 
 import { usePathname, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { isAvailableMonth, LATEST_MONTH } from "@/lib/domain/calendar";
+import { isMonthInRange } from "@/lib/domain/calendar";
 import { STATION_BY_ID } from "@/lib/domain/stations";
+import { useIssueRange } from "@/lib/hooks/useIssueRange";
+import { ALL_CROPS, DEFAULT_STATION } from "../constants";
+import type { AdviceFilterPatch } from "../types";
 
-const DEFAULT_STATION = "BT";
+export interface AdviceParams {
+  station: string;
+  month: string;
+  crop: string;
+  update: (patch: AdviceFilterPatch) => void;
+  setCrop: (crop: string) => void;
+}
 
-/** Tỉnh và tháng nằm trong URL để chia sẻ được; bộ lọc cây/con chỉ là trạng thái tạm. */
-export function useAdviceParams() {
-  const sp = useSearchParams();
+/**
+ * Province and month live in the URL so the page can be shared; the crop filter is transient state and
+ * resets when the province changes, because every province grows a different set of crops.
+ */
+export function useAdviceParams(): AdviceParams {
+  const searchParams = useSearchParams();
   const pathname = usePathname();
-  const rawStation = sp.get("station");
-  const rawMonth = sp.get("month");
+  const range = useIssueRange();
+  const rawStation = searchParams.get("station");
+  const rawMonth = searchParams.get("month");
   const station = rawStation && STATION_BY_ID[rawStation] ? rawStation : DEFAULT_STATION;
-  const month = isAvailableMonth(rawMonth) ? rawMonth : LATEST_MONTH;
+  const month = isMonthInRange(rawMonth, range) ? rawMonth : range.latest;
 
-  const [filter, setFilter] = useState({ station, crop: "all" });
-  // Đổi tỉnh thì bỏ lọc cũ, vì mỗi tỉnh có danh sách cây/con khác nhau.
-  const crop = filter.station === station ? filter.crop : "all";
+  const [filter, setFilter] = useState({ station, crop: ALL_CROPS });
+  const crop = filter.station === station ? filter.crop : ALL_CROPS;
 
-  const update = (patch: { station?: string; month?: string }) => {
+  const update = (patch: AdviceFilterPatch) => {
     const next = { station, month, ...patch };
-    const qs = new URLSearchParams({ station: next.station });
-    if (next.month !== LATEST_MONTH) qs.set("month", next.month);
-    window.history.replaceState(null, "", `${pathname}?${qs}`);
+    const query = new URLSearchParams({ station: next.station });
+    if (next.month !== range.latest) query.set("month", next.month);
+    window.history.replaceState(null, "", `${pathname}?${query}`);
   };
 
-  return { station, month, crop, update, setCrop: (c: string) => setFilter({ station, crop: c }) };
+  return { station, month, crop, update, setCrop: (value: string) => setFilter({ station, crop: value }) };
 }

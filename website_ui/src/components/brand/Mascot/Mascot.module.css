@@ -1,1 +1,8 @@
 .mascot { display: block; flex: none; }
+.rays { fill: none; stroke: var(--mascot-ray); }
+.face { fill: var(--mascot-face); }
+.cheek { fill: var(--mascot-cheek); opacity: 0.75; }
+.eye { fill: var(--mascot-ink); }
+.line { fill: none; stroke: var(--mascot-ink); }
+.drop { fill: var(--mascot-drop); stroke: var(--card); }
+.shine { fill: none; stroke: var(--card); }

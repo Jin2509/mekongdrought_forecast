@@ -1,3 +1,4 @@
-.head h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
-.head > p { max-width: 760px; margin-top: 6px; color: var(--ink-2); }
-@media (max-width: 720px) { .head h1 { font-size: 24px; } }
+.head { padding: var(--space-4) 0 var(--space-2); }
+.head h1 { font-size: var(--text-30); font-weight: var(--weight-bold); letter-spacing: -0.02em; line-height: 1.2; }
+.head > p { max-width: 720px; margin-top: var(--space-3); font-size: var(--text-15); line-height: 1.6; color: var(--ink-2); }
+@media (max-width: 720px) { .head h1 { font-size: var(--text-24); } }

@@ -1,13 +1,27 @@
 .segmented {
-  display: inline-flex; gap: 2px; padding: 3px; background: var(--paper-2); border-radius: var(--radius-s);
-  max-width: 100%;
+  position: relative; display: inline-flex; gap: 2px; padding: 3px; max-width: 100%;
+  background: var(--paper-2); border-radius: var(--radius-control);
 }
-.segmented button {
-  flex: 1 1 auto; min-height: 34px; padding: 4px 10px; border: 0; border-radius: 7px; background: transparent;
-  color: var(--ink-2); font-size: 13.5px; font-weight: 500; white-space: nowrap; cursor: pointer; line-height: 1.2;
-}
-.segmented button:hover { color: var(--ink); }
-.segmented button[aria-checked="true"] {
-  background: var(--card); color: var(--brand-strong); font-weight: 600; box-shadow: 0 1px 2px rgb(16 39 46 / 0.14);
-}
+.segmented[data-full] { display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); width: 100%; }
 .segmented[data-wrap] { flex-wrap: wrap; }
+
+/* The thumb sits behind the labels and slides to the checked option. */
+.thumb {
+  position: absolute; left: 0; top: 0; width: var(--thumb-w, 0); height: var(--thumb-h, 0);
+  transform: translate(var(--thumb-x, 0), var(--thumb-y, 0));
+  background: var(--card); border-radius: calc(var(--radius-control) - 2px);
+  box-shadow: var(--shadow-thumb);
+  transition: transform var(--duration) var(--ease-emphasized), width var(--duration) var(--ease-emphasized),
+    height var(--duration) var(--ease-emphasized);
+}
+
+.segmented button {
+  position: relative; z-index: 1; flex: 1 1 auto; height: calc(var(--control-h) - 6px); padding: 0 12px;
+  border: 0; border-radius: calc(var(--radius-control) - 2px); background: transparent;
+  color: var(--ink-3); font-size: var(--text-13); font-weight: var(--weight-regular); white-space: nowrap; cursor: pointer;
+  font-variant-numeric: tabular-nums; transition: color var(--duration-fast) var(--ease-standard);
+}
+.segmented[data-size="sm"] button { height: calc(var(--control-h-sm) - 6px); padding: 0 10px; font-size: var(--text-12); }
+.segmented button:hover { color: var(--ink); }
+.segmented button[aria-checked="true"] { color: var(--ink); font-weight: var(--weight-bold); }
+.segmented button:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }

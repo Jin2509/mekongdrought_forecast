@@ -1,6 +1,6 @@
 .filters {
   position: relative; z-index: 20; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 18px;
-  margin: 18px 0 16px; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-m);
+  margin: 18px 0 16px; padding: 14px 16px; background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-card);
 }
 .province { width: 190px; }
 @media (max-width: 720px) { .province { flex: 1 1 150px; width: auto; } }

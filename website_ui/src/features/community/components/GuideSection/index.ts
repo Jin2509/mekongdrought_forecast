@@ -1,1 +1,1 @@
-export * from "./GuideSection";
+export { GuideSection } from "./GuideSection";

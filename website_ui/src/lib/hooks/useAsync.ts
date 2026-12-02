@@ -2,26 +2,32 @@
 
 import { useEffect, useState, type DependencyList } from "react";
 
-interface AsyncState<T> {
-  data: T | null;
-  error: Error | null;
-  loading: boolean;
+export interface AsyncState<T> {
+  data?: T;
+  error?: Error;
+  isLoading: boolean;
 }
 
-/** Gọi hàm bất đồng bộ khi deps đổi; bỏ kết quả cũ nếu deps đổi giữa chừng. */
-export function useAsync<T>(fn: () => Promise<T>, deps: DependencyList): AsyncState<T> {
-  const [state, setState] = useState<AsyncState<T>>({ data: null, error: null, loading: true });
+/**
+ * Runs an async loader whenever `deps` change. Results of a stale run are discarded, and the previous
+ * data is kept while reloading so charts do not flash empty between months.
+ */
+export function useAsync<T>(load: () => Promise<T>, deps: DependencyList): AsyncState<T> {
+  const [state, setState] = useState<AsyncState<T>>({ isLoading: true });
   useEffect(() => {
-    let alive = true;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- đánh dấu đang tải, giữ dữ liệu cũ để tránh nhấp nháy
-    setState((s) => ({ ...s, loading: true, error: null }));
-    fn()
-      .then((data) => alive && setState({ data, error: null, loading: false }))
-      .catch((error) => alive && setState({ data: null, error, loading: false }));
+    let isCurrent = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- mark as loading but keep stale data to avoid flicker
+    setState((previous) => ({ ...previous, isLoading: true, error: undefined }));
+    load()
+      .then((data) => isCurrent && setState({ data, isLoading: false }))
+      .catch((error: unknown) => isCurrent && setState({
+        error: error instanceof Error ? error : new Error(String(error)),
+        isLoading: false,
+      }));
     return () => {
-      alive = false;
+      isCurrent = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- callers pass the loader's inputs as deps
   }, deps);
   return state;
 }

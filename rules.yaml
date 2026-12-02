@@ -1,51 +1,58 @@
 # Luật khuyến nghị tất định. Toán tử: >=, >, <=, <, ==. Mọi điều kiện trong `when` phải đúng.
-# Biến: p_drought_h1..3, p_drought_max (h1-h2), p_wet_max, sri_rank_max (h1-h2; 0 Thấp, 1 TB, 2 Cao),
+# Biến: p_drought_h1..3, p_drought_max (h1-h2), p_wet_max, spei_rank_max (h1-h2 từ SPEI-3 dự báo q50: ≤ -1 là 2 Cao, ≤ -0,5 là 1 TB, còn lại 0 Thấp),
 #       month, coastal, bss_h2_ok. h3 không kích hoạt hành động ưu tiên Cao.
+# evidence: fact đã duyệt (facts.csv) làm căn cứ giải thích; crops "action" là cây/con của hành động.
+# sources: tol:<cây> và season trỏ tới agri_profile.yaml; fact:<fact_id> trỏ tới data/knowledge/facts.csv (chỉ fact approve=1).
 # crop: luật chỉ xét khi tỉnh có cây/con này; "domestic" áp cho mọi tỉnh; "first" là cây/con đầu tiên của tỉnh.
 - id: durian_store
   crop: durian
   priority: 1
-  when: [[sri_rank_max, ">=", 2]]
-  title: "Trữ nước ngọt, dừng tưới khi độ mặn > 0,5‰"
-  why: "Nguy cơ mặn {level} trong 2 tháng tới; sầu riêng bắt đầu bị hại ở {tol[durian][damage]}‰."
+  when: [[spei_rank_max, ">=", 2]]
+  title: "Trữ nước ngọt, dừng tưới khi độ mặn > {tol[durian][damage]}‰"
+  why: "Hạn dự báo mức {level} trong 2 tháng tới; sầu riêng bắt đầu bị hại ở {tol[durian][damage]}‰."
   query: "ngưỡng mặn tưới sầu riêng trữ nước ngọt"
   sources: [tol:durian]
-  tests: {crops: [durian], fire: {sri_rank_max: 2}, skip: {sri_rank_max: 1}}
+  evidence: {crops: [durian, fruit_general, general], topics: [irrigation, monitoring, water_storage, salinity_threshold]}
+  tests: {crops: [durian], fire: {spei_rank_max: 2}, skip: {spei_rank_max: 1}}
 - id: rice_gate_high
   crop: rice
   priority: 1
-  when: [[sri_rank_max, ">=", 2]]
+  when: [[spei_rank_max, ">=", 2]]
   title: "Vận hành cống ngăn mặn, chỉ lấy nước khi độ mặn < {tol[rice][min_safe]}‰"
-  why: "Nguy cơ mặn {level}; lúa an toàn dưới {tol[rice][min_safe]}‰, bị hại từ {tol[rice][damage]}‰."
+  why: "Hạn dự báo mức {level}; lúa an toàn dưới {tol[rice][min_safe]}‰, bị hại từ {tol[rice][damage]}‰."
   query: "vận hành cống ngăn mặn lấy nước tưới lúa"
   sources: [tol:rice]
-  tests: {crops: [rice], fire: {sri_rank_max: 2}, skip: {sri_rank_max: 1}}
+  evidence: {crops: [rice, general], topics: [gate_operation, water_storage, salinity_threshold]}
+  tests: {crops: [rice], fire: {spei_rank_max: 2}, skip: {spei_rank_max: 1}}
 - id: rice_gate_medium
   crop: rice
   priority: 2
-  when: [[sri_rank_max, "==", 1]]
+  when: [[spei_rank_max, "==", 1]]
   title: "Theo dõi độ mặn tại cống, chỉ lấy nước khi độ mặn < {tol[rice][min_safe]}‰"
-  why: "Nguy cơ mặn {level}; lúa an toàn dưới {tol[rice][min_safe]}‰."
+  why: "Hạn dự báo mức {level}; lúa an toàn dưới {tol[rice][min_safe]}‰."
   query: "theo dõi độ mặn lấy nước tưới lúa"
   sources: [tol:rice]
-  tests: {crops: [rice], fire: {sri_rank_max: 1}, skip: {sri_rank_max: 0}}
+  evidence: {crops: [rice, general], topics: [gate_operation, monitoring, salinity_threshold]}
+  tests: {crops: [rice], fire: {spei_rank_max: 1}, skip: {spei_rank_max: 0}}
 - id: domestic_water
   crop: domestic
   priority: 1
-  when: [[sri_rank_max, ">=", 2], [coastal, "==", 1]]
+  when: [[spei_rank_max, ">=", 2], [coastal, "==", 1]]
   title: "Trữ nước sinh hoạt cho hộ dân vùng ven biển"
-  why: "Nguy cơ mặn Cao tại tỉnh ven biển; nước sinh hoạt yêu cầu clorua ≤ 250 mg/l."
+  why: "Hạn dự báo mức Cao tại tỉnh ven biển; nước sinh hoạt yêu cầu clorua ≤ 250 mg/l."
   query: "trữ nước sinh hoạt hộ dân xâm nhập mặn"
   sources: [qcvn]
-  tests: {crops: [rice], fire: {sri_rank_max: 2, coastal: 1}, skip: {sri_rank_max: 2, coastal: 0}}
+  evidence: {crops: [domestic], topics: [domestic_water, water_storage]}
+  tests: {crops: [rice], fire: {spei_rank_max: 2, coastal: 1}, skip: {spei_rank_max: 2, coastal: 0}}
 - id: rice_early_sowing
   crop: rice
   priority: 2
   when: [[p_drought_h2, ">=", 0.5], [month, ">=", 10], [month, "<=", 11], [bss_h2_ok, "==", true]]
   title: "Xuống giống Đông Xuân sớm để né mặn cuối vụ"
   why: "Xác suất hạn sau 2 tháng là {pct_h2}% và đang tháng {month}."
-  query: "lịch thời vụ xuống giống Đông Xuân né mặn"
+  query: "lịch thời vụ xuống giống sớm Đông Xuân né mặn"
   sources: [season]
+  evidence: {crops: [rice], topics: [sowing_calendar]}
   tests: {crops: [rice], fire: {p_drought_h2: 0.6, month: 10, bss_h2_ok: true}, skip: {p_drought_h2: 0.6, month: 10, bss_h2_ok: false}}
 - id: save_water
   crop: first
@@ -55,16 +62,18 @@
   why: "Xác suất hạn cao nhất trong 2 tháng tới là {pct_max}%."
   query: "tưới tiết kiệm ướt khô xen kẽ nạo vét kênh trữ nước"
   sources: [season]
+  evidence: {crops: [action, general], topics: [water_storage, irrigation]}
   tests: {crops: [rice], fire: {p_drought_max: 0.5}, skip: {p_drought_max: 0.2}}
 - id: coconut_salinity
   crop: coconut
   priority: 2
-  when: [[sri_rank_max, ">=", 1]]
+  when: [[spei_rank_max, ">=", 1]]
   title: "Không tưới dừa bằng nước mặn > {tol[coconut][damage]}‰"
-  why: "Nguy cơ mặn {level}; dừa an toàn dưới {tol[coconut][min_safe]}‰."
+  why: "Hạn dự báo mức {level}; dừa an toàn dưới {tol[coconut][min_safe]}‰."
   query: "ngưỡng mặn tưới dừa"
   sources: [tol:coconut]
-  tests: {crops: [coconut], fire: {sri_rank_max: 1}, skip: {sri_rank_max: 0}}
+  evidence: {crops: [coconut, general], topics: [salinity_threshold, irrigation, monitoring]}
+  tests: {crops: [coconut], fire: {spei_rank_max: 1}, skip: {spei_rank_max: 0}}
 - id: shrimp_monitor
   crop: shrimp
   priority: 3
@@ -73,6 +82,7 @@
   why: "Theo dõi định kỳ cho tôm nước lợ."
   query: "độ mặn ao nuôi tôm nước lợ"
   sources: [tol:shrimp]
+  evidence: {crops: [shrimp], topics: [aquaculture, water_storage, gate_operation]}
   tests: {crops: [shrimp], fire: {}, skip_crops: [rice]}
 - id: no_risk
   crop: first
@@ -80,7 +90,7 @@
   default: true
   when: []
   title: "Chưa có rủi ro đáng kể, theo dõi bản tin tháng tới"
-  why: "Nguy cơ mặn {level}, xác suất hạn cao nhất {pct_max}%."
+  why: "Hạn dự báo mức {level}, xác suất hạn cao nhất {pct_max}%."
   query: "theo dõi bản tin hạn mặn"
   sources: []
-  tests: {crops: [rice], fire: {}, skip: {sri_rank_max: 2}}
+  tests: {crops: [rice], fire: {}, skip: {spei_rank_max: 2}}

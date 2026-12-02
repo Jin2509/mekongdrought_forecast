@@ -1,0 +1,45 @@
+/* Desktop: docked over the right edge of the map and slid out of view when collapsed. */
+.panel {
+  position: absolute; z-index: 40; top: 0; right: 0; bottom: 0; width: var(--panel-width);
+  background: var(--paper); border-left: 1px solid var(--line); box-shadow: var(--shadow-panel);
+  transform: translateX(0); transition: transform var(--duration-slow) var(--ease-emphasized);
+}
+.panel[data-collapsed] { transform: translateX(100%); box-shadow: none; }
+.panel[data-resizing] { transition: none; user-select: none; }
+
+.body {
+  height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 22px 22px 28px;
+  container-type: inline-size; scrollbar-gutter: stable;
+}
+
+.resizer {
+  position: absolute; z-index: 2; top: 0; bottom: 0; left: -4px; width: 8px; cursor: col-resize; touch-action: none;
+}
+.resizer::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 3px; width: 2px; background: transparent;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+.resizer:hover::after, .panel[data-resizing] .resizer::after { background: var(--brand); }
+.resizer:focus-visible { outline: none; }
+.resizer:focus-visible::after { background: var(--accent); }
+
+/* Tab on the panel's left edge; it stays on screen when the panel is collapsed. */
+.toggle {
+  position: absolute; z-index: 3; top: 50%; left: -28px; width: 28px; height: 52px; margin-top: -26px;
+  display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-right: 0;
+  border-radius: var(--radius-card) 0 0 var(--radius-card); background: var(--card); color: var(--ink-2);
+  box-shadow: var(--shadow-tab); cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
+}
+.toggle:hover { color: var(--ink); background: var(--paper); }
+
+/* Tablet and phone: the panel flows below the map and cannot be collapsed or resized. */
+@media (max-width: 1023px) {
+  .panel {
+    position: static; width: auto; transform: none; box-shadow: none; border-left: 0; border-top: 1px solid var(--line);
+  }
+  .panel[data-collapsed] { transform: none; }
+  .body { height: auto; overflow: visible; }
+  .resizer, .toggle { display: none; }
+}
+@media (max-width: 720px) { .body { padding: 18px 16px 24px; } }

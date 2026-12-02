@@ -1,1 +1,1 @@
-.error { padding: 12px 14px; border-radius: var(--radius-s); background: #fbeae6; color: #8c2a14; font-size: 14px; }
+.error { padding: 12px 14px; border-radius: var(--radius-control); background: var(--danger-bg); color: var(--danger-ink); font-size: var(--text-14); }

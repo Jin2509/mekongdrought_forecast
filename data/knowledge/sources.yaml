@@ -1,0 +1,154 @@
+# Nguồn cho crawler. trust: A cơ quan nhà nước, B khoa học; báo chí không đưa vào kho.
+# urls: tài liệu đã biết. start + allow: đi theo liên kết trong phạm vi regex allow, tối đa max_pages trang.
+- id: kttv
+  issuer: Trung tâm Dự báo KTTV Quốc gia
+  trust: A
+  doc_type: ban_tin_man
+  provinces: DBSCL
+  urls:
+    - {url: "https://kttv.gov.vn//upload/thuyvan2/2024/3/20/dbqg_xman_20240320_1500.pdf", title: "Tin dự báo xâm nhập mặn Nam Bộ 20/03/2024", year: 2024}
+    - {url: "https://kttv.gov.vn//upload/thuyvan2/2024/3/31/dbqg_xman_20240331_1500.pdf", title: "Tin dự báo xâm nhập mặn Nam Bộ 31/03/2024", year: 2024}
+    - {url: "https://kttv.gov.vn//upload/thuyvan2/2024/4/10/dbqg_xman_20240410_1500.pdf", title: "Tin dự báo xâm nhập mặn Nam Bộ 10/04/2024", year: 2024}
+    - {url: "https://kttv.gov.vn//upload/thuyvan2/2024/4/20/dbqg_xman_20240420_1500.pdf", title: "Tin dự báo xâm nhập mặn Nam Bộ 20/04/2024", year: 2024}
+    - {url: "https://kttv.gov.vn//upload/thuyvan2/2024/5/10/dbqg_xman_20240510_1500.pdf", title: "Tin dự báo xâm nhập mặn Nam Bộ 10/05/2024", year: 2024}
+    - {url: "https://kttv.gov.vn//upload/thuyvan2/2024/5/20/dbqg_xman_20240520_1500.pdf", title: "Tin dự báo xâm nhập mặn Nam Bộ 20/05/2024", year: 2024}
+    - {url: "https://kttv.gov.vn//upload/thuyvan2/2025/1/20/dbqg_xman_20250120_1500.pdf", title: "Tin dự báo xâm nhập mặn Nam Bộ 20/01/2025", year: 2025}
+    - {url: "https://kttv.gov.vn//upload/thuyvan2/2025/3/10/dbqg_xman_20250310_1500.pdf", title: "Tin dự báo xâm nhập mặn Nam Bộ 10/03/2025", year: 2025}
+    - {url: "https://kttv.gov.vn//upload/thuyvan1/2026/3/10/dbqg_xman_20260310_1500.pdf", title: "Tin dự báo xâm nhập mặn Nam Bộ 10/03/2026", year: 2026}
+    - {url: "https://kttv.gov.vn//upload/thuyvan2/2026/3/20/dbqg_xman_20260320_1500.pdf", title: "Tin dự báo xâm nhập mặn Nam Bộ 20/03/2026", year: 2026}
+    - {url: "https://kttv.gov.vn//upload/thuyvan2/2026/3/31/dbqg_xman_20260331_1500.pdf", title: "Tin dự báo xâm nhập mặn Nam Bộ 31/03/2026", year: 2026}
+    - {url: "https://kttv.gov.vn//upload/thuyvan1/2026/4/20/dbqg_xman_20260420_1500.pdf", title: "Tin dự báo xâm nhập mặn Nam Bộ 20/04/2026", year: 2026}
+    - {url: "https://kttv.gov.vn//upload/thuyvan1/2026/4/30/dbqg_xman_20260430_1500.pdf", title: "Tin dự báo xâm nhập mặn Nam Bộ 30/04/2026", year: 2026}
+    - {url: "https://kttv.gov.vn//upload/thuyvan1/2026/5/10/dbqg_xman_20260510_1500.pdf", title: "Tin dự báo xâm nhập mặn Nam Bộ 10/05/2026", year: 2026}
+    - {url: "https://kttv.gov.vn//upload/thuyvan1/2026/5/31/dbqg_xman_20260531_1500.pdf", title: "Tin dự báo xâm nhập mặn Nam Bộ 31/05/2026", year: 2026}
+- id: kttv_nb
+  issuer: Đài Khí tượng Thủy văn khu vực Nam Bộ
+  trust: A
+  doc_type: ban_tin_man
+  provinces: DBSCL
+  urls:
+    - {url: "https://www.kttv-nb.org.vn/attachments/article/22565/NABO_XMAN_20250120_1530.pdf", title: "Bản tin dự báo xâm nhập mặn Nam Bộ 20/01/2025", year: 2025}
+- id: bo_nnmt
+  issuer: Bộ Nông nghiệp và Môi trường
+  trust: A
+  doc_type: khuyen_cao
+  provinces: DBSCL
+  urls:
+    - {url: "https://mae.gov.vn/khong-duoc-chu-quan-voi-han-man-o-vung-lua-va-cay-an-trai-20867.htm", title: "Không được chủ quan với hạn mặn ở vùng lúa và cây ăn trái"}
+    - {url: "https://mae.gov.vn/chu-dong-ung-pho-xam-nhap-man-o-dbscl-va-han-han-chay-rung-o-khu-vuc-nam-trung-bo-va-dong-nam-bo-20923.htm", title: "Chủ động ứng phó xâm nhập mặn ở ĐBSCL và hạn hán, cháy rừng ở Nam Trung Bộ và Đông Nam Bộ"}
+    - {url: "https://mae.gov.vn/dong-bang-song-cuu-long-don-thoi-diem-vang-tich-nuoc-ngot-21628.htm", title: "Đồng bằng sông Cửu Long đón thời điểm vàng tích nước ngọt"}
+    - {url: "https://mae.gov.vn/ba-kich-ban-nguon-nuoc-ung-pho-voi-el-nino-22518.htm", title: "Ba kịch bản nguồn nước ứng phó với El Nino"}
+    - {url: "https://mae.gov.vn/vinh-long-chu-dong-ung-pho-nguy-co-han-man-do-el-nio-22798.htm", title: "Vĩnh Long chủ động ứng phó nguy cơ hạn mặn do El Nino", provinces: VL}
+    - {url: "https://www.mae.gov.vn/noidung/PublishingImage/11_04_2025_10_39_30_dbqg_xman_20250410_1500.pdf", title: "Tin dự báo xâm nhập mặn Nam Bộ 10/04/2025", year: 2025, doc_type: ban_tin_man}
+  start: ["https://mae.gov.vn/khong-duoc-chu-quan-voi-han-man-o-vung-lua-va-cay-an-trai-20867.htm",
+          "https://mae.gov.vn/ba-kich-ban-nguon-nuoc-ung-pho-voi-el-nino-22518.htm"]
+  allow: "^https://mae\\.gov\\.vn/.*(han|man|nuoc|lua|thoi-vu).*\\.htm"
+  max_pages: 30
+- id: dwrm
+  issuer: Cục Quản lý tài nguyên nước
+  trust: A
+  doc_type: ban_tin_nguon_nuoc
+  provinces: DBSCL
+  urls:
+    - {url: "https://dwrm.mae.gov.vn/noidung/Lists/ListTinTuc/Attachments/16573/BAN TIN TNN_T6.pdf", title: "Bản tin tài nguyên nước tháng 6"}
+- id: an_giang
+  issuer: Sở Nông nghiệp và Môi trường An Giang
+  trust: A
+  doc_type: ke_hoach_san_xuat
+  provinces: AG
+  urls:
+    - {url: "https://angiang.gov.vn/sites/default/files/2025/03/tap-tin-dinh-kem/07-snnmtke-hoach-san-xuat-va-tieu-thu-trong-vu-he-thu-2025-gui-lai-ky.pdf", title: "Kế hoạch sản xuất và tiêu thụ vụ Hè Thu 2025", year: 2025}
+    - {url: "https://app.angiang.gov.vn/sites/default/files/angiang/2025-02/AGIA_MAN_20250109_1100.pdf", title: "Bản tin dự báo xâm nhập mặn An Giang 09/01/2025", year: 2025, doc_type: ban_tin_man}
+    - {url: "https://app.angiang.gov.vn/sites/default/files/angiang/2025-04/AGIA_MAN_20250327_1100.pdf", title: "Bản tin dự báo xâm nhập mặn An Giang 27/03/2025", year: 2025, doc_type: ban_tin_man}
+- id: vinh_long
+  issuer: Đài Khí tượng Thủy văn tỉnh Vĩnh Long
+  trust: A
+  doc_type: ban_tin_man
+  provinces: VL
+  urls:
+    - {url: "https://thanhduc.vinhlong.gov.vn/Portals/1216/VILO_XMAN_20260507_1700.pdf", title: "Bản tin dự báo xâm nhập mặn Vĩnh Long 07/05/2026", year: 2026}
+- id: ca_mau
+  issuer: Chi cục Thủy sản Cà Mau
+  trust: A
+  doc_type: thong_bao
+  provinces: CM
+  urls:
+    - {url: "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/tb-ccts-kq-qtmt-nuoi-tom-nuoc-lo.signed.signed.pdf", title: "Thông báo kết quả quan trắc môi trường nuôi tôm nước lợ"}
+- id: tra_vinh
+  issuer: Sở NN&PTNT Trà Vinh
+  trust: A
+  doc_type: thong_bao
+  provinces: TV
+  urls:
+    - {url: "https://snnptnt.travinh.gov.vn/SiteFolders/snn/Nam_2023/TT_can_biet/655_TB_SNN.pdf", title: "Thông báo 655/TB-SNN", year: 2023}
+- id: vawr
+  issuer: Viện Khoa học Thủy lợi Việt Nam
+  trust: B
+  doc_type: bai_bao
+  provinces: DBSCL
+  urls:
+    - {url: "https://vawr.org.vn/Upload/BaibaoKH/nguyen-gia-vuong_94_2026.pdf", title: "Chế độ tưới sầu riêng có xét xâm nhập mặn", year: 2026}
+    - {url: "https://vjol.info.vn/index.php/vawr/article/download/93030/78658", title: "Bài báo Tạp chí Khoa học và Công nghệ Thủy lợi (VJOL 93030)"}
+- id: siwrr
+  issuer: Viện Khoa học Thủy lợi miền Nam
+  trust: B
+  doc_type: ban_tin_nguon_nuoc
+  provinces: DBSCL
+  urls:
+    - {url: "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/vkhtlmn_bantintuan02-dubaonguonnuoc_09122021.pdf", title: "Bản tin dự báo nguồn nước và xâm nhập mặn ĐBSCL 09/12/2021", year: 2021}
+    - {url: "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/vkhtlmn_bantintuan06-dubaonguonnuoc_06012022_v1a.pdf", title: "Bản tin dự báo nguồn nước và xâm nhập mặn ĐBSCL 06/01/2022", year: 2022}
+    - {url: "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan18-dubaonguonnuoc-31_03_2022-v1.pdf", title: "Bản tin dự báo nguồn nước và xâm nhập mặn ĐBSCL 31/03/2022", year: 2022}
+    - {url: "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan20-dubaonguonnuoc-14_04_2022.pdf", title: "Bản tin dự báo nguồn nước và xâm nhập mặn ĐBSCL 14/04/2022", year: 2022}
+    - {url: "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan21-dubaonguonnuoc-21_04_2022a.pdf", title: "Bản tin dự báo nguồn nước và xâm nhập mặn ĐBSCL 21/04/2022", year: 2022}
+    - {url: "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan23-dubaonguonnuoc-05_5_2022a.pdf", title: "Bản tin dự báo nguồn nước và xâm nhập mặn ĐBSCL 05/05/2022", year: 2022}
+    - {url: "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan24-dubaonguonnuoc-12_5_2022a.pdf", title: "Bản tin dự báo nguồn nước và xâm nhập mặn ĐBSCL 12/05/2022", year: 2022}
+    - {url: "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan26-dubaonguonnuoc-26_5_2022a.pdf", title: "Bản tin dự báo nguồn nước và xâm nhập mặn ĐBSCL 26/05/2022", year: 2022}
+    - {url: "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan27-dubaonguonnuoc-02_6_2022a.pdf", title: "Bản tin dự báo nguồn nước và xâm nhập mặn ĐBSCL 02/06/2022", year: 2022}
+    - {url: "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan28-dubaonguonnuoc-09_6_2022a.pdf", title: "Bản tin dự báo nguồn nước và xâm nhập mặn ĐBSCL 09/06/2022", year: 2022}
+    - {url: "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-5_1_2023.pdf", title: "Bản tin dự báo nguồn nước và xâm nhập mặn ĐBSCL 05/01/2023", year: 2023}
+    - {url: "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-23_3_2023.pdf", title: "Bản tin dự báo nguồn nước và xâm nhập mặn ĐBSCL 23/03/2023", year: 2023}
+    - {url: "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-13_4_2023.pdf", title: "Bản tin dự báo nguồn nước và xâm nhập mặn ĐBSCL 13/04/2023", year: 2023}
+# --- Bổ sung để lấp ô trống của bộ fact: ngưỡng mặn cây trồng, nước sinh hoạt, tưới tiết kiệm cho lúa, tỉnh còn thiếu
+- id: sofri
+  issuer: Viện Cây ăn quả miền Nam
+  trust: B
+  doc_type: khuyen_cao
+  provinces: DBSCL
+  urls:
+    - {url: "https://sofri.org.vn/vi/cac-giai-phap-phong-chong-han-man-cho-cay-an-qua-vung-dong-bang-song-cuu-long-mua-kho-2025-2026.html", title: "Các giải pháp phòng chống hạn mặn cho cây ăn quả vùng ĐBSCL mùa khô 2025-2026", year: 2025}
+- id: ctu
+  issuer: Trường Đại học Cần Thơ
+  trust: B
+  doc_type: tai_lieu_ky_thuat
+  provinces: DBSCL
+  urls:
+    - {url: "https://coa.ctu.edu.vn/images/upload/Cacbomon/BVTV/tailieu/Xamnhiemman.pdf", title: "Xâm nhiễm mặn và ảnh hưởng đến cây trồng (tài liệu Khoa Nông nghiệp)"}
+    - {url: "https://ctujsvn.ctu.edu.vn/index.php/ctujsvn/article/download/4840/4282/10574", title: "Tưới ngập khô xen kẽ cho lúa ở ĐBSCL (Tạp chí Khoa học ĐH Cần Thơ)", doc_type: bai_bao}
+- id: iasvn
+  issuer: Viện Khoa học Kỹ thuật Nông nghiệp miền Nam
+  trust: B
+  doc_type: bai_bao
+  provinces: DBSCL
+  urls:
+    - {url: "https://iasvn.org/storage/uploads/files/581KB50SLL29.pdf", title: "Tài liệu Viện KHKT Nông nghiệp miền Nam về lúa và xâm nhập mặn"}
+- id: ca_mau_lua
+  issuer: Sở Nông nghiệp và Môi trường Cà Mau
+  trust: A
+  doc_type: tai_lieu_ky_thuat
+  provinces: CM
+  urls:
+    - {url: "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/quy-trinh-4043-qt-san-xuat-lua-clc-va-ptt-vung-dbscl-1.pdf", title: "Quy trình sản xuất lúa chất lượng cao và phát thải thấp vùng ĐBSCL (QĐ 4043)"}
+- id: tra_vinh_kh
+  issuer: UBND tỉnh Trà Vinh
+  trust: A
+  doc_type: ke_hoach_san_xuat
+  provinces: TV
+  urls:
+    - {url: "https://congbao.travinh.gov.vn/congbao/congbao.nsf/EA0936F50CEEEB6947258A1A000E08F5/$file/KH 81.pdf", title: "Kế hoạch 81 ứng phó hạn hán, xâm nhập mặn tỉnh Trà Vinh"}
+- id: byt
+  issuer: Bộ Y tế
+  trust: A
+  doc_type: quy_chuan
+  provinces: DBSCL
+  urls:
+    - {url: "https://static.luatvietnam.vn/xem-noi-dung-file-quy-chuan-qcvn-01-12024-byt-chat-luong-nuoc-sach-su-dung-cho-muc-dich-sinh-hoat-383277-d3/uploaded/vietlawfile/2025/1/qcvn_01_1_2024_byt_020125132444.pdf.aspx", title: "QCVN 01-1:2024/BYT Chất lượng nước sạch sử dụng cho mục đích sinh hoạt", year: 2024}

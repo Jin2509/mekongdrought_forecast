@@ -1,0 +1,40 @@
+/* Overlay containers: only their children receive pointer events, so the map underneath stays draggable.
+   --inset-right is set by the page to the width of the side panel, so overlays slide with it. */
+.top, .bottom {
+  position: absolute; z-index: 30; left: 14px; pointer-events: none;
+  transition: right var(--duration-slow) var(--ease-emphasized);
+}
+.top > *, .bottom > * { pointer-events: auto; }
+.top { top: 12px; right: calc(var(--inset-right, 0px) + 64px); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.bottom {
+  bottom: 24px; right: calc(var(--inset-right, 0px) + 14px);
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap-reverse;
+}
+
+/* Floating panels: white, rounded, soft shadow. */
+.layers, .timeline {
+  display: flex; align-items: center; background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-float);
+}
+.layers { gap: 8px; padding: 4px; }
+.timeline { gap: 12px; padding: 6px 8px 6px 12px; }
+.group { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.separator { align-self: stretch; width: 1px; margin: 4px 0; background: var(--line); }
+.caption {
+  font-size: var(--text-11); font-weight: var(--weight-bold); letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3);
+  white-space: nowrap;
+}
+.timeline [role="radiogroup"] { min-width: 264px; }
+
+@media (max-width: 720px) {
+  /* On phones the layer switch becomes a row above the map, and the timeline and legend sit below it. */
+  .top { position: static; order: -1; padding: 8px 12px; background: var(--card); border-bottom: 1px solid var(--line); }
+  .bottom { position: static; display: block; order: 2; }
+  .layers { width: 100%; padding: 0; box-shadow: none; justify-content: space-between; }
+  .timeline {
+    flex-direction: column; align-items: stretch; gap: 8px; border-radius: 0; box-shadow: none;
+    border-bottom: 1px solid var(--line); padding: 10px 12px;
+  }
+  .timeline .separator { display: none; }
+  .group { justify-content: space-between; }
+  .timeline [role="radiogroup"] { min-width: 0; flex: 1; }
+}

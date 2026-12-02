@@ -82,6 +82,18 @@ def event_check(oof_h1, ctx, thresholds):
     return out
 
 
+def yearly_check(oof_h1, ctx, thresholds):
+    """Tỉ lệ ô mức Cao tháng 2-4 của mọi năm có dự báo out-of-fold, cùng 5 tỉnh ven biển, tầm h1.
+
+    Chỉ số tốt phải báo Cao ở năm mặn lịch sử và ít báo Cao ở năm thường; event_check chỉ kiểm tra vế đầu.
+    """
+    sri = compute(oof_as_fc(oof_h1, 1), ctx, thresholds)
+    year, mo = sri["target"].str[:4].astype(int), sri["target"].str[5:].astype(int)
+    s = sri[mo.between(2, 4) & sri["station"].isin(EVENT_STATIONS)].assign(year=year)
+    return [dict(year=int(y), n=int(len(g)), high_share=float((g["level"] == "high").mean()), is_event=int(y) in EVENT_YEARS)
+            for y, g in s.groupby("year")]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", required=True)
@@ -90,7 +102,7 @@ def main(argv=None):
     reports, ctx = get_path(cfg, "reports"), SriContext(load_full(cfg))
     frames = {h: pd.read_csv(reports / f"oof_h{h}.csv", parse_dates=["date"]) for h in HORIZONS}
     th = fit_thresholds(frames, ctx)
-    result = dict(thresholds=th, events=event_check(frames[1], ctx, th))
+    result = dict(thresholds=th, events=event_check(frames[1], ctx, th), years=yearly_check(frames[1], ctx, th))
     (reports / "sri_check.json").write_text(json.dumps(result, indent=1))
     print(json.dumps(result, indent=1))
 

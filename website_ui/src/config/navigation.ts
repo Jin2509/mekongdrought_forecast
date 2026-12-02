@@ -1,8 +1,16 @@
-import type { IconName } from "@/components/ui/Icon";
+/** Icons available to navigation items; each must exist in the shared icon set. */
+export type NavIcon = "map" | "sprout" | "chart";
 
-export const NAV_ITEMS: { href: string; label: string; icon: IconName; keepsMonth: boolean }[] = [
+export interface NavItem {
+  href: string;
+  label: string;
+  icon: NavIcon;
+  /** Carry the selected issue month over when following this link. */
+  keepsMonth: boolean;
+}
+
+export const NAV_ITEMS: readonly NavItem[] = [
   { href: "/", label: "Bản đồ", icon: "map", keepsMonth: true },
-  { href: "/khuyen-nghi/", label: "Khuyến nghị", icon: "sprout", keepsMonth: true },
-  { href: "/mo-hinh/", label: "Mô hình", icon: "chart", keepsMonth: false },
-  { href: "/cong-dong/", label: "Cộng đồng", icon: "people", keepsMonth: false },
+  { href: "/advice/", label: "Khuyến nghị", icon: "sprout", keepsMonth: true },
+  { href: "/report/", label: "Số liệu", icon: "chart", keepsMonth: false },
 ];

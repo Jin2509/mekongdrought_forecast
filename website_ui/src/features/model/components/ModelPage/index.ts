@@ -1,1 +1,1 @@
-export * from "./ModelPage";
+export { ModelPage } from "./ModelPage";

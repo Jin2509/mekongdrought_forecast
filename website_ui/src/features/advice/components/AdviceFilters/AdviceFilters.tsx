@@ -6,33 +6,40 @@ import { Segmented } from "@/components/ui/Segmented";
 import { Select } from "@/components/ui/Select";
 import agri from "@/data/agri.json";
 import { STATIONS } from "@/lib/domain/stations";
+import { ALL_CROPS } from "../../constants";
+import type { AdviceFilterPatch } from "../../types";
 import styles from "./AdviceFilters.module.css";
 
-const tolerance = agri.salinity_tolerance as Record<string, { name: string }>;
-const provinces = agri.provinces as Record<string, string[]>;
+const CROP_NAMES = agri.salinity_tolerance as Record<string, { name: string }>;
+const CROPS_BY_STATION = agri.provinces as Record<string, string[]>;
 const STATION_OPTIONS = STATIONS.map((s) => ({ value: s.id, label: s.name }));
 
-export function AdviceFilters({ station, month, crop, onUpdate, onCrop }: {
+export interface AdviceFiltersProps {
   station: string;
   month: string;
   crop: string;
-  onUpdate: (patch: { station?: string; month?: string }) => void;
-  onCrop: (c: string) => void;
-}) {
-  const crops = provinces[station] ?? [];
+  onUpdate: (patch: AdviceFilterPatch) => void;
+  onCropChange: (crop: string) => void;
+}
+
+export function AdviceFilters({ station, month, crop, onUpdate, onCropChange }: AdviceFiltersProps) {
+  const crops = CROPS_BY_STATION[station] ?? [];
   return (
     <div className={styles.filters}>
       <div className={styles.province}>
-        <Select label="Tỉnh" value={station} options={STATION_OPTIONS} onChange={(v) => onUpdate({ station: v })} />
+        <Select label="Tỉnh" value={station} options={STATION_OPTIONS} onChange={(value) => onUpdate({ station: value })} />
       </div>
-      <IssuePicker value={month} onChange={(m) => onUpdate({ month: m })} />
+      <IssuePicker value={month} onChange={(value) => onUpdate({ month: value })} />
       <Field label="Cây trồng, vật nuôi">
         <Segmented
           label="Lọc theo cây trồng, vật nuôi"
-          wrap
+          shouldWrap
           value={crop}
-          onChange={onCrop}
-          options={[{ value: "all", label: "Tất cả" }, ...crops.map((c) => ({ value: c, label: tolerance[c]?.name ?? c }))]}
+          onChange={onCropChange}
+          options={[
+            { value: ALL_CROPS, label: "Tất cả" },
+            ...crops.map((c) => ({ value: c, label: CROP_NAMES[c]?.name ?? c })),
+          ]}
         />
       </Field>
     </div>

@@ -1,13 +1,13 @@
-.form { display: flex; flex-direction: column; gap: 12px; padding: 18px; background: var(--card); border-radius: var(--radius-m); }
+.form { display: flex; flex-direction: column; gap: 12px; padding: 18px; background: var(--card); border-radius: var(--radius-card); }
 .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.form label > span { display: block; font-size: 12px; font-weight: 500; color: var(--ink-2); margin-bottom: 4px; }
+.form label > span { display: block; font-size: var(--text-12); font-weight: var(--weight-bold); color: var(--ink-2); margin-bottom: 4px; }
 .form input, .form textarea {
   display: block; width: 100%; padding: 9px 12px; background: var(--card); border: 1px solid var(--line-strong);
-  border-radius: var(--radius-s); font-size: 14.5px; line-height: 1.4;
+  border-radius: var(--radius-control); font-size: var(--text-14-5); line-height: 1.4;
 }
 .form input { height: 40px; }
 .form textarea { resize: none; }
-.note { font-size: 12.5px; color: var(--ink-3); }
+.note { font-size: var(--text-13); color: var(--ink-3); }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .shareOnTouch { display: none; }
 @media (pointer: coarse) { .shareOnTouch { display: inline-flex; } }

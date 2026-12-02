@@ -1,4 +1,4 @@
-// Bộ icon riêng của MekoDrought: vẽ tay trên lưới 24, nét 1.75.
+/** The project icon set, hand-drawn on a 24-unit grid with a 1.75 stroke. */
 export const ICON_PATHS = {
   map: "M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5l-6-2ZM9 4.5v13M15 6.5v13",
   sprout: "M12 21v-8M12 13c0-3.6-2.6-6-7-6 0 4 2.6 6 7 6ZM12 16c0-3 2.4-5.2 7-5.2 0 3.4-2.6 5.2-7 5.2Z",

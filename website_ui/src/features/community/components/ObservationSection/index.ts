@@ -1,1 +1,1 @@
-export * from "./ObservationSection";
+export { ObservationSection } from "./ObservationSection";

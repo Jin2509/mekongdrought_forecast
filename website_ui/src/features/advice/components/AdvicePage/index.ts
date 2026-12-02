@@ -1,1 +1,1 @@
-export * from "./AdvicePage";
+export { AdvicePage } from "./AdvicePage";

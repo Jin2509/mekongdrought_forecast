@@ -1,9 +1,17 @@
-.head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-.head h1 { font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: -0.015em; margin-top: 2px; }
-.kicker { font-size: 12.5px; font-weight: 500; color: var(--ink-3); }
-.hint { font-size: 13px; color: var(--ink-3); margin-top: 4px; }
-.close {
-  width: 38px; height: 38px; flex: none; display: grid; place-items: center; background: var(--card);
-  border: 1px solid var(--line-strong); border-radius: var(--radius-s); cursor: pointer;
+.head { margin-bottom: 16px; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.back {
+  display: inline-flex; align-items: center; gap: 2px; height: 30px; padding: 0 8px 0 4px; margin-left: -4px;
+  background: transparent; border: 0; border-radius: var(--radius-control); cursor: pointer;
+  font-size: var(--text-13); font-weight: var(--weight-regular); color: var(--ink-3);
 }
-.close:hover { background: var(--paper-2); }
+.back:hover { background: var(--paper-2); color: var(--ink); }
+.tools { display: flex; gap: 6px; }
+.tools > button { height: 34px; }
+.close {
+  width: 34px; height: 34px; flex: none; display: grid; place-items: center; background: var(--card);
+  border: 1px solid var(--line-strong); border-radius: var(--radius-control); cursor: pointer; color: var(--ink-2);
+}
+.close:hover { background: var(--paper-2); color: var(--ink); }
+.head h1 { font-size: var(--text-28); line-height: 1.15; font-weight: var(--weight-bold); letter-spacing: -0.03em; }
+.meta { font-size: var(--text-13); color: var(--ink-3); margin-top: 6px; }

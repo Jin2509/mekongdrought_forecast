@@ -1,7 +1,10 @@
 node_modules/
 .next/
 out/
+.venv/
 next-env.d.ts
+tsconfig.tsbuildinfo
 *.tsbuildinfo
 .env.local
 scripts/.cache/
+public/vendor/

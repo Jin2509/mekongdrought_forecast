@@ -1,0 +1,17 @@
+.wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: var(--text-13-5); font-variant-numeric: tabular-nums; }
+.table th, .table td { padding: 8px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.table thead th { color: var(--ink-3); font-size: var(--text-12); font-weight: var(--weight-bold); white-space: nowrap; }
+.table tbody th { font-weight: var(--weight-bold); white-space: nowrap; }
+.table tr[data-current] > * { background: var(--brand-tint); }
+.group th { padding-top: 12px; font-size: var(--text-12); color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.04em; }
+.num { text-align: right; }
+.sub { display: block; font-size: var(--text-12); font-weight: var(--weight-regular); color: var(--ink-3); margin-top: 2px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--radius-pill);
+  font-size: var(--text-12); font-weight: var(--weight-bold); white-space: nowrap;
+}
+.badge[data-good="true"] { background: var(--priority-monitor-bg); color: var(--priority-monitor-ink); }
+.badge[data-good="false"] { background: var(--priority-urgent-bg); color: var(--priority-urgent-ink); }
+.muted { font-size: var(--text-12); color: var(--ink-3); }
+.note { margin-top: var(--space-2); font-size: var(--text-12); color: var(--ink-3); }

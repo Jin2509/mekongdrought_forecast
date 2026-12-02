@@ -1,27 +1,41 @@
+import { MapLayer, SalinityLevel } from "@/lib/domain/enums";
 import type { Unit } from "@/lib/domain/stations";
-import type { Mode, UnitValues } from "../types";
+import type { UnitValues } from "../types";
 
-const salinityRank = (values: UnitValues, id: string) => {
-  const s = values[id]?.s;
-  return s?.dry ? s.sri : -Infinity;
+/** SPEI-3 at or below this value counts as a drought forecast in the regional headline. */
+const DROUGHT_HEADLINE_THRESHOLD = -1;
+
+export interface RegionSummary {
+  rows: Unit[];
+  headline: string;
+}
+
+const salinityRank = (values: UnitValues, id: string): number => {
+  const salinity = values[id]?.salinity;
+  return salinity?.isDrySeason ? salinity.sri : -Infinity;
 };
 
-/** Sắp xếp các tỉnh từ nặng đến nhẹ và lập câu tóm tắt toàn vùng. */
-export function summarizeRegion(units: Unit[], values: UnitValues, mode: Mode) {
-  const drought = mode === "drought";
-  const rows = [...units].sort((a, b) => drought
-    ? (values[a.id]?.d?.q50 ?? 0) - (values[b.id]?.d?.q50 ?? 0)
+/**
+ * Sorts units from most to least severe and writes the regional headline. Drought counts units with a
+ * median SPEI-3 ≤ −1; salinity counts units at medium risk or above during the dry season.
+ */
+export function summarizeRegion(units: Unit[], values: UnitValues, layer: MapLayer): RegionSummary {
+  const isDrought = layer === MapLayer.Drought;
+  const rows = [...units].sort((a, b) => isDrought
+    ? (values[a.id]?.drought?.q50 ?? 0) - (values[b.id]?.drought?.q50 ?? 0)
     : salinityRank(values, b.id) - salinityRank(values, a.id));
   const flagged = units.filter((u) => {
-    const v = values[u.id];
-    return drought ? (v?.d?.q50 ?? 0) <= -1 : v?.s?.dry && v.s.level !== "low";
+    const value = values[u.id];
+    return isDrought
+      ? (value?.drought?.q50 ?? 0) <= DROUGHT_HEADLINE_THRESHOLD
+      : Boolean(value?.salinity?.isDrySeason && value.salinity.level !== SalinityLevel.Low);
   }).length;
-  const offSeason = !drought && units.every((u) => !values[u.id]?.s?.dry);
+  const isOffSeason = !isDrought && units.every((u) => !values[u.id]?.salinity?.isDrySeason);
 
   let headline: string;
-  if (offSeason) headline = "Ngoài mùa khô, chưa tính nguy cơ mặn";
-  else if (flagged === 0) headline = drought ? "Chưa tỉnh nào được dự báo hạn" : "Nguy cơ mặn ở mức thấp toàn vùng";
-  else if (drought) headline = `${flagged}/${units.length} tỉnh được dự báo hạn`;
+  if (isOffSeason) headline = "Ngoài mùa khô, chưa tính nguy cơ mặn";
+  else if (flagged === 0) headline = isDrought ? "Chưa tỉnh nào được dự báo hạn" : "Nguy cơ mặn ở mức thấp toàn vùng";
+  else if (isDrought) headline = `${flagged}/${units.length} tỉnh được dự báo hạn`;
   else headline = `${flagged}/${units.length} tỉnh có nguy cơ mặn từ trung bình trở lên`;
 
   return { rows, headline };

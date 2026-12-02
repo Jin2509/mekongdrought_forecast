@@ -1,0 +1,91 @@
+{
+ "thresholds": {
+  "p60": 0.12883760163891,
+  "p85": 0.5130595382756964,
+  "n": 2600
+ },
+ "events": {
+  "2016": {
+   "n": 15,
+   "high_share": 0.9333333333333333
+  },
+  "2020": {
+   "n": 15,
+   "high_share": 1.0
+  }
+ },
+ "years": [
+  {
+   "year": 2010,
+   "n": 15,
+   "high_share": 0.4,
+   "is_event": false
+  },
+  {
+   "year": 2011,
+   "n": 15,
+   "high_share": 0.0,
+   "is_event": false
+  },
+  {
+   "year": 2012,
+   "n": 15,
+   "high_share": 0.0,
+   "is_event": false
+  },
+  {
+   "year": 2013,
+   "n": 15,
+   "high_share": 0.0,
+   "is_event": false
+  },
+  {
+   "year": 2014,
+   "n": 15,
+   "high_share": 0.0,
+   "is_event": false
+  },
+  {
+   "year": 2015,
+   "n": 15,
+   "high_share": 0.3333333333333333,
+   "is_event": false
+  },
+  {
+   "year": 2016,
+   "n": 15,
+   "high_share": 0.9333333333333333,
+   "is_event": true
+  },
+  {
+   "year": 2017,
+   "n": 15,
+   "high_share": 0.0,
+   "is_event": false
+  },
+  {
+   "year": 2018,
+   "n": 15,
+   "high_share": 0.0,
+   "is_event": false
+  },
+  {
+   "year": 2019,
+   "n": 15,
+   "high_share": 0.0,
+   "is_event": false
+  },
+  {
+   "year": 2020,
+   "n": 15,
+   "high_share": 1.0,
+   "is_event": true
+  },
+  {
+   "year": 2021,
+   "n": 15,
+   "high_share": 0.3333333333333333,
+   "is_event": false
+  }
+ ]
+}

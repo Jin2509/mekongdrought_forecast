@@ -1,7 +1,8 @@
-// 13 trạm/tỉnh (địa giới cũ) — khớp config.yaml và cột province_2025 của dataset.
 import type { Station } from "@/lib/api/types";
+import { BoundaryLevel } from "./enums";
 
-export const STATIONS: Station[] = [
+/** The 13 stations, one per pre-2025 province; must match `config.yaml` and the `province_2025` dataset column. */
+export const STATIONS: readonly Station[] = [
   { id: "AG", name: "An Giang", province2025: "An Giang", lat: 10.37, lon: 105.43, coastal: 0 },
   { id: "BL", name: "Bạc Liêu", province2025: "Cà Mau", lat: 9.294, lon: 105.727, coastal: 1 },
   { id: "BT", name: "Bến Tre", province2025: "Vĩnh Long", lat: 10.24, lon: 106.38, coastal: 1 },
@@ -17,24 +18,27 @@ export const STATIONS: Station[] = [
   { id: "VL", name: "Vĩnh Long", province2025: "Vĩnh Long", lat: 10.253, lon: 105.972, coastal: 0 },
 ];
 
-export const STATION_BY_ID: Record<string, Station> = Object.fromEntries(STATIONS.map((s) => [s.id, s]));
+export const STATION_BY_ID: Readonly<Record<string, Station>> = Object.fromEntries(STATIONS.map((s) => [s.id, s]));
 
-export type Level = "13" | "6";
+/** A display unit on the map: one legacy province, or a merged 2025 province made of several stations. */
 export interface Unit {
   id: string;
   name: string;
   members: string[];
 }
 
-// 6 tỉnh/thành sau sáp nhập 2025 -> các trạm thuộc về.
-// Lưu ý: "Tây Ninh" mới chỉ có trạm LA (Long An cũ); phần Tây Ninh cũ không có trạm.
-export const UNITS_2025: Unit[] = [...new Set(STATIONS.map((s) => s.province2025))].map((name) => ({
+const LEGACY_UNITS: Unit[] = STATIONS.map((s) => ({ id: s.id, name: s.name, members: [s.id] }));
+
+/**
+ * The six provinces after the 2025 merger, with the stations they contain.
+ * The new Tay Ninh only has the former Long An station; the former Tay Ninh has none.
+ */
+export const UNITS_2025: readonly Unit[] = [...new Set(STATIONS.map((s) => s.province2025))].map((name) => ({
   id: name,
   name,
   members: STATIONS.filter((s) => s.province2025 === name).map((s) => s.id),
 }));
 
-export const unitsFor = (level: Level): Unit[] =>
-  level === "13"
-    ? STATIONS.map((s) => ({ id: s.id, name: s.name, members: [s.id] }))
-    : UNITS_2025;
+export function unitsFor(level: BoundaryLevel): Unit[] {
+  return level === BoundaryLevel.Legacy ? LEGACY_UNITS : [...UNITS_2025];
+}

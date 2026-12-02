@@ -1,4 +1,4 @@
-.list { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px 24px; font-size: 14px; }
-.list dt { font-weight: 500; }
-.list dd { margin: 0; color: var(--ink-3); font-size: 13px; }
+.list { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px 24px; font-size: var(--text-14); }
+.list dt { font-weight: var(--weight-bold); }
+.list dd { margin: 0; color: var(--ink-3); font-size: var(--text-13); }
 @media (max-width: 760px) { .list { grid-template-columns: minmax(0, 1fr); } }

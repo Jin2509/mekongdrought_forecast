@@ -1,4 +1,4 @@
-"""Đặc trưng dùng chung cho mọi trạm: ENSO (ONI), IOD (DMI), lưu lượng Mekong, triều thiên văn."""
+"""Đặc trưng dùng chung cho mọi trạm: ENSO (ONI, Niño 3.4), IOD (DMI), lưu lượng Mekong, triều thiên văn."""
 from pathlib import Path
 
 import numpy as np
@@ -13,6 +13,19 @@ def load_oni(path):
     df["month"] = df["SEAS"].map({s: i + 1 for i, s in enumerate(ONI_SEASONS)})
     df["date"] = pd.to_datetime(dict(year=df["YR"], month=df["month"], day=1))
     return df.set_index("date")["ANOM"].rename("oni")
+
+
+NINO34_FILE = "nino34.sstoi.txt"
+
+
+def load_nino34(path):
+    """Dị thường Niño 3.4 theo tháng (NOAA CPC OISST, chuẩn 1991–2020), cột ANOM cuối của sstoi.indices.
+
+    Khác ONI (trung bình trượt 3 tháng, chỉ biết sau tháng t+1), giá trị tháng t công bố vài ngày sau khi hết tháng t.
+    """
+    df = pd.read_csv(path, sep=r"\s+")
+    df["date"] = pd.to_datetime(dict(year=df["YR"], month=df["MON"], day=1))
+    return df.set_index("date").iloc[:, -1].rename("nino34")
 
 
 def load_dmi(path):

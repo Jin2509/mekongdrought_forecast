@@ -1,28 +1,34 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 
-/** Mở/đóng lớp nổi: đóng khi bấm ra ngoài hoặc nhấn Esc, trả focus về nút mở. */
-export function usePopover<T extends HTMLElement = HTMLDivElement>() {
-  const [open, setOpen] = useState(false);
+export interface Popover<T extends HTMLElement> {
+  isOpen: boolean;
+  setIsOpen: (isOpen: boolean) => void;
+  root: RefObject<T | null>;
+}
+
+/** Open/close state for a floating panel: closes on an outside click or Escape and returns focus to the trigger. */
+export function usePopover<T extends HTMLElement = HTMLDivElement>(): Popover<T> {
+  const [isOpen, setIsOpen] = useState(false);
   const root = useRef<T>(null);
   useEffect(() => {
-    if (!open) return;
-    const onDown = (e: PointerEvent) => {
-      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    if (!isOpen) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Node && !root.current?.contains(event.target)) setIsOpen(false);
     };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpen(false);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
         root.current?.querySelector<HTMLElement>("button")?.focus();
       }
     };
-    document.addEventListener("pointerdown", onDown);
-    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.removeEventListener("pointerdown", onDown);
-      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [open]);
-  return { open, setOpen, root };
+  }, [isOpen]);
+  return { isOpen, setIsOpen, root };
 }

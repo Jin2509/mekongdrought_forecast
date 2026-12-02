@@ -199,6 +199,76 @@ def test_answer_without_citation_is_rejected(tmp_path):
     assert a["status"] == "no_citation" and a["sources"] == []
 
 
+ACTION = dict(rule_id="durian_store", query="độ mặn sầu riêng", title="Trữ nước ngọt", explanation=None, sources=[])
+
+
+class CountingClaude(FakeClaude):
+    def __init__(self, **kw):
+        super().__init__(**kw)
+        inner, self.calls = self.beta.messages.create, 0
+
+        def create(**args):
+            self.calls += 1
+            return inner(**args)
+        self.beta = NS(messages=NS(create=create))
+
+
+def test_explain_action_cites_document(tmp_path):
+    cfg = rag_cfg(tmp_path)
+    build_index(cfg)
+    res = gen.explain_action(ACTION, "BT", Retriever(cfg), cfg, FakeClaude())
+    assert res["status"] == "ok" and res["text"] == "Trả lời" and res["sources"][0]["title"].startswith("Sầu riêng")
+
+
+def test_explain_action_without_citation_has_no_text(tmp_path):
+    cfg = rag_cfg(tmp_path)
+    build_index(cfg)
+    res = gen.explain_action(ACTION, "BT", Retriever(cfg), cfg, FakeClaude(cite=False))
+    assert res["status"] == "no_citation" and res["text"] is None
+
+
+def test_explain_action_api_error_is_not_cached(tmp_path):
+    import anthropic
+    import httpx
+
+    def broken(**_):
+        raise anthropic.APIConnectionError(request=httpx.Request("POST", "https://api.anthropic.com/v1/messages"))
+    cfg = rag_cfg(tmp_path)
+    build_index(cfg)
+    cache = {}
+    res = gen.explain_action(ACTION, "BT", Retriever(cfg), cfg, NS(beta=NS(messages=NS(create=broken))), cache)
+    assert res["status"] == "error" and res["text"] is None and cache == {}
+
+
+def test_explain_cache_avoids_second_call(tmp_path):
+    cfg = rag_cfg(tmp_path)
+    build_index(cfg)
+    client, cache = CountingClaude(), {}
+    retriever = Retriever(cfg)
+    gen.explain_action(ACTION, "BT", retriever, cfg, client, cache)
+    gen.explain_action(ACTION, "BT", retriever, cfg, client, cache)
+    assert client.calls == 1
+
+
+def test_attach_explanations_keeps_none_on_failure(tmp_path):
+    cfg = rag_cfg(tmp_path)
+    build_index(cfg)
+    ok = gen.attach_explanations([dict(ACTION)], "BT", Retriever(cfg), cfg, FakeClaude())
+    no = gen.attach_explanations([dict(ACTION)], "BT", Retriever(cfg), cfg, FakeClaude(cite=False))
+    assert ok[0]["explanation"] == "Trả lời" and len(ok[0]["sources"]) == 1
+    assert no[0]["explanation"] is None and no[0]["sources"] == []
+
+
+def test_explain_cache_is_invalidated_by_index_change(tmp_path):
+    cfg = rag_cfg(tmp_path)
+    build_index(cfg)
+    gen.save_cache(cfg, {"durian_store|BT": dict(status="ok", text="cũ", sources=[])})
+    assert "durian_store|BT" in gen.load_cache(cfg)
+    chunks = tmp_path / "index" / "chunks.jsonl"
+    chunks.write_text(chunks.read_text(encoding="utf-8") + "\n", encoding="utf-8")   # đổi nội dung chỉ mục làm đổi mã băm
+    assert gen.load_cache(cfg) == {}
+
+
 # ---------------------------------------------------------------- hợp đồng API
 def ts_interfaces():
     text = (ROOT / "website_ui/src/lib/api/types.ts").read_text(encoding="utf-8")
@@ -211,7 +281,9 @@ def ts_interfaces():
 @pytest.mark.parametrize("name", ["ClassProbs", "ForecastHorizon", "Forecast", "History", "SriParts", "SalinityHorizon",
     "SriThresholds",
                                   "SalinityRisk", "ShapValue", "Explanation", "HorizonMetrics", "Metrics", "Source", "Action",
-                                  "Recommendations", "ChatReply"])
+                                  "Recommendations", "ChatReply", "SearchConfig", "OofScores", "TestScores", "LogLoss",
+                                  "TrainingSummary", "RocCurve", "SpeiStationScores", "SpeiScores", "HorizonReport",
+                                  "SpeiPoint", "Report", "Meta", "ForwardGate", "ForwardHorizon", "ForwardReport"])
 def test_schema_matches_types_ts(name):
     from mekong.api import schemas
     model: type[BaseModel] = getattr(schemas, name)
@@ -240,6 +312,7 @@ def client(tmp_path, monkeypatch):
         baselines=[])))
     (root / "LATEST").write_text("2026-01")
     monkeypatch.setattr(main.store, "root", root)
+    monkeypatch.setattr(main.store, "window", None)
     return TestClient(main.app)
 
 
@@ -268,3 +341,180 @@ def test_chat_without_index_returns_no_doc(client, monkeypatch, tmp_path):
     monkeypatch.setitem(main.cfg["paths"], "knowledge", str(tmp_path / "none"))
     r = client.post("/chat", json=dict(message="xin chào", station="BT"))
     assert r.status_code == 200 and r.json()["answer"] == gen.NO_DOC
+
+
+def test_report_rebuilds_when_sources_change(tmp_path, monkeypatch):
+    from mekong.config import load_config
+    from mekong.services import report
+    cfg = load_config()
+    if any(not p.exists() for p in report._sources(cfg)):
+        pytest.skip("chưa có reports/ và models/v1 đã đóng băng")
+    calls = []
+    monkeypatch.setattr(report, "build", lambda c: calls.append(1) or {"n": len(calls)})
+    cache = report.ReportCache(cfg)
+    assert cache.get() == cache.get() == {"n": 1}
+    stamps = iter([1.0, 2.0])
+    monkeypatch.setattr(report, "_stamp", lambda c: next(stamps))
+    assert cache.get()["n"] == 2 and cache.get()["n"] == 3
+
+
+def test_report_payload_matches_schema():
+    from mekong.api import schemas
+    from mekong.config import load_config
+    from mekong.services import report
+    cfg = load_config()
+    if any(not p.exists() for p in report._sources(cfg)):
+        pytest.skip("chưa có reports/ và models/v1 đã đóng băng")
+    out = schemas.Report.model_validate(report.build(cfg))
+    assert [h.h for h in out.horizons] == [1, 2, 3]
+    assert sum(p.split == "test" for p in out.speiSeries) == sum(h.test.n for h in out.horizons)
+
+
+def test_issue_window_limits_months_to_test_period(client, monkeypatch):
+    from mekong.api import main
+    monkeypatch.setattr(main.store, "window", ("2025-01", "2025-12"))
+    assert client.get("/forecast?station=BT&month=2026-01").status_code == 404
+    monkeypatch.setattr(main.store, "window", ("2026-01", "2026-12"))
+    assert client.get("/meta").json() == {"firstIssue": "2026-01", "latest": "2026-01", "testEnd": main.store.test_end}
+    assert client.get("/forecast?station=BT").json()["issued"] == "2026-01"
+
+
+def test_nino34_is_opt_in_and_uses_current_month(tmp_path):
+    from mekong.features.build import add_features
+    from mekong.features.external import load_nino34
+    (tmp_path / "n.txt").write_text("YR MON NINO1+2 ANOM NINO3 ANOM NINO4 ANOM NINO3.4 ANOM\n"
+                                    "2026 1 1 0 1 0 1 0 26.6 -0.54\n2026 2 1 0 1 0 1 0 26.9 -0.20\n")
+    s = load_nino34(tmp_path / "n.txt")
+    assert s.loc["2026-02-01"] == -0.20
+    fcfg = dict(lag_vars=[], lags=[1], target_scale=3, horizons=[1], drought_threshold=-1.0)
+    base = pd.DataFrame(dict(date=pd.to_datetime(["2026-01-01", "2026-02-01"]), station="BT", oni=[0.0, 0.0], dmi=[0.0, 0.0],
+                             spei3=[0.0, 0.0]))
+    assert "nino34_lag1" not in add_features(base, fcfg).columns
+    out = add_features(base.assign(nino34=s.to_numpy()), fcfg)
+    assert out["nino34"].tolist() == [-0.54, -0.20] and out["nino34_lag1"].iloc[1] == -0.54
+
+
+# ---------------------------------------------------------------- trích tri thức (facts)
+from mekong.rag import extract as ex  # noqa: E402
+from mekong.services.recommend import fact_index  # noqa: E402
+
+FACT = dict(crop="durian", topic="salinity_threshold", statement="Sầu riêng bị hại khi mặn vượt 0,5 g/l", action="",
+            condition="", value=0.5, value_high=None, unit="permille", quote="Sầu riêng bị hại khi độ mặn vượt 0,5 g/l.", page=1)
+
+
+class FakeExtractor:
+    def __init__(self, facts):
+        self.calls = 0
+        msg = NS(stop_reason="end_turn", usage=NS(input_tokens=100, output_tokens=10),
+                 content=[NS(type="text", text=json.dumps({"facts": facts}, ensure_ascii=False))])
+
+        def create(**kw):
+            self.calls += 1
+            return msg
+        self.beta = NS(messages=NS(create=create))
+
+
+def test_verify_accepts_verbatim_quote_and_fixes_page():
+    pages = ["Trang đầu.", "Điều 1.  Sầu riêng bị hại khi độ mặn\nvượt 0,5 g/l. Hết."]
+    assert ex.verify(FACT, pages) == (True, "", 2)
+
+
+def test_verify_rejects_invented_quote_and_number():
+    pages = ["Sầu riêng bị hại khi độ mặn vượt 0,5 g/l."]
+    assert ex.verify(dict(FACT, quote="Sầu riêng chết khi độ mặn vượt 0,5 g/l."), pages)[1] == "quote_not_in_document"
+    assert ex.verify(dict(FACT, value=1.0), pages)[1] == "value_not_in_quote"
+
+
+def test_number_forms_vietnamese():
+    assert {"0,5", "0.5"} <= ex.number_forms(0.5) and "1.100" in ex.number_forms(1100)
+
+
+def test_extract_run_keeps_review_and_uses_cache(tmp_path):
+    cfg = rag_cfg(tmp_path)
+    bad = dict(FACT, quote="Câu này không có trong văn bản nào cả.")
+    fake = FakeExtractor([FACT, bad])
+    status, kept, rejected = ex.run(cfg, doc_ids=["A"], client=fake)
+    assert status == {"A": "ok"} and (kept, rejected) == (1, 1)
+    facts = pd.read_csv(tmp_path / "facts.csv", dtype=str).fillna("")
+    facts.loc[0, "approve"] = "1"
+    facts.to_csv(tmp_path / "facts.csv", index=False)
+    ex.run(cfg, doc_ids=["A"], client=fake)
+    assert fake.calls == 1                                   # lần hai dùng cache
+    approved = ex.load_facts(cfg)
+    assert len(approved) == 1 and approved.iloc[0]["page"] == "1"
+
+
+def test_rule_cites_approved_fact_only():
+    row = dict(fact_id="A-1", title="Tài liệu A", page="3", url="u", quote="Sầu riêng bị hại khi độ mặn vượt 0,5 g/l.")
+    rule = dict(id="r", crop="durian", priority=1, when=[], title="t", why="w", query="q", sources=["fact:A-1", "fact:B-2"])
+    out = apply_rules([rule], {}, ["durian"], AGRI, fact_index(pd.DataFrame([row])))
+    assert [s["title"] for s in out[0]["sources"]] == ["Tài liệu A (tr. 3)"]
+
+
+def test_rules_reference_existing_approved_facts():
+    known = fact_index(ex.load_facts(CFG))
+    missing = [k for r in RULES for k in r["sources"] if k.startswith("fact:") and k[5:] not in known]
+    assert not missing, missing
+
+
+def test_import_drafts_verifies_and_check_detects_edit(tmp_path):
+    cfg = rag_cfg(tmp_path)
+    drafts = tmp_path / "drafts.json"
+    drafts.write_text(json.dumps([dict(FACT, doc_id="A"), dict(FACT, doc_id="A", quote="Câu bịa không có trong tài liệu A.")],
+                                 ensure_ascii=False), encoding="utf-8")
+    kept, bad = ex.import_drafts(cfg, drafts)
+    assert kept == 1 and bad[0]["reason"] == "quote_not_in_document"
+    assert ex.check(cfg) == []
+    facts = pd.read_csv(tmp_path / "facts.csv", dtype=str).fillna("")
+    facts.loc[0, "quote"] = "Sầu riêng bị hại khi độ mặn vượt 5 g/l."
+    facts.to_csv(tmp_path / "facts.csv", index=False)
+    assert ex.check(cfg)[0][1] == "quote_not_in_document"
+
+
+EVIDENCE_FACTS = {
+    "f1": dict(fact_id="f1", crop="durian", topic="irrigation", statement="Giảm 20% mức tưới khi mặn.", quote="giảm 20%",
+               title="Bài báo", page="8", url="u1", provinces="DBSCL", effective_date="2026", value="20"),
+    "f2": dict(fact_id="f2", crop="durian", topic="monitoring", statement="Đo mặn trước khi tưới.", quote="đo mặn",
+               title="Bộ", page="1", url="u2", provinces="VL", effective_date="2026", value=""),
+    "f3": dict(fact_id="f3", crop="rice", topic="irrigation", statement="Không liên quan.", quote="x",
+               title="Bộ", page="1", url="u3", provinces="DBSCL", effective_date="2026", value=""),
+}
+
+
+def test_attach_evidence_matches_crop_topic_and_province():
+    rule = dict(id="r", crop="durian", priority=1, when=[], title="t", why="w", query="q", sources=[],
+                evidence=dict(crops=["durian"], topics=["irrigation", "monitoring"]))
+    actions = apply_rules([rule], {}, ["durian"], AGRI)
+    from mekong.services.recommend import attach_evidence
+    attach_evidence(actions, [rule], "BT", EVIDENCE_FACTS)          # f2 chỉ cho VL
+    assert actions[0]["explanation"] == "Giảm 20% mức tưới khi mặn." and actions[0]["sources"][0]["note"] == "giảm 20%"
+    actions = apply_rules([rule], {}, ["durian"], AGRI)
+    attach_evidence(actions, [rule], "VL", EVIDENCE_FACTS)
+    assert [s["source"] for s in actions[0]["sources"]] == ["u1", "u2"]
+
+
+def test_every_rule_with_actions_declares_evidence():
+    assert [r["id"] for r in RULES if not r.get("default") and "evidence" not in r] == []
+
+
+def test_extractive_answer_quotes_document_without_llm(tmp_path):
+    from mekong.rag import extractive
+    cfg = rag_cfg(tmp_path)
+    build_index(cfg)
+    a = extractive.answer("độ mặn sầu riêng", "BT", Retriever(cfg), {}, cfg)
+    assert a["status"] == "ok" and "Sầu riêng bị hại" in a["answer"] and a["sources"][0]["title"].startswith("Sầu riêng")
+
+
+def test_extractive_refuses_out_of_corpus(tmp_path):
+    from mekong.rag import extractive
+    cfg = rag_cfg(tmp_path, min_score=2.0)
+    build_index(cfg)
+    assert extractive.answer("giá vàng hôm nay", None, Retriever(cfg), {}, cfg)["status"] == "no_document"
+
+
+def test_import_skips_documents_not_in_manifest(tmp_path):
+    cfg = rag_cfg(tmp_path)
+    drafts = tmp_path / "drafts.json"
+    drafts.write_text(json.dumps([dict(FACT, doc_id="A"), dict(FACT, doc_id="CHUA_NAP")], ensure_ascii=False), encoding="utf-8")
+    kept, bad = ex.import_drafts(cfg, drafts)
+    assert kept == 1 and [b["reason"] for b in bad] == ["doc_not_in_manifest"]

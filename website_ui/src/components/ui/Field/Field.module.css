@@ -1,2 +1,2 @@
 .field { display: flex; flex-direction: column; min-width: 0; }
-.label { font-size: 12px; font-weight: 500; color: var(--ink-2); margin-bottom: 4px; }
+.label { font-size: var(--text-12); font-weight: var(--weight-bold); color: var(--ink-2); margin-bottom: 4px; }

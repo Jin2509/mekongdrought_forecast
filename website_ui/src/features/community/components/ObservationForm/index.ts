@@ -1,1 +1,1 @@
-export * from "./ObservationForm";
+export { ObservationForm } from "./ObservationForm";

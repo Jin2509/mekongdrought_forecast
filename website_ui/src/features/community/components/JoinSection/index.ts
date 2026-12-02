@@ -1,1 +1,1 @@
-export * from "./JoinSection";
+export { JoinSection } from "./JoinSection";

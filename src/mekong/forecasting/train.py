@@ -3,6 +3,7 @@
 Chạy:  python -m mekong.forecasting.train
 Đầu ra: reports/oof_h{1,2,3}.csv, cv_summary.csv, cv_selected.json, metrics_cv.json
 """
+import argparse
 import json
 
 import numpy as np
@@ -80,8 +81,10 @@ def intervals(y_spei, spei, tm):
     return q10, q90
 
 
-def main():
-    cfg = load_config()
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default=None, help="config khác config.yaml, ví dụ của một biến thể v2")
+    cfg = load_config(ap.parse_args(argv).config)
     log = setup_logging("train", cfg)
     out = get_path(cfg, "reports", mkdir=True)
     df = load_ml(cfg)

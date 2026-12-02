@@ -3,8 +3,9 @@ import json
 import math
 
 import pandas as pd
+import yaml
 
-from mekong.config import get_path
+from mekong.config import ROOT, get_path
 
 
 def clean(v):
@@ -15,12 +16,38 @@ class NotFound(Exception):
     pass
 
 
+def test_period():
+    """Tập test đã đăng ký trước trong prereg.yaml: (tháng phát hành đầu, tháng phát hành cuối)."""
+    first, last = yaml.safe_load((ROOT / "prereg.yaml").read_text(encoding="utf-8"))["test_period"]
+    return first, last
+
+
+def issue_window(cfg):
+    """(tháng đầu, tháng cuối) được công bố cho website, hoặc None nếu công bố mọi tháng.
+
+    test: chỉ tập test, mọi tháng đều có SPEI-3 thật và là dự báo mô hình chưa từng thấy đáp án.
+    evaluation: tập test nối tiếp các tháng phát hành forward (mekong.forecasting.forward) đến forward_issue_end.
+    """
+    mode = cfg.get("web_api", {}).get("issue_window")
+    if mode not in ("test", "evaluation"):
+        return None
+    first, last = test_period()
+    if mode == "evaluation":
+        last = cfg["forecasting"]["forward_issue_end"]
+    return first, last
+
+
 class Store:
     def __init__(self, cfg):
         self.cfg = cfg
         self.root = get_path(cfg, "serving", mkdir=True)
         self.stations = {s["id"] for s in cfg["stations"]}
+        self.window = issue_window(cfg)
+        self.test_end = test_period()[1]
         self._cache, self._shared, self._stamp = {}, {}, None
+
+    def _in_window(self, month):
+        return self.window is None or self.window[0] <= month <= self.window[1]
 
     def _refresh(self):
         f = self.root / "LATEST"
@@ -33,10 +60,16 @@ class Store:
         f = self.root / "LATEST"
         if not f.exists():
             raise NotFound("Chưa có tháng nào được công bố")
-        return f.read_text().strip()
+        if self.window is None:
+            return f.read_text().strip()
+        months = self.months()
+        if not months:
+            raise NotFound("Chưa có tháng nào của tập test được công bố")
+        return months[-1]
 
     def months(self):
-        return sorted(p.name for p in self.root.iterdir() if p.is_dir() and p.name[:2] in ("19", "20"))
+        return sorted(p.name for p in self.root.iterdir()
+                      if p.is_dir() and p.name[:2] in ("19", "20") and self._in_window(p.name))
 
     def check_station(self, station):
         if station not in self.stations:
@@ -44,6 +77,8 @@ class Store:
 
     def _month(self, month):
         month = month or self.latest()
+        if not self._in_window(month):
+            raise NotFound(f"Tháng {month} nằm ngoài khoảng đánh giá ({self.window[0]} đến {self.window[1]})")
         self._refresh()
         if month not in self._cache:
             d = self.root / month
@@ -106,8 +141,11 @@ class Store:
                     prediction=float(e["prediction"].iloc[0]), values=values)
 
     def metrics(self):
-        path = self.root / "shared" / "metrics.json"
-        if not path.exists():
+        """Đọc thẳng reports/ để chạy lại đánh giá là thấy ngay; bản chép trong serving/shared dùng khi không có reports/."""
+        reports = get_path(self.cfg, "reports")
+        candidates = [reports / "metrics_test.json", reports / "metrics_cv.json", self.root / "shared" / "metrics.json"]
+        path = next((p for p in candidates if p.exists()), None)
+        if path is None:
             raise NotFound("Chưa có kết quả đánh giá")
         return json.loads(path.read_text(encoding="utf-8"))
 
@@ -122,4 +160,4 @@ class Store:
         months = self.months()
         if not months:
             raise NotFound("Chưa có tháng nào được công bố")
-        return dict(firstIssue=months[0], latest=self.latest())
+        return dict(firstIssue=months[0], latest=self.latest(), testEnd=self.test_end)

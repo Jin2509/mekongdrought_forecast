@@ -1,28 +1,135 @@
 :root {
-  --font: var(--font-be-vietnam), "Be Vietnam Pro", sans-serif;
-  --ink: #10272e;
-  --ink-2: #3f5660;
-  --ink-3: #647a83;
-  --paper: #f5f6f2;
-  --paper-2: #eceee8;
+  /* Arial: available on every system with full Vietnamese diacritics and tabular figures, no web font download. */
+  --font: Arial, "Helvetica Neue", Helvetica, sans-serif;
+
+  /* Interface neutrals: cool greys so data colours stand out. */
+  --ink: #0f1b24;
+  --ink-2: #3d4b57;
+  --ink-3: #66737f;
+  --ink-4: #8d98a3;
+  --paper: #f4f6f8;
+  --paper-2: #eaedf1;
   --card: #ffffff;
-  --line: #e2e5df;
-  --line-strong: #cdd2cb;
+  --line: #e3e7ec;
+  --line-strong: #cdd3da;
   --brand: #0b5d6b;
-  --brand-strong: #083f4a;
-  --brand-tint: #e4f1f1;
+  --brand-strong: #084652;
+  --brand-tint: #e6f2f3;
   --accent: #e0662a;
-  --sea: #dbe9ee;
-  --sea-ink: #5f8a9b;
-  --land: #e6e7e0;
-  --land-2: #dcdfd6;
-  --river: #4a93bd;
+
+  /* Base map: pale sea, neutral land, blue rivers, faint boundaries. */
+  --sea: #dde8ee;
+  --sea-ink: #6f8ea0;
+  --land: #ecebe6;
+  --land-2: #e2e1db;
+  --river: #5b9fc9;
+  /* Backdrop behind the delta: the map draws only the delta, the page paints this soft sea gradient. */
+  --map-backdrop-centre: #eef4f7;
+  --map-backdrop-edge: #d4e1e8;
+  --map-graticule: rgb(111 142 160 / 0.18);
+  --map-context-line: #c9c7bf;
+  --map-context-line-2: #cdcbc3;
+  --map-place: #8f8c80;
+  --map-boundary: rgb(15 27 36 / 0.32);
+  --map-boundary-faint: rgb(15 27 36 / 0.16);
+  --map-boundary-strong: rgb(15 27 36 / 0.62);
+  --map-halo: rgb(255 255 255 / 0.92);
+  --map-halo-soft: rgb(255 255 255 / 0.7);
+  --off-season: #e4e7eb;
+  --zone-dry: rgb(247 165 65 / 0.14);
+  --zone-wet: rgb(58 134 200 / 0.10);
+  --white: #ffffff;
+  --white-muted: rgb(255 255 255 / 0.65);
+  --ink-ring: rgb(15 27 36 / 0.12);
+  --strip-tick: rgb(15 27 36 / 0.18);
+  --strip-zero: rgb(15 27 36 / 0.4);
+  --strip-range: rgb(15 27 36 / 0.42);
+
+  /* Recommendation priorities: urgent, recommended, monitor. */
+  --priority-urgent: #d23c2f;
+  --priority-urgent-bg: #fbe9e6;
+  --priority-urgent-ink: #92271d;
+  --priority-recommended: #d99a1c;
+  --priority-recommended-bg: #fcf1d9;
+  --priority-recommended-ink: #6e4d08;
+  --priority-monitor: #2a9d7c;
+  --priority-monitor-bg: #e2f3ee;
+  --priority-monitor-ink: #17614b;
+
   --notice-bg: #fdf4e0;
   --notice-ink: #6b4a08;
   --notice-line: #f1e0b6;
-  --radius-s: 9px;
-  --radius-m: 13px;
-  --shadow-pop: 0 8px 28px rgb(16 39 46 / 0.16), 0 1px 3px rgb(16 39 46 / 0.1);
-  --header-h: 64px;
+  --ok-bg: #e2f3ee;
+  --ok-ink: #17614b;
+  --danger-bg: #fbeae6;
+  --danger-ink: #8c2a14;
+  --swatch-edge: rgb(15 27 36 / 0.14);
+
+  /* Brand mascot. */
+  --mascot-ray: #f59e0b;
+  --mascot-face: #ffc233;
+  --mascot-cheek: #f4845f;
+  --mascot-ink: #10272e;
+  --mascot-drop: #0b8fa6;
+
+  /* Radii and elevation: floating map panels get a soft shadow, in-page cards do not. */
+  --radius-control: 6px;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+  /* Elevation scale: cards rest on --shadow-card and rise to --shadow-card-hover; floating panels use --shadow-float. */
+  --shadow-card: 0 0 0 1px rgb(15 27 36 / 0.06), 0 1px 2px rgb(15 27 36 / 0.05);
+  --shadow-card-hover: 0 0 0 1px rgb(15 27 36 / 0.08), 0 4px 12px rgb(15 27 36 / 0.08);
+  --shadow-brand: 0 1px 2px rgb(8 70 82 / 0.25);
+  --shadow-brand-hover: 0 4px 12px rgb(8 70 82 / 0.22);
+  --shadow-float: 0 1px 2px rgb(15 27 36 / 0.08), 0 6px 20px rgb(15 27 36 / 0.10);
+  --shadow-thumb: 0 1px 2px rgb(15 27 36 / 0.12), 0 0 0 0.5px rgb(15 27 36 / 0.06);
+  --shadow-panel: -8px 0 24px rgb(15 27 36 / 0.06);
+  --shadow-tab: -4px 0 12px rgb(15 27 36 / 0.08);
+  --shadow-pop: 0 2px 6px rgb(15 27 36 / 0.08), 0 12px 32px rgb(15 27 36 / 0.14);
+
+  /* Motion: standard easing for small state changes, emphasized easing for panels and layout. */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
+  --duration-fast: 140ms;
+  --duration: 220ms;
+  --duration-slow: 320ms;
+
+  /* Control heights: every button, toggle and picker uses one of these so rows line up exactly. */
+  --control-h-sm: 30px;
+  --control-h: 34px;
+  --control-h-lg: 40px;
+
+  /* Arial has two reliable weights only; hierarchy comes from size and colour, not from in-between weights. */
+  --weight-regular: 400;
+  --weight-bold: 700;
+
+  /* Spacing scale on a 4 px grid; layouts use these steps instead of one-off values. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Type sizes, named by pixel value. */
+  --text-10: 10px;
+  --text-11: 11px;
+  --text-12: 12px;
+  --text-13: 13px;
+  --text-13-5: 13.5px;
+  --text-14: 14px;
+  --text-14-5: 14.5px;
+  --text-15: 15px;
+  --text-17: 17px;
+  --text-18: 18px;
+  --text-22: 22px;
+  --text-24: 24px;
+  --text-28: 28px;
+  --text-30: 30px;
+  --text-40: 40px;
+
+  --header-h: 56px;
   --tabs-h: 58px;
 }

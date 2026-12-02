@@ -2,44 +2,59 @@
 
 import { usePathname, useSearchParams } from "next/navigation";
 import { useCallback, useMemo } from "react";
-import { isAvailableMonth, LATEST_MONTH } from "@/lib/domain/calendar";
-import { type Level, unitsFor } from "@/lib/domain/stations";
-import type { ForecastParams } from "../types";
+import type { Horizon } from "@/lib/api/types";
+import { isMonthInRange } from "@/lib/domain/calendar";
+import { BoundaryLevel, MapLayer } from "@/lib/domain/enums";
+import { isBoundaryLevel, isMapLayer } from "@/lib/domain/guards";
+import { unitsFor } from "@/lib/domain/stations";
+import { useIssueRange } from "@/lib/hooks/useIssueRange";
+import type { ForecastParams, UpdateParams } from "../types";
 
-const DEFAULTS = { month: LATEST_MONTH, h: 1, mode: "drought", level: "13" };
+const DEFAULTS: Omit<ForecastParams, "unitId" | "month"> = {
+  h: 1,
+  layer: MapLayer.Drought,
+  level: BoundaryLevel.Legacy,
+};
 
-/** Trạng thái xem nằm trong URL: gửi liên kết là người nhận thấy đúng tháng, tầm dự báo và tỉnh đó. */
-export function useForecastParams() {
-  const sp = useSearchParams();
+const parseHorizon = (raw: string | null): Horizon => (raw === "2" ? 2 : raw === "3" ? 3 : 1);
+
+/**
+ * Reads and writes the forecast view state in the URL. Defaults are omitted from the query string so the
+ * plain home URL always shows the latest published issue. `replaceState` avoids filling the history with every click.
+ */
+export function useForecastParams(): { params: ForecastParams; update: UpdateParams } {
+  const searchParams = useSearchParams();
   const pathname = usePathname();
+  const range = useIssueRange();
 
   const params = useMemo<ForecastParams>(() => {
-    const m = sp.get("month");
-    const h = Number(sp.get("h"));
-    const level: Level = sp.get("level") === "6" ? "6" : "13";
-    const unit = sp.get("unit");
+    const month = searchParams.get("month");
+    const mode = searchParams.get("mode");
+    const level = searchParams.get("level");
+    const unitId = searchParams.get("unit");
+    const boundary = isBoundaryLevel(level) ? level : DEFAULTS.level;
     return {
-      month: isAvailableMonth(m) ? m : LATEST_MONTH,
-      h: h === 2 || h === 3 ? h : 1,
-      mode: sp.get("mode") === "salinity" ? "salinity" : "drought",
-      level,
-      unit: unit && unitsFor(level).some((u) => u.id === unit) ? unit : null,
+      month: isMonthInRange(month, range) ? month : range.latest,
+      h: parseHorizon(searchParams.get("h")),
+      layer: isMapLayer(mode) ? mode : DEFAULTS.layer,
+      level: boundary,
+      unitId: unitId && unitsFor(boundary).some((u) => u.id === unitId) ? unitId : undefined,
     };
-  }, [sp]);
+  }, [searchParams, range]);
 
-  const update = useCallback(
-    (patch: Partial<ForecastParams>) => {
+  const update = useCallback<UpdateParams>(
+    (patch) => {
       const next = { ...params, ...patch };
-      const qs = new URLSearchParams();
-      if (next.month !== DEFAULTS.month) qs.set("month", next.month);
-      if (next.h !== DEFAULTS.h) qs.set("h", String(next.h));
-      if (next.mode !== DEFAULTS.mode) qs.set("mode", next.mode);
-      if (next.level !== DEFAULTS.level) qs.set("level", next.level);
-      if (next.unit) qs.set("unit", next.unit);
-      const s = qs.toString();
-      window.history.replaceState(null, "", s ? `${pathname}?${s}` : pathname);
+      const query = new URLSearchParams();
+      if (next.month !== range.latest) query.set("month", next.month);
+      if (next.h !== DEFAULTS.h) query.set("h", String(next.h));
+      if (next.layer !== DEFAULTS.layer) query.set("mode", next.layer);
+      if (next.level !== DEFAULTS.level) query.set("level", next.level);
+      if (next.unitId) query.set("unit", next.unitId);
+      const search = query.toString();
+      window.history.replaceState(null, "", search ? `${pathname}?${search}` : pathname);
     },
-    [params, pathname],
+    [params, pathname, range.latest],
   );
 
   return { params, update };

@@ -56,6 +56,7 @@ external:
   oni_url: "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt"
   dmi_url: "https://psl.noaa.gov/gcos_wgsp/Timeseries/Data/dmi.had.long.data"
   flood_api: "https://flood-api.open-meteo.com/v1/flood" 
+  nino34_url: "https://www.cpc.ncep.noaa.gov/data/indices/sstoi.indices"   # Niño 3.4 theo tháng (OISST, chuẩn 1991–2020); chỉ tải khi features.climate_indices có nino34
   
   discharge_points:
     - {id: KR, name: Kratie,    lat: 12.425, lon: 105.975}   # tổng lượng nước thượng nguồn
@@ -72,6 +73,7 @@ features:
   target_scale: 3              # nhãn dự báo là SPEI-3
   horizons: [1, 2, 3]          # dự báo trước 1, 2, 3 tháng
   drought_threshold: -1.0      # SPEI <= -1: hạn vừa trở lên
+  climate_indices: [oni, dmi]  # v2 thêm nino34 (xem prereg_v2.yaml); v1 giữ nguyên
   lags: [1, 2, 3]
   lag_vars: [precip_sum, et0_sum, D, tmax_mean, rh_mean, easterly_wind,
              sm_0_7, sm_7_28, sm_28_100, spei1, spei3, spei6, q_TC_anom, q_KR_anom]
@@ -105,6 +107,8 @@ forecasting:
   cv_test_years: [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018]
   cv_gap_months: 3
   test_end: "2025-09-01"      # tháng cuối của tập test đã đăng ký (prereg.yaml); sau đó là forward
+  forward_issue_end: "2026-12"   # tháng phát hành cuối của đánh giá forward (mekong.forecasting.forward)
+  forward_workspace: data/forward # dữ liệu tải mới cho forward; không ghi vào data/raw, data/external, data/processed
   random_state: 42
 
 
@@ -115,7 +119,9 @@ rag:
   overlap_words: 60
   top_k: 5                    # Hit@5
   min_province_chunks: 3      # ít hơn số đoạn này cho tỉnh đang hỏi thì nới ra toàn kho
-  min_score: 0.10             # tạm; thay bằng giá trị do `rag.evaluate --tune` đề xuất
+  min_score: 0.10             # giữ 0.10: --tune đề xuất 0.106 nhưng làm tăng từ chối nhầm trên tập test (0.10 -> 0.15)
+  mode: extractive            # extractive: không cần API key, trả câu nguyên văn và fact đã duyệt; llm: sinh câu trả lời bằng Claude
+  max_sentences: 3            # chế độ extractive: số câu trích tối đa trong một câu trả lời /chat
   llm_model: claude-opus-5-5
   llm_effort: medium
   monthly_budget_usd: 20
@@ -124,3 +130,4 @@ rag:
 web_api:
   allowed_origins: [http://localhost:5173]   # ghi đè bằng biến môi trường ALLOWED_ORIGINS khi triển khai
   chat_per_hour: 20                          # số câu hỏi /chat mỗi giờ cho một địa chỉ IP
+  issue_window: evaluation                   # test: chỉ tập test; evaluation: tập test đến forecasting.forward_issue_end; bỏ dòng này để công bố mọi tháng

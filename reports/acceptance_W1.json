@@ -1,0 +1,47 @@
+[
+ {
+  "gate": "Toàn bộ pytest",
+  "ok": true,
+  "detail": "116 passed in 3.74s"
+ },
+ {
+  "gate": "Chặn tập test",
+  "ok": true,
+  "detail": "test 585 dòng, đến 2025-09-01"
+ },
+ {
+  "gate": "Đăng ký trước",
+  "ok": true,
+  "detail": "prereg.yaml=True, tag=True"
+ },
+ {
+  "gate": "BA OOF",
+  "ok": true,
+  "detail": "h1=0.759 h2=0.632 h3=0.518 P3=0.427"
+ },
+ {
+  "gate": "Train - CV <= 0,15",
+  "ok": true,
+  "detail": "gap 0.046, 0.141, 0.113"
+ },
+ {
+  "gate": "RPSS OOF > 0",
+  "ok": true,
+  "detail": "RPSS 0.408, 0.242, 0.107"
+ },
+ {
+  "gate": "Mô hình đóng băng",
+  "ok": true,
+  "detail": "sai=[], lock=True"
+ },
+ {
+  "gate": "Tiêu chí test",
+  "ok": true,
+  "detail": "{\"h1\": {\"ba\": true, \"pod\": true, \"rpss\": true, \"coverage\": true}, \"h2\": {\"ba\": true, \"rpss\": true, \"coverage\": true}, \"h3\": {\"beat_baselines\": true, \"rpss\": true, \"coverage\": true}}"
+ },
+ {
+  "gate": "Kho >= 30 tài liệu",
+  "ok": true,
+  "detail": "41 tài liệu"
+ }
+]

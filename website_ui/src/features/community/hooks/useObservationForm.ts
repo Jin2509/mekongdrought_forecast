@@ -1,18 +1,29 @@
 "use client";
 
 import { useState } from "react";
-import { STATIONS } from "@/lib/domain/stations";
+import { STATION_BY_ID } from "@/lib/domain/stations";
 import { OBSERVATION_KINDS } from "../content";
 
-const EMPTY = { province: "BT", kind: OBSERVATION_KINDS[0], when: "", place: "", salinity: "", note: "" };
-export type ObservationField = keyof typeof EMPTY;
+const EMPTY_FIELDS = { province: "BT", kind: OBSERVATION_KINDS[0], when: "", place: "", salinity: "", note: "" };
 
-/** Giữ nội dung biểu mẫu và soạn thành văn bản gửi đi. */
-export function useObservationForm() {
-  const [fields, setFields] = useState(EMPTY);
-  const set = (key: ObservationField, value: string) => setFields((f) => ({ ...f, [key]: value }));
+export type ObservationFields = typeof EMPTY_FIELDS;
+export type ObservationField = keyof ObservationFields;
 
-  const name = STATIONS.find((s) => s.id === fields.province)!.name;
+export interface ObservationForm {
+  fields: ObservationFields;
+  setField: (key: ObservationField, value: string) => void;
+  report: string;
+}
+
+/**
+ * Holds the observation form and formats it as plain text. The site has no server to receive reports,
+ * so the text is meant to be copied or shared to an extension officer.
+ */
+export function useObservationForm(): ObservationForm {
+  const [fields, setFields] = useState(EMPTY_FIELDS);
+  const setField = (key: ObservationField, value: string) => setFields((current) => ({ ...current, [key]: value }));
+
+  const name = STATION_BY_ID[fields.province]?.name ?? fields.province;
   const report = [
     `[Quan sát] ${name}: ${fields.kind}`,
     "",
@@ -26,5 +37,5 @@ export function useObservationForm() {
     fields.note || "(chưa ghi)",
   ].join("\n");
 
-  return { fields, set, report };
+  return { fields, setField, report };
 }

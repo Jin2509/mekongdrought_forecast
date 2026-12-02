@@ -2,17 +2,20 @@
 
 import { useEffect, useState } from "react";
 
-/** Chép chữ vào clipboard và báo "đã chép" trong vài giây. */
-export function useCopyFeedback() {
-  const [copied, setCopied] = useState(false);
+/** How long the "copied" confirmation stays visible, in milliseconds. */
+const FEEDBACK_DURATION_MS = 2200;
+
+/** Copies text to the clipboard and reports a short-lived `isCopied` flag for button feedback. */
+export function useCopyFeedback(): { isCopied: boolean; copy: (text: string) => Promise<void> } {
+  const [isCopied, setIsCopied] = useState(false);
   useEffect(() => {
-    if (!copied) return;
-    const t = setTimeout(() => setCopied(false), 2200);
-    return () => clearTimeout(t);
-  }, [copied]);
+    if (!isCopied) return;
+    const timer = setTimeout(() => setIsCopied(false), FEEDBACK_DURATION_MS);
+    return () => clearTimeout(timer);
+  }, [isCopied]);
   const copy = async (text: string) => {
     await navigator.clipboard.writeText(text);
-    setCopied(true);
+    setIsCopied(true);
   };
-  return { copied, copy };
+  return { isCopied, copy };
 }

@@ -19,12 +19,23 @@ from mekong.config import get_path, load_config
 HEADING = re.compile(r"^\s*(Chương\s+\w+|Điều\s+\d+|Mục\s+\d+|[IVX]+\.\s|\d+\.\s|[a-z]\)\s)", re.IGNORECASE)
 
 
+def pdf_pages(source):
+    """Chữ theo từng trang của PDF (đường dẫn hoặc bytes). pypdf lỗi với một số file (xref hỏng), khi đó dùng pdfminer."""
+    import io
+    from pypdf import PdfReader
+    data = source if isinstance(source, bytes) else open(source, "rb").read()
+    try:
+        return [p.extract_text() or "" for p in PdfReader(io.BytesIO(data)).pages]
+    except Exception:
+        from pdfminer.high_level import extract_text
+        return extract_text(io.BytesIO(data)).split("\f")[:-1] or [""]
+
+
 def read_pages(path):
     txt = path.with_suffix(".txt")
     if txt.exists():
         return txt.read_text(encoding="utf-8").split("\f")
-    from pypdf import PdfReader
-    return [p.extract_text() or "" for p in PdfReader(str(path)).pages]
+    return pdf_pages(path)
 
 
 def clean_pages(pages):

@@ -1,1 +1,1 @@
-export * from "./SiteFooter";
+export { SiteFooter } from "./SiteFooter";

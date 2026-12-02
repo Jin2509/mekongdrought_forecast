@@ -1,1 +1,1 @@
-export * from "./CreditsSection";
+export { CreditsSection } from "./CreditsSection";

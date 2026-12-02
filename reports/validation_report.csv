@@ -1,0 +1,22 @@
+﻿station,level,check,detail
+LA,INFO,rows,"12784 dòng, 1991-01-01 → 2025-12-31"
+TG,INFO,rows,"12784 dòng, 1991-01-01 → 2025-12-31"
+BT,INFO,rows,"12784 dòng, 1991-01-01 → 2025-12-31"
+TV,WARN,stuck,temperature_2m_min: chuỗi 6 ngày liên tiếp cùng giá trị
+TV,INFO,rows,"12784 dòng, 1991-01-01 → 2025-12-31"
+VL,WARN,stuck,temperature_2m_min: chuỗi 5 ngày liên tiếp cùng giá trị
+VL,INFO,rows,"12784 dòng, 1991-01-01 → 2025-12-31"
+DT,INFO,rows,"12784 dòng, 1991-01-01 → 2025-12-31"
+AG,WARN,stuck,temperature_2m_min: chuỗi 5 ngày liên tiếp cùng giá trị
+AG,INFO,rows,"12784 dòng, 1991-01-01 → 2025-12-31"
+KG,WARN,stuck,temperature_2m_min: chuỗi 5 ngày liên tiếp cùng giá trị
+KG,INFO,rows,"12784 dòng, 1991-01-01 → 2025-12-31"
+CT,INFO,rows,"12784 dòng, 1991-01-01 → 2025-12-31"
+HG,WARN,stuck,temperature_2m_min: chuỗi 5 ngày liên tiếp cùng giá trị
+HG,INFO,rows,"12784 dòng, 1991-01-01 → 2025-12-31"
+ST,WARN,stuck,temperature_2m_max: chuỗi 6 ngày liên tiếp cùng giá trị
+ST,INFO,rows,"12784 dòng, 1991-01-01 → 2025-12-31"
+BL,WARN,heavy_rain,1 ngày mưa > 150 mm (kiểm tra có thật không)
+BL,WARN,stuck,temperature_2m_min: chuỗi 5 ngày liên tiếp cùng giá trị
+BL,INFO,rows,"12784 dòng, 1991-01-01 → 2025-12-31"
+CM,INFO,rows,"12784 dòng, 1991-01-01 → 2025-12-31"

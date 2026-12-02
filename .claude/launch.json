@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "api",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd /Users/maiphutan/mekong_drought_forecast_RAG && PYTHONPATH=src .venv/bin/uvicorn mekong.api.main:app --port 8000"],
+      "port": 8000
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd /Users/maiphutan/mekong_drought_forecast_RAG/website_ui && NEXT_PUBLIC_API_URL=http://localhost:8000 NEXT_PUBLIC_SITE_URL=http://localhost:5173 pnpm exec next dev -p 5173"],
+      "port": 5173
+    }
+  ]
+}

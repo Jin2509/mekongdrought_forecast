@@ -1,25 +1,25 @@
 import type { ForecastHorizon, Horizon } from "@/lib/api/types";
-import type { UnitDrought, UnitSalinity } from "@/lib/domain/aggregate";
-import type { Level } from "@/lib/domain/stations";
+import type { UnitDrought, UnitSalinity } from "./lib/aggregate";
+import type { BoundaryLevel, MapLayer } from "@/lib/domain/enums";
 
-export type Mode = "drought" | "salinity";
-
+/** Everything the forecast page shows, kept in the URL so a shared link reproduces the same view. */
 export interface ForecastParams {
   month: string;
   h: Horizon;
-  mode: Mode;
-  level: Level;
-  unit: string | null;
+  layer: MapLayer;
+  level: BoundaryLevel;
+  unitId?: string;
 }
 
 export type UpdateParams = (patch: Partial<ForecastParams>) => void;
 
 export interface UnitValue {
-  d: UnitDrought | null;
-  s: UnitSalinity | null;
+  drought?: UnitDrought;
+  salinity?: UnitSalinity;
 }
+
 export type UnitValues = Record<string, UnitValue>;
 
-export type UnitForecast = {
+export interface UnitForecast {
   horizons: Pick<ForecastHorizon, "h" | "target" | "q50" | "q10" | "q90" | "probs" | "observed">[];
-};
+}

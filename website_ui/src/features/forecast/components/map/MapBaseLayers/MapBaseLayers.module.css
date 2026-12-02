@@ -1,4 +1,0 @@
-.graticule { stroke: #c9dce3; stroke-width: 1; vector-effect: non-scaling-stroke; }
-.neighbor { fill: var(--land-2); stroke: var(--land-2); stroke-width: 2; vector-effect: non-scaling-stroke; }
-.context { fill: var(--land); stroke: #b9bdb3; stroke-width: 0.8; vector-effect: non-scaling-stroke; }
-.contextLine { fill: none; stroke: #bfc3b9; stroke-width: 0.8; vector-effect: non-scaling-stroke; }

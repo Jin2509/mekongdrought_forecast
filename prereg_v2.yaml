@@ -1,0 +1,33 @@
+# Đăng ký trước cho phiên bản v2, viết trước khi chạy bất kỳ phép thử nào của v2. Không sửa sau đó.
+#
+# Bối cảnh: đánh giá forward của v1 (10/2025–06/2026) cho thấy mô hình dự báo ẩm sai khi ENSO đảo chiều nhanh,
+# vì chỉ thấy ONI trễ 2–3 tháng. v2 thử dùng dị thường Niño 3.4 theo tháng (NOAA CPC OISST, chuẩn 1991–2020),
+# công bố vài ngày sau khi hết tháng, nên dùng được ngay ở tháng phát hành mà không rò rỉ.
+#
+# Vì ý tưởng v2 đến từ việc đã xem tập test và các tháng 10/2025–06/2026, điểm của v2 trên hai giai đoạn đó chỉ là
+# hậu kiểm (post-hoc), không phải bằng chứng độc lập. Bằng chứng độc lập của v2 là cửa sổ independent_window dưới đây.
+
+version: v2
+baseline_version: v1
+
+variants:
+  A: "v1 + nino34, nino34_lag1 (giữ ONI trễ và DMI trễ)"
+  B: "thay oni_lag2, oni_lag3 bằng nino34, nino34_lag1 (giữ dmi_lag1)"
+  C: "như B, bỏ thêm dmi_lag1 (DMI của NOAA PSL công bố trễ nhiều tháng)"
+
+selection_rule: >
+  Mỗi biến thể chạy đúng quy trình chọn của v1 trên train + validation (rolling-origin CV 10 lượt, lưới C và w,
+  quy tắc train - CV <= 0,15). Chọn biến thể có trung bình BA out-of-fold của h1, h2, h3 cao nhất. Nếu hai biến thể
+  cách nhau không quá 0,005 thì chọn biến thể ít phụ thuộc nguồn công bố chậm hơn, theo thứ tự C, B, A.
+  Nếu không biến thể nào hơn v1 trên CV quá 0,005 thì giữ v1, không phát hành v2.
+selection_data: "chỉ train + validation (đến 09/2021); không dùng tập test hay tháng forward để chọn"
+
+post_hoc_report: ["tập test 2022-01 đến 2025-09", "forward 2025-10 đến 2026-06"]
+independent_window: ["2026-07", "2026-12"]   # tháng phát hành chưa ai xem khi viết file này
+
+criteria:                                     # giống prereg.yaml của v1
+  h1: {ba: 0.60, pod: 0.60}
+  h2: {ba: 0.60}
+  h3: {beat_baselines: true}
+  rpss_min: 0.0
+  coverage: [0.70, 0.90]

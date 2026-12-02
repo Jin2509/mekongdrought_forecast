@@ -1,1 +1,2 @@
-export * from "./ChatBox";
+export { ChatBox } from "./ChatBox";
+export type { ChatBoxProps } from "./ChatBox";

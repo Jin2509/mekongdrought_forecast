@@ -31,6 +31,7 @@ TOPICS = {"man": ["xâm nhập mặn", "độ mặn", "salinity"], "han": ["hạ
           "lua": ["lúa"], "cay_an_trai": ["sầu riêng", "cây ăn trái", "bưởi"], "dua": ["cây dừa", "vườn dừa"], "tom": ["nuôi tôm", "tôm nước lợ"], "sinh_hoat": ["nước sinh hoạt"]}
 BASE_COLS = ["doc_id", "title", "issuer", "year", "doc_type", "provinces", "topics", "language", "file", "url", "effective_date", "status"]
 CAND_COLS = BASE_COLS + ["source", "trust", "keywords", "n_pages", "n_chars", "needs_ocr", "sha256", "approve", "reviewer_note"]
+CONTENT_BLOCK = re.compile(r"bodytext|bodyhtml|content|detail|article", re.I)
 SKIP_EXT = re.compile(r"\.(jpe?g|png|gif|svg|webp|zip|rar|docx?|xlsx?|pptx?|mp[34]|css|js)(\?|$)", re.I)
 
 
@@ -112,20 +113,38 @@ def html_doc(body):
     soup = BeautifulSoup(body, "lxml")
     title = norm((soup.find("h1") or soup.title or soup.new_tag("x")).get_text(" ", strip=True))
     links = [(a["href"], norm(a.get_text(" ", strip=True))) for a in soup.find_all("a", href=True)]
-    for tag in soup(["script", "style", "nav", "header", "footer", "aside", "form"]):
+    for tag in soup(["script", "style", "nav", "header", "footer", "aside"]):
         tag.decompose()
+    # trang ASP.NET/SharePoint (vd. mae.gov.vn) bọc cả trang trong một <form>: chỉ bỏ form nhỏ như ô tìm kiếm
+    page_chars = len(soup.get_text(" ", strip=True))
+    for tag in soup.find_all("form"):
+        if len(tag.get_text(" ", strip=True)) < page_chars / 2:
+            tag.decompose()
     blocks = soup.find_all(["article", "main", "div", "section"]) or [soup]
     best = max(blocks, key=lambda b: sum(len(p.get_text()) for p in b.find_all("p", recursive=False)) or 0, default=soup)
     paragraphs = [norm(p.get_text(" ", strip=True)) for p in best.find_all("p", recursive=False)]
     text = "\n".join(p for p in paragraphs if p)
     if len(text) < MIN_CHARS:
         text = "\n".join(norm(p.get_text(" ", strip=True)) for p in soup.find_all("p"))
+    if len(text) < MIN_CHARS:
+        # trang dàn chữ bằng <div>/<span> thay vì <p> (vd. sofri.org.vn): lấy khối nội dung theo tên class/id
+        body_blocks = [b for b in soup.find_all(["div", "article", "section"])
+                       if CONTENT_BLOCK.search(" ".join(b.get("class") or []) + " " + (b.get("id") or ""))]
+        if body_blocks:
+            best = max(body_blocks, key=lambda b: len(b.get_text(" ", strip=True)))
+            # các <span> trong một dòng có thể cắt giữa chữ ("h"+"ạn"), nên nối không chèn ký tự; chỉ ngắt dòng sau khối
+            for tag in best.find_all(["br", "p", "div", "li", "tr", "h2", "h3", "h4"]):
+                tag.append("\n")
+            for tag in best.find_all(["td", "th"]):
+                tag.append(" ")
+            lines = (re.sub(r"[ \t\xa0]+", " ", norm(ln)).strip() for ln in best.get_text("").splitlines())
+            text = "\n".join(ln for ln in lines if ln)
     return title, text, links
 
 
 def pdf_doc(body):
-    from pypdf import PdfReader
-    pages = [norm(p.extract_text() or "") for p in PdfReader(io.BytesIO(body)).pages]
+    from mekong.rag.ingest import pdf_pages
+    pages = [norm(p) for p in pdf_pages(body)]
     return pages
 
 
@@ -158,20 +177,23 @@ def candidate(body, ctype, url, src, meta, raw_dir):
 
 def crawl_source(src, web, raw_dir, known, errors):
     """Tải các url liệt kê sẵn, rồi đi theo liên kết trong phạm vi `allow` từ các trang `start`."""
-    rows, seen = [], set()
+    rows, seen, fetched = [], set(), {}
     def take(url, meta):
         url = urldefrag(url)[0]
         if url in seen:
-            return None
+            # trang start trùng một url đã liệt kê: dùng lại nội dung đã tải để vẫn đi theo liên kết của nó
+            return fetched.get(url)
         seen.add(url)
         try:
             body, ctype, final = web.get(url)
+            fetched[url] = body, ctype, final
             sha = hashlib.sha256(body).hexdigest()
-            if sha in known:
+            # trang HTML đổi vài byte mỗi lần tải (bộ đếm, giờ), nên chống trùng theo cả mã băm lẫn url
+            if sha in known or final in known:
                 return body, ctype, final
             row = candidate(body, ctype, final, src, meta, raw_dir)
             if row:
-                known.add(sha)
+                known.update((sha, final))
                 rows.append(row)
             return body, ctype, final
         except Exception as e:                    # một link hỏng không được làm dừng cả lượt
@@ -222,7 +244,7 @@ def main(argv=None):
     k = get_path(cfg, "knowledge")
     path = k / "candidates.csv"
     old = pd.read_csv(path, dtype=str).fillna("") if path.exists() else pd.DataFrame(columns=CAND_COLS)
-    known, web, rows, errors = set(old["sha256"]), Polite(), [], []
+    known, web, rows, errors = set(old["sha256"]) | set(old["url"]), Polite(), [], []
     for src in yaml.safe_load((k / "sources.yaml").read_text(encoding="utf-8")):
         if not args.only or args.only == src["id"]:
             found = crawl_source(src, web, k / "raw", known, errors)

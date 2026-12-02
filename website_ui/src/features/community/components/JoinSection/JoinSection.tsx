@@ -6,8 +6,8 @@ import styles from "./JoinSection.module.css";
 
 export function JoinSection() {
   return (
-    <section aria-labelledby="tham-gia">
-      <SectionTitle id="tham-gia">Ba cách tham gia</SectionTitle>
+    <section aria-labelledby="ways-to-join">
+      <SectionTitle id="ways-to-join">Ba cách tham gia</SectionTitle>
       <div className={styles.grid}>
         {WAYS.map((w) => (
           <article key={w.title} className={styles.way}>

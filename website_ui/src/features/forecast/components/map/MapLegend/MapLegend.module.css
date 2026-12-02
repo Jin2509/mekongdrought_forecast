@@ -1,10 +1,33 @@
 .legend {
-  position: absolute; left: 12px; bottom: 30px; padding: 10px 12px; background: rgb(255 255 255 / 0.95);
-  border-radius: var(--radius-s); box-shadow: 0 1px 6px rgb(16 39 46 / 0.14); font-size: 12.5px;
+  width: 312px; padding: 10px 14px 8px; background: var(--card); border-radius: var(--radius-card);
+  box-shadow: var(--shadow-float); font-size: var(--text-12);
 }
-.legend strong { display: block; font-weight: 600; margin-bottom: 4px; }
+.title { display: block; font-size: var(--text-12); font-weight: var(--weight-bold); color: var(--ink); margin-bottom: 6px; }
+.title em { font-style: normal; font-weight: var(--weight-regular); color: var(--ink-4); margin-left: 4px; }
+
+.scale { position: relative; }
+.classes { position: relative; height: 18px; }
+.classes span {
+  position: absolute; top: 0; height: 14px; text-align: center; font-size: var(--text-11); font-weight: var(--weight-regular);
+  color: var(--ink-2); white-space: nowrap; line-height: 1;
+}
+.bar { height: 10px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--swatch-edge); }
+.ticks { position: relative; height: 16px; margin-top: 2px; }
+.ticks span {
+  position: absolute; top: 0; transform: translateX(-50%); font-size: var(--text-11); color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.ticks span::before {
+  content: ""; position: absolute; left: 50%; top: -6px; width: 1px; height: 4px; background: var(--ink-3);
+}
+
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--ink-2); }
+.chips li { display: inline-flex; align-items: center; gap: 6px; }
+.chips i { width: 14px; height: 10px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--swatch-edge); }
+.chips i.off {
+  background: repeating-linear-gradient(135deg, var(--off-season) 0 3px, var(--paper) 3px 6px);
+}
+
 @media (max-width: 720px) {
-  .legend { position: static; background: var(--card); border-radius: 0; box-shadow: none; padding: 10px 16px; }
-  .legend ul { display: flex; flex-wrap: wrap; gap: 4px 12px; }
-  .legend small { display: none; }
+  .legend { width: auto; border-radius: 0; box-shadow: none; padding: 10px 16px 6px; }
 }

@@ -2,32 +2,34 @@
 
 import { useState } from "react";
 import { api } from "@/lib/api";
-import type { Source } from "@/lib/api/types";
+import { ChatRole, type ChatMessageData } from "../types";
 
-export interface ChatMessageData {
-  role: "bot" | "user";
-  text: string;
-  sources?: Source[];
+const GREETING: ChatMessageData = { role: ChatRole.Bot, text: "Xin chào! Hãy hỏi về hạn, mặn hoặc cách ứng phó cho tỉnh đang chọn." };
+
+export interface ChatState {
+  messages: ChatMessageData[];
+  isBusy: boolean;
+  ask: (question: string) => Promise<void>;
 }
 
-const GREETING: ChatMessageData = { role: "bot", text: "Xin chào! Hãy hỏi về hạn, mặn hoặc cách ứng phó cho tỉnh đang chọn." };
-
-export function useChat(station: string, month: string) {
+/** Conversation with the advice assistant for one province and issue month. */
+export function useChat(station: string, month: string): ChatState {
   const [messages, setMessages] = useState<ChatMessageData[]>([GREETING]);
-  const [busy, setBusy] = useState(false);
+  const [isBusy, setIsBusy] = useState(false);
 
   async function ask(question: string) {
-    setMessages((m) => [...m, { role: "user", text: question }]);
-    setBusy(true);
+    setMessages((current) => [...current, { role: ChatRole.User, text: question }]);
+    setIsBusy(true);
     try {
-      const r = await api.chat({ message: question, station, month });
-      setMessages((m) => [...m, { role: "bot", text: r.answer, sources: r.sources }]);
-    } catch (err) {
-      setMessages((m) => [...m, { role: "bot", text: `Chưa trả lời được: ${(err as Error).message}` }]);
+      const reply = await api.chat({ message: question, station, month });
+      setMessages((current) => [...current, { role: ChatRole.Bot, text: reply.answer, sources: reply.sources }]);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      setMessages((current) => [...current, { role: ChatRole.Bot, text: `Chưa trả lời được: ${message}` }]);
     } finally {
-      setBusy(false);
+      setIsBusy(false);
     }
   }
 
-  return { messages, busy, ask };
+  return { messages, isBusy, ask };
 }
